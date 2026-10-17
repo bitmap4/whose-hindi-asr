@@ -47,7 +47,7 @@ PHOIBLE = {
     "commit": "862bec9af5db42e3c9ceedeaa378bf4c6fa0ec8b",
     "file": "data/phoible.csv",
     "sha256": "cc19b7a15b7614f6c10d359cb62fbbf8692da46aef53feb1de09a561e336b618",
-    "licence": "CC BY-SA 3.0 / CC BY 4.0 as stated in the repository",
+    "licence": "data: CC BY-SA 3.0 (phoible.org); repository code: MIT",
     "citation": "Moran, Steven & McCloy, Daniel (eds.) 2019. PHOIBLE 2.0. Jena: Max Planck "
     "Institute for the Science of Human History. doi:10.5281/zenodo.2626687",
 }

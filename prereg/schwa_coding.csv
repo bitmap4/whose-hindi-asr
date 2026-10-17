@@ -4,7 +4,7 @@
 # 0 = word-final consonants, including obstruents (Hindi-like).
 lang,graded,substitution,citation,note
 hin,0,,Ohala 1983,reference language
-asm,0,,Goswami 2003,inherent vowel deleted word-finally as in Bengali
+asm,0,,Goswami & Tamuli 2003,inherent vowel deleted word-finally as in Bengali
 ben,0,,Ferguson & Chowdhury 1960,inherent vowel deleted word-finally
 brx,0,,Bhattacharya 1977,closed syllables with final consonants are native
 dgo,0,,Ghai 1980: 65,all consonants except j w occur word-finally; final [ə] is non-phonemic
