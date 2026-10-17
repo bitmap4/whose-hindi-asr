@@ -1,4 +1,4 @@
-# generated_by=scripts/phonology/derive_predictions.py git_sha=e1110fd68a072e5e0bcc64ddd1782f3083d67827 date=2026-10-17
+# generated_by=scripts/phonology/derive_predictions.py git_sha=2c94556516c97eaed2ceed9ec4d5d4224eb2638c date=2026-10-17
 # phoible=https://github.com/phoible/dev tag=v2.0 commit=862bec9af5db42e3c9ceedeaa378bf4c6fa0ec8b sha256=cc19b7a15b7614f6c10d359cb62fbbf8692da46aef53feb1de09a561e336b618
 # rule: graded = mean lack over inventories (lack per inventory = mean of core-only and all-segment scores); lacks_contrast = graded > 0.5; seed: none (deterministic)
 l1,l1_code,family,d_contrast_graded_all,d_contrast_graded_tested,d_contrast_binary_tested,n_contrasts_lacking,d_jaccard_inventory,d_jaccard_consonants,d_feature_hindi_to_l1,hindi_segments_missing,n_consensus_segments
