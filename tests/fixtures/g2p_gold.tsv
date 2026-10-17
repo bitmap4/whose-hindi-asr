@@ -96,13 +96,13 @@ word	category	split	phones	wiktionary_ipa	source
 अस्त्र	cluster_final	dev	ə s t̪ r ə | ə s t̪ r	/əs.t̪ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=91919537
 चित्र	cluster_final	dev	tʃ ɪ t̪ r ə | tʃ ɪ t̪ r	/t͡ʃɪt̪.ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=93378681
 पुत्र	cluster_final	test	p ʊ t̪ r ə | p ʊ t̪ r	/pʊt̪.ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%81%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=91932923
-क्षेत्र	cluster_final	dev	k ʂ eː t̪ r ə | k ʂ eː t̪ r	/kʂeːt̪.ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A5%87%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=91920873
-राष्ट्र	cluster_final	test	r aː ʂ ʈ r ə | r aː ʂ ʈ r	/ɾɑːʂ.ʈɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0&oldid=92381437
+क्षेत्र	cluster_final	dev	k ʃ eː t̪ r ə | k ʃ eː t̪ r	/kʂeːt̪.ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A5%87%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=91920873
+राष्ट्र	cluster_final	test	r aː ʃ ʈ r ə | r aː ʃ ʈ r	/ɾɑːʂ.ʈɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0&oldid=92381437
 अर्थ	cluster_final	test	ə r t̪ʰ	/əɾt̪ʰ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%A5&oldid=92377101
 स्वर्ग	cluster_final	test	s ʋ ə r ɡ	/sʋəɾɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%97&oldid=92292868
 मार्ग	cluster_final	test	m aː r ɡ	/mɑːɾɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97&oldid=92295930
-वर्ष	cluster_final	dev	ʋ ə r ʂ	/ʋəɾʂ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7&oldid=92159320
-हर्ष	cluster_final	test	ɦ ə r ʂ	/ɦəɾʂ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%B0%E0%A5%8D%E0%A4%B7&oldid=91926584
+वर्ष	cluster_final	dev	ʋ ə r ʃ	/ʋəɾʂ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7&oldid=92159320
+हर्ष	cluster_final	test	ɦ ə r ʃ	/ɦəɾʂ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%B0%E0%A5%8D%E0%A4%B7&oldid=91926584
 दुर्ग	cluster_final	test	d̪ ʊ r ɡ	/d̪ʊɾɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%81%E0%A4%B0%E0%A5%8D%E0%A4%97&oldid=91922096
 गर्व	cluster_final	dev	ɡ ə r ʋ	/ɡəɾʋ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%B0%E0%A5%8D%E0%A4%B5&oldid=91921008
 पर्व	cluster_final	dev	p ə r ʋ	/pəɾʋ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%B5&oldid=87515379
@@ -120,21 +120,21 @@ word	category	split	phones	wiktionary_ipa	source
 स्कूल	conjunct	test	s k uː l	/skuːl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%82%E0%A4%B2&oldid=90069699
 स्त्री	conjunct	dev	s t̪ r iː	/st̪ɾiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80&oldid=92761317
 प्रकाश	conjunct	test	p r ə k aː ʃ	/pɾə.kɑːʃ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B6&oldid=91923131
-क्षमा	conjunct	test	k ʂ ə m aː	/kʂə.mɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%AE%E0%A4%BE&oldid=92196514
+क्षमा	conjunct	test	k ʃ ə m aː	/kʂə.mɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%AE%E0%A4%BE&oldid=92196514
 ज्ञान	conjunct	dev	ɡ j aː n	/d͡ʒɲɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8&oldid=92462914
 द्वार	conjunct	test	d̪ ʋ aː r	/d̪ʋɑːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B0&oldid=91922240
 त्याग	conjunct	test	t̪ j aː ɡ	/t̪jɑːɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%97&oldid=91921872
 उद्योग	conjunct	test	ʊ d̪ j oː ɡ	/ʊd̪.joːɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%89%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%97&oldid=91920010
 विद्यालय	conjunct	dev	ʋ ɪ d̪ j aː l ə j	/ʋɪd̪.jɑː.ləj/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B2%E0%A4%AF&oldid=92465399
-शिक्षा	conjunct	test	ʃ ɪ k ʂ aː	/ʃɪk.ʂɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE&oldid=91932767
-परीक्षा	conjunct	test	p ə r iː k ʂ aː	/pə.ɾiːk.ʂɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE&oldid=93504667
+शिक्षा	conjunct	test	ʃ ɪ k ʃ aː	/ʃɪk.ʂɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE&oldid=91932767
+परीक्षा	conjunct	test	p ə r iː k ʃ aː	/pə.ɾiːk.ʂɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE&oldid=93504667
 मुख्य	conjunct	test	m ʊ kʰ j ə	/mʊkʰ.jə/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A5%8D%E0%A4%AF&oldid=91924178
 संस्कृत	conjunct	dev	s ə n s k r ɪ t̪	/sən.skɾɪt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%83%E0%A4%A4&oldid=92130010
-अक्षर	conjunct	test	ə k ʂ ə r	/ək.ʂəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%B0&oldid=93357190
+अक्षर	conjunct	test	ə k ʃ ə r	/ək.ʂəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%B0&oldid=93357190
 प्रेम	conjunct	test	p r eː m	/pɾeːm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%AE&oldid=92463343
 प्रश्न	conjunct	test	p r ə ʃ n ə | p r ə ʃ n | p r ə ʃ ə n	/pɾəʃ.nᵊ/ /pɾəʃ.nə/ /pɾə.ʃən/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B6%E0%A5%8D%E0%A4%A8&oldid=92196636
 उत्तर	conjunct	test	ʊ t̪ t̪ ə r | uː t̪ t̪ ə r	/ʊt̪.t̪əɾ/ /uːt̪.t̪əɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0&oldid=93157318
-दक्षिण	conjunct	test	d̪ ə k ʂ ɪ ɳ	/d̪ək.ʂɪɳ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%A3&oldid=92196571
+दक्षिण	conjunct	test	d̪ ə k ʃ ɪ ɳ	/d̪ək.ʂɪɳ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%A3&oldid=92196571
 पश्चिम	conjunct	test	p ə ʃ tʃ ɪ m	/pəʃ.t͡ʃɪm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%B6%E0%A5%8D%E0%A4%9A%E0%A4%BF%E0%A4%AE&oldid=90896639
 स्वागत	conjunct	dev	s ʋ aː ɡ ə t̪	/sʋɑː.ɡət̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%97%E0%A4%A4&oldid=91926514
 स्वास्थ्य	conjunct	dev	s ʋ aː s t̪ʰ j ə	/sʋɑːs.t̪ʰjə/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A5%8D%E0%A4%AF&oldid=91926528
@@ -154,7 +154,7 @@ word	category	split	phones	wiktionary_ipa	source
 स्थिति	conjunct	test	s t̪ʰ ɪ t̪ iː	/st̪ʰɪ.t̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BF%E0%A4%A4%E0%A4%BF&oldid=92292860
 स्मरण	conjunct	dev	s m ə r ə ɳ	/smə.ɾəɳ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%AE%E0%A4%B0%E0%A4%A3&oldid=91926458
 स्नान	conjunct	test	s n aː n	/snɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%A8%E0%A4%BE%E0%A4%A8&oldid=91926425
-स्पष्ट	conjunct	dev	s p ə ʂ ʈ	/spəʂʈ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%AA%E0%A4%B7%E0%A5%8D%E0%A4%9F&oldid=83391666
+स्पष्ट	conjunct	dev	s p ə ʃ ʈ	/spəʂʈ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%AA%E0%A4%B7%E0%A5%8D%E0%A4%9F&oldid=83391666
 स्वतंत्र	conjunct	test	s ʋ ə t̪ ə n t̪ r ə | s ʋ ə t̪ ə n t̪ r	/sʋə.t̪ən.t̪ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%A4%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=88289911
 विश्वास	conjunct	dev	ʋ ɪ ʃ ʋ aː s	/ʋɪʃ.ʋɑːs/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A4%BF%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B8&oldid=91925288
 विज्ञान	conjunct	test	ʋ ɪ ɡ j aː n	/ʋɪd͡ʒ.ɲɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8&oldid=92749252
@@ -263,12 +263,12 @@ word	category	split	phones	wiktionary_ipa	source
 अतः	visarga	dev	ə t̪ ə ɦ | ə t̪ ə	/ə.t̪ə(ɦ)/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%A4%E0%A4%83&oldid=92742568
 प्रातः	visarga	test	p r aː t̪ ə ɦ | p r aː t̪ ə	/pɾɑː.t̪ə(ɦ)/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%A4%E0%A4%83&oldid=87515253
 कृपा	rvowel	dev	k r ɪ p aː	/kɾɪ.pɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%BE&oldid=91920699
-ऋषि	rvowel	test	r ɪ ʂ iː	/ɾɪ.ʂiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%8B%E0%A4%B7%E0%A4%BF&oldid=93412169
+ऋषि	rvowel	test	r ɪ ʃ iː	/ɾɪ.ʂiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%8B%E0%A4%B7%E0%A4%BF&oldid=93412169
 गृह	rvowel	dev	ɡ r iː ɦ | ɡ r ɪ ɦ ə | ɡ r ɪ ɦ	/ɡɾiːɦ/ /ɡɾɪ.ɦᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A5%83%E0%A4%B9&oldid=92954118
 अमृत	rvowel	test	ə m r ɪ t̪	/əm.ɾɪt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%AE%E0%A5%83%E0%A4%A4&oldid=93624841
 पृथ्वी	rvowel	dev	p r ɪ t̪ʰ ʋ iː	/pɾɪt̪ʰ.ʋiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%83%E0%A4%A5%E0%A5%8D%E0%A4%B5%E0%A5%80&oldid=91923098
 हृदय	rvowel	dev	ɦ r ɪ d̪ ə j	/ɦɾɪ.d̪əj/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A5%83%E0%A4%A6%E0%A4%AF&oldid=92462908
-कृषि	rvowel	test	k r ɪ ʂ iː	/kɾɪ.ʂiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%BF&oldid=91920705
+कृषि	rvowel	test	k r ɪ ʃ iː	/kɾɪ.ʂiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%BF&oldid=91920705
 मृत्यु	rvowel	test	m r ɪ t̪ j uː	/mɾɪt̪.juː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A5%83%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A5%81&oldid=91924243
 कंप्यूटर	loan	dev	k ə m p j uː ʈ ə r	/kəm.pjuː.ʈəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%82%E0%A4%AA%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%9F%E0%A4%B0&oldid=93626417
 मोबाइल	loan	dev	m oː b aː ɪ l	/moː.bɑː.ɪl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%87%E0%A4%B2&oldid=87515324
@@ -298,7 +298,7 @@ word	category	split	phones	wiktionary_ipa	source
 ट्रक	loan	test	ʈ r ə k	/ʈɾək/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%95&oldid=87515596
 साइकिल	loan	test	s aː ɪ k ɪ l	/sɑː.ɪ.kɪl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%95%E0%A4%BF%E0%A4%B2&oldid=87510856
 रसोईघर	compound	test	r ə s oː iː ɡʱ ə r	/ɾə.soː.iː.ɡʱəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%B8%E0%A5%8B%E0%A4%88%E0%A4%98%E0%A4%B0&oldid=91625568
-राष्ट्रपति	compound	test	r aː ʂ ʈ r ə p ə t̪ iː	/ɾɑːʂ.ʈɾə.pə.t̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%AA%E0%A4%A4%E0%A4%BF&oldid=91924654
+राष्ट्रपति	compound	test	r aː ʃ ʈ r ə p ə t̪ iː	/ɾɑːʂ.ʈɾə.pə.t̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%AA%E0%A4%A4%E0%A4%BF&oldid=91924654
 महात्मा	compound	dev	m ə ɦ aː t̪ m aː	/mə.ɦɑːt̪.mɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%AE%E0%A4%BE&oldid=91928043
 देशभक्त	compound	test	d̪ eː ʃ bʱ ə k t̪	/d̪eːʃ.bʱəkt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%87%E0%A4%B6%E0%A4%AD%E0%A4%95%E0%A5%8D%E0%A4%A4&oldid=87545150
 जन्मदिन	compound	test	dʒ ə n m d̪ ɪ n | dʒ ə n ə m d̪ ɪ n	/d͡ʒənm.d̪ɪn/ /d͡ʒə.nəm.d̪ɪn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%A8%E0%A5%8D%E0%A4%AE%E0%A4%A6%E0%A4%BF%E0%A4%A8&oldid=91616898

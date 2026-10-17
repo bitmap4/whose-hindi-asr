@@ -173,7 +173,7 @@ def wiktionary_to_phones(ipa: str) -> list[list[str]]:
 
     Mapping: NFD; drop . ˈ ˌ and the tie bar (U+0361); ɑ -> a; ɾ -> r;
     g -> ɡ; æ (loan ै) -> ɛː; geminate affricates written t̪.t͡ʃ / d̪.d͡ʒ ->
-    tʃ tʃ / dʒ dʒ; ज्ञ written /d͡ʒɲ/ -> ɡ j (Wiktionary's own phonetic form
+    tʃ tʃ / dʒ dʒ; ʂ -> ʃ (ष, Wiktionary phonetic [ʃ]); ज्ञ written /d͡ʒɲ/ -> ɡ j (Wiktionary's own phonetic form
     is [ɡj]); optional material ᵊ or (x) -> variants with and without.
     """
     s = unicodedata.normalize("NFD", ipa)
@@ -181,6 +181,7 @@ def wiktionary_to_phones(ipa: str) -> list[list[str]]:
     s = re.sub(r"[.ˈˌ‿ ]", "", s)
     s = s.replace("ɑ", "a").replace("ɾ", "r").replace("g", "ɡ").replace("æ", "ɛː")
     s = s.replace("t̪tʃ", "tʃtʃ").replace("d̪dʒ", "dʒdʒ")
+    s = s.replace("ʂ", "ʃ")  # ष: standard Hindi [ʃ]; Wiktionary's phonetic form is [ʃ]
     s = s.replace("dʒɲ", "ɡj")  # ज्ञ: Wiktionary phonetic form and Hindi usage are [ɡj]
     s = s.replace("ᵊ", "(ə)")
     forms = [""]

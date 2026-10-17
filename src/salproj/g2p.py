@@ -6,15 +6,23 @@ Output phones are symbols of :mod:`salproj.hindi_phones`. The output is a
 
 Pipeline for one Devanagari word
 --------------------------------
-1. Exception lexicon (``EXCEPTIONS``) — whole-word lookup; flag ``exception``.
+0. Spelling canonicalisation: the orthographic rules in
+   :data:`salproj.normalize.G2P_CANONICAL_RULE_IDS` are applied first, so the
+   output never depends on those spelling conventions (हिन्दी = हिंदी,
+   गयी = गई, हुवा = हुआ, हज़ार = हजार).
+1. Exception lexicon (``EXCEPTIONS``) — whole-word lookup; flag ``exception``
+   plus the flags the rules would give (``schwa_deleted`` when the listed form
+   has fewer schwas than the underlying form).
 2. Segmentation into consonant (C) and vowel (V) segments. A consonant
    without a vowel sign or virama gets an *inherent schwa* (``ə``, marked).
    Nukta consonants map to ``q x ɣ z f ʒ ɽ ɽʱ``; ``ज्ञ`` is ``ɡj`` (Hindi
-   pronunciation); ``ृ``/``ऋ`` is ``rɪ``; ``ॐ`` is ``oːm``.
-3. Nasal signs. Chandrabindu nasalises its vowel. Anusvara after a *short*
-   vowel (ə ɪ ʊ ɛ ɔ) and before a stop or affricate becomes the homorganic
-   nasal consonant (m n ɳ ɲ ŋ); in every other context (after a long vowel,
-   before a fricative, sonorant, vowel or word end) it nasalises the vowel.
+   pronunciation); ``ृ``/``ऋ`` is ``rɪ``; ``ॐ`` is ``oːm``; ``ष`` is ``ʃ``
+   (standard Hindi, Ohala 1983; flag ``ssa``).
+3. Nasal signs: ONE convention for anusvara and chandrabindu. Before a stop
+   or affricate (any preceding vowel) the sign is the homorganic nasal
+   consonant (m n ɳ ɲ ŋ) and the vowel stays oral (दांत /d̪aːnt̪/, चाँद
+   /tʃaːnd̪/, हिंदी /ɦɪnd̪iː/). Everywhere else (before a fricative, sonorant,
+   vowel or at word end) it nasalises the vowel (हंस /ɦə̃s/, में /mẽː/).
 4. Schwa deletion (Ohala 1983; algorithm of Narasimhan, Sproat & Kiraz
    2004, without their morphological analyser):
 
@@ -41,7 +49,16 @@ small documented letter-rule transliteration; flag ``code_mixed`` and
 ``latin_lexicon`` or ``latin_rules``. Digit strings are spelled with
 :func:`salproj.normalize.number_to_hindi`; flag ``numeral``.
 
-Unknown characters raise :class:`G2PError` (no silent fallback).
+Strict mode (default) raises :class:`G2PError` on unknown characters or
+malformed sequences. ``strict=False`` never raises: it repairs or skips what
+it cannot read (stray vowel sign -> independent vowel, stray nasal sign or
+virama -> skipped, unsupported nukta -> base consonant, accented Latin ->
+ASCII letters, other scripts and non-ASCII digits -> skipped) and sets the
+flag ``malformed``. The phones may then be empty.
+
+``underlying=True`` returns the form before schwa deletion and final vowel
+lengthening (no exceptions): every inherent schwa is kept. The tagger uses
+it to see a final vowel added by the speaker (बस -> बसु) as one change.
 """
 
 from __future__ import annotations
@@ -52,7 +69,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 
 from salproj import hindi_phones as hp
-from salproj.normalize import ZERO_WIDTH, _digits_to_words
+from salproj.normalize import G2P_CANONICAL_RULE_IDS, ZERO_WIDTH, _digits_to_words, orth_word
 
 __all__ = [
     "ENGLISH_LEXICON",
@@ -62,6 +79,8 @@ __all__ = [
     "g2p_text",
     "g2p_word",
     "phones_of",
+    "safe_g2p",
+    "safe_phones_of",
 ]
 
 
@@ -102,7 +121,7 @@ CONS = {
     "त": "t̪", "थ": "t̪ʰ", "द": "d̪", "ध": "d̪ʱ", "न": "n", "ऩ": "n",
     "प": "p", "फ": "pʰ", "ब": "b", "भ": "bʱ", "म": "m",
     "य": "j", "र": "r", "ऱ": "r", "ल": "l", "ळ": "l", "ऴ": "l", "व": "ʋ",
-    "श": "ʃ", "ष": "ʂ", "स": "s", "ह": "ɦ",
+    "श": "ʃ", "ष": "ʃ", "स": "s", "ह": "ɦ",
 }  # fmt: skip
 NUKTA_CONS = {
     "क": "q", "ख": "x", "ग": "ɣ", "ज": "z", "ड": "ɽ", "ढ": "ɽʱ",
@@ -121,7 +140,6 @@ INDEP_VOWELS = {
     "ऍ": ["ɛ"], "ऑ": ["ɔ"], "ऎ": ["eː"], "ऒ": ["oː"], "ऄ": ["ə"],
 }  # fmt: skip
 
-SHORT_VOWELS = {"ə", "ɪ", "ʊ", "ɛ", "ɔ"}
 HOMORGANIC_NASAL = {
     "bilabial": "m", "labiodental": "m", "dental": "n", "alveolar": "n",
     "retroflex": "ɳ", "postalveolar": "ɲ", "palatal": "ɲ", "velar": "ŋ", "uvular": "ŋ",
@@ -166,9 +184,18 @@ class _Seg:
     deleted: bool = False
 
 
-def _segment(word: str) -> list[_Seg]:
+def _segment(word: str, strict: bool = True, bad: list | None = None) -> list[_Seg]:
+    """Split a Devanagari word into segments. In lenient mode problems are
+    repaired or skipped and recorded in ``bad``."""
     segs: list[_Seg] = []
     i, n = 0, len(word)
+
+    def fail(msg: str) -> None:
+        if strict:
+            raise G2PError(msg)
+        if bad is not None:
+            bad.append(msg)
+
     while i < n:
         ch = word[i]
         if ch in CONS:
@@ -179,9 +206,10 @@ def _segment(word: str) -> list[_Seg]:
                 phone = CONS[ch]
                 i += 1
                 if i < n and word[i] == NUKTA:
-                    if ch not in NUKTA_CONS:
-                        raise G2PError(f"unsupported nukta consonant {ch}{NUKTA} in {word!r}")
-                    phone = NUKTA_CONS[ch]
+                    if ch in NUKTA_CONS:
+                        phone = NUKTA_CONS[ch]
+                    else:
+                        fail(f"unsupported nukta consonant {ch}{NUKTA} in {word!r}")
                     i += 1
                 segs.append(_Seg("C", phone))
             # vowel after the consonant
@@ -199,8 +227,9 @@ def _segment(word: str) -> list[_Seg]:
             i += 1
         elif ch in (ANUSVARA, CHANDRABINDU):
             if not segs or segs[-1].kind != "V":
-                raise G2PError(f"nasal sign without a vowel in {word!r}")
-            segs[-1].nasal = "anusvara" if ch == ANUSVARA else "chandrabindu"
+                fail(f"nasal sign without a vowel in {word!r}")
+            else:
+                segs[-1].nasal = "anusvara" if ch == ANUSVARA else "chandrabindu"
             i += 1
         elif ch == VISARGA:
             if segs and segs[-1].kind == "V":
@@ -212,8 +241,15 @@ def _segment(word: str) -> list[_Seg]:
             i += 1
         elif ch == AVAGRAHA or ch in ZERO_WIDTH:
             i += 1
+        elif ch in VOWEL_SIGNS:
+            # a vowel sign not attached to a consonant (e.g. कोी, bare ा)
+            fail(f"vowel sign U+{ord(ch):04X} without a consonant in {word!r}")
+            ph = VOWEL_SIGNS[ch]
+            segs += [_Seg("C", p) if hp.is_consonant(p) else _Seg("V", p) for p in ph]
+            i += 1
         else:
-            raise G2PError(f"unsupported character U+{ord(ch):04X} {ch!r} in {word!r}")
+            fail(f"unsupported character U+{ord(ch):04X} {ch!r} in {word!r}")
+            i += 1
     return segs
 
 
@@ -223,14 +259,13 @@ def _resolve_nasals(segs: list[_Seg]) -> list[_Seg]:
         out.append(s)
         if s.kind != "V" or s.nasal is None:
             continue
-        if s.nasal == "anusvara" and s.phone in SHORT_VOWELS:
-            nxt = segs[k + 1] if k + 1 < len(segs) else None
-            if nxt is not None and nxt.kind == "C":
-                f = hp.features(nxt.phone)
-                if f.manner in ("stop", "affricate"):
-                    s.nasal = None
-                    out.append(_Seg("C", HOMORGANIC_NASAL[f.place]))
-                    continue
+        nxt = segs[k + 1] if k + 1 < len(segs) else None
+        if nxt is not None and nxt.kind == "C":
+            f = hp.features(nxt.phone)
+            if f.manner in ("stop", "affricate"):
+                s.nasal = None
+                out.append(_Seg("C", HOMORGANIC_NASAL[f.place]))
+                continue
         s.phone = hp.nasalize(s.phone)
     return out
 
@@ -279,10 +314,16 @@ def _next_vowel_after(cv: list[_Seg], j: int) -> bool:
     return k < len(cv) and cv[k].kind == "V"
 
 
-def _devanagari_phones(word: str) -> tuple[tuple[str, ...], set[str]]:
+def _devanagari_phones(
+    word: str, strict: bool = True, underlying: bool = False
+) -> tuple[tuple[str, ...], set[str]]:
     flags: set[str] = set()
-    segs = _resolve_nasals(_segment(word))
-    flags |= _delete_schwas(segs)
+    bad: list[str] = []
+    segs = _resolve_nasals(_segment(word, strict, bad))
+    if bad:
+        flags.add("malformed")
+    if not underlying:
+        flags |= _delete_schwas(segs)
     phones: list[str] = []
     for k, s in enumerate(segs):
         if s.deleted:
@@ -296,7 +337,7 @@ def _devanagari_phones(word: str) -> tuple[tuple[str, ...], set[str]]:
         phones.append(s.phone)
     # word-final short high vowels are long in polysyllabic words (व्यक्ति, किंतु)
     n_vowels = sum(1 for p in phones if hp.is_vowel(p))
-    if n_vowels > 1 and phones and phones[-1] in FINAL_LENGTHENING:
+    if not underlying and n_vowels > 1 and phones and phones[-1] in FINAL_LENGTHENING:
         phones[-1] = FINAL_LENGTHENING[phones[-1]]
         flags.add("final_vowel_lengthened")
     if any(p in hp.LOAN_PHONES and hp.is_consonant(p) for p in phones):
@@ -307,27 +348,28 @@ def _devanagari_phones(word: str) -> tuple[tuple[str, ...], set[str]]:
 # ---------------------------------------------------------------------------
 # Latin-script (code-mixed English) fallback
 # ---------------------------------------------------------------------------
-_ENGLISH_RAW = {
-    "the": "d̪ ə", "a": "ə", "an": "ɛ n", "and": "ɛː n ɖ", "of": "ɔ f", "to": "ʈ uː",
-    "in": "ɪ n", "is": "ɪ z", "it": "ɪ ʈ", "on": "ɔ n", "for": "f ɔ r", "you": "j uː",
-    "yes": "j eː s", "no": "n oː", "ok": "oː k eː", "okay": "oː k eː",
-    "please": "p l iː z", "thank": "t̪ʰ ɛː ŋ k", "thanks": "t̪ʰ ɛː ŋ k s",
-    "sorry": "s ɔ r iː", "sir": "s ə r", "madam": "m ɛː ɖ ə m",
-    "school": "s k uː l", "college": "k ɔ l eː dʒ", "bank": "b ɛː ŋ k",
-    "phone": "f oː n", "mobile": "m oː b aː ɪ l", "computer": "k ə m p j uː ʈ ə r",
-    "office": "ɔ f ɪ s", "doctor": "ɖ ɔ k ʈ ə r", "station": "s ʈ eː ʃ ə n",
-    "bus": "b ə s", "train": "ʈ r eː n", "ticket": "ʈ ɪ k ə ʈ", "hotel": "ɦ oː ʈ ə l",
-    "police": "p ʊ l ɪ s", "car": "k aː r", "internet": "ɪ n ʈ ə r n eː ʈ",
-    "online": "ɔ n l aː ɪ n", "time": "ʈ aː ɪ m", "number": "n ə m b ə r",
-    "india": "ɪ n ɖ ɪ j aː", "government": "ɡ ə ʋ ə r n m eː n ʈ",
-    "company": "k ə m p ə n iː", "job": "dʒ ɔ b", "class": "k l aː s",
-    "teacher": "ʈ iː tʃ ə r", "market": "m aː r k eː ʈ", "road": "r oː ɖ",
-    "city": "s ɪ ʈ iː", "village": "ʋ ɪ l eː dʒ", "money": "m ə n iː",
-    "family": "f ɛː m ɪ l iː", "friend": "f r eː n ɖ", "english": "ɪ ŋ ɡ l ɪ ʃ",
-    "hindi": "ɦ ɪ n d̪ iː", "tv": "ʈ iː ʋ iː", "app": "ɛː p", "video": "ʋ iː ɖ ɪ j oː",
+# Common English words -> their usual Hindi (Devanagari) spelling. The phones
+# come from the Devanagari G2P, so a Latin token and its Devanagari spelling
+# always get the same phones. Loans are spelled without nukta, as in most
+# Hindi text (फोन, प्लीज); the nukta question is handled by ORTH_NUKTA.
+_ENGLISH_DEVA = {
+    "the": "द", "a": "अ", "an": "ऐन", "and": "ऐंड", "of": "ऑफ", "to": "टू",
+    "in": "इन", "is": "इज", "it": "इट", "on": "ऑन", "for": "फॉर", "you": "यू",
+    "yes": "यस", "no": "नो", "ok": "ओके", "okay": "ओके", "please": "प्लीज",
+    "thank": "थैंक", "thanks": "थैंक्स", "sorry": "सॉरी", "sir": "सर", "madam": "मैडम",
+    "school": "स्कूल", "college": "कॉलेज", "bank": "बैंक", "phone": "फोन",
+    "mobile": "मोबाइल", "computer": "कंप्यूटर", "office": "ऑफिस", "doctor": "डॉक्टर",
+    "station": "स्टेशन", "bus": "बस", "train": "ट्रेन", "ticket": "टिकट",
+    "hotel": "होटल", "police": "पुलिस", "car": "कार", "internet": "इंटरनेट",
+    "online": "ऑनलाइन", "time": "टाइम", "number": "नंबर", "india": "इंडिया",
+    "government": "गवर्नमेंट", "company": "कंपनी", "job": "जॉब", "class": "क्लास",
+    "teacher": "टीचर", "market": "मार्केट", "road": "रोड", "city": "सिटी",
+    "village": "विलेज", "money": "मनी", "family": "फैमिली", "friend": "फ्रेंड",
+    "english": "इंग्लिश", "hindi": "हिंदी", "tv": "टीवी", "app": "ऐप",
+    "video": "वीडियो",
 }  # fmt: skip
-ENGLISH_LEXICON: dict[str, tuple[str, ...]] = {
-    k: tuple(hp.canon(p) for p in v.split()) for k, v in _ENGLISH_RAW.items()
+ENGLISH_LEXICON: dict[str, str] = {
+    k: unicodedata.normalize("NFC", v) for k, v in _ENGLISH_DEVA.items()
 }
 
 # Ordered letter rules (Indian-English-like approximation). Longest match first.
@@ -350,11 +392,11 @@ _LATIN_RULES: list[tuple[str, tuple[str, ...]]] = [
 def _latin_phones(word: str) -> tuple[tuple[str, ...], set[str]]:
     w = word.lower()
     if w in ENGLISH_LEXICON:
-        return ENGLISH_LEXICON[w], {"code_mixed", "latin_lexicon"}
+        ph, fl = _devanagari_phones(ENGLISH_LEXICON[w])
+        return ph, fl | {"code_mixed", "latin_lexicon"}
     if not re.fullmatch(r"[a-z']+", w):
         raise G2PError(f"unsupported Latin token {word!r}")
     w = w.replace("'", "")
-    w = re.sub(r"(.)\1", r"\1", w)  # collapse double letters
     if len(w) > 3 and w.endswith("e") and w[-2] not in "aeiouy":
         w = w[:-1]  # silent final e
     out: list[str] = []
@@ -372,6 +414,9 @@ def _latin_phones(word: str) -> tuple[tuple[str, ...], set[str]]:
             if w.startswith(g, i):
                 out += ph
                 i += len(g)
+                # a doubled consonant letter is one phone (ll, tt, ss)
+                if len(g) == 1 and g not in "aeiou" and i < len(w) and w[i] == g:
+                    i += 1
                 break
     return tuple(out), {"code_mixed", "latin_rules"}
 
@@ -379,19 +424,28 @@ def _latin_phones(word: str) -> tuple[tuple[str, ...], set[str]]:
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
-def _script_runs(word: str) -> list[tuple[str, str]]:
+def _script_runs(word: str, strict: bool = True, bad: list | None = None) -> list[tuple[str, str]]:
     runs: list[tuple[str, str]] = []
     for ch in word:
-        if "ऀ" <= ch <= "ॿ":
+        if "\u0900" <= ch <= "\u097f":
             s = "deva"
         elif ch.isascii() and ch.isalpha() or ch == "'":
             s = "latin"
-        elif ch.isdigit():
+        elif ch in "0123456789":
             s = "digit"
         elif ch in ZERO_WIDTH:
             continue
         else:
-            raise G2PError(f"unsupported character U+{ord(ch):04X} {ch!r} in {word!r}")
+            msg = f"unsupported character U+{ord(ch):04X} {ch!r} in {word!r}"
+            if strict:
+                raise G2PError(msg)
+            bad.append(msg)
+            # accented Latin letter -> its ASCII base letter; anything else is skipped
+            base = unicodedata.normalize("NFKD", ch)[0]
+            if not (base.isascii() and base.isalpha()):
+                runs.append(("skip", ""))  # a skipped character ends the run (2.5 -> 2, 5)
+                continue
+            ch, s = base.lower(), "latin"
         if runs and runs[-1][0] == s:
             runs[-1] = (s, runs[-1][1] + ch)
         else:
@@ -399,37 +453,81 @@ def _script_runs(word: str) -> list[tuple[str, str]]:
     return runs
 
 
+def _schwa_count(phones: tuple[str, ...]) -> int:
+    return sum(1 for p in phones if p == "ə")
+
+
 @lru_cache(maxsize=200_000)
-def g2p_word(word: str, use_exceptions: bool = True) -> G2PResult:
+def g2p_word(
+    word: str,
+    use_exceptions: bool = True,
+    strict: bool = True,
+    underlying: bool = False,
+    canonicalize: bool = True,
+) -> G2PResult:
     """Convert one word (no spaces) to phones.
 
-    Raises :class:`G2PError` on unsupported characters or empty input.
+    ``strict=True`` raises :class:`G2PError` on unsupported characters,
+    malformed sequences or empty input; ``strict=False`` never raises and
+    flags ``malformed`` instead. ``underlying=True`` skips schwa deletion,
+    final lengthening and the exception lexicon. ``canonicalize=False``
+    skips step 0 (used in tests to check which spelling rules are
+    pronunciation-neutral without help).
     """
     w = unicodedata.normalize("NFC", word)
     w = "".join(ch for ch in w if ch not in ZERO_WIDTH)
     if not w or any(ch.isspace() for ch in w):
-        raise G2PError(f"g2p_word expects one non-empty word, got {word!r}")
-    if use_exceptions and w in EXCEPTIONS:
-        return G2PResult(word, EXCEPTIONS[w], frozenset({"exception"}))
-    runs = _script_runs(w)
+        if strict:
+            raise G2PError(f"g2p_word expects one non-empty word, got {word!r}")
+        return G2PResult(word, (), frozenset({"malformed"}))
+    ssa = {"ssa"} if "ष" in w else set()
+    if canonicalize:
+        w, _ = orth_word(w, "keep", G2P_CANONICAL_RULE_IDS)
+    if use_exceptions and not underlying and w in EXCEPTIONS:
+        flags = {"exception"} | ssa
+        under = g2p_word(w, use_exceptions=False, strict=strict, underlying=True)
+        if _schwa_count(under.phones) > _schwa_count(EXCEPTIONS[w]):
+            flags.add("schwa_deleted")
+        return G2PResult(word, EXCEPTIONS[w], frozenset(flags))
+    bad: list[str] = []
+    runs = _script_runs(w, strict, bad)
     phones: list[str] = []
-    flags: set[str] = set()
-    if len({s for s, _ in runs}) > 1:
+    flags: set[str] = set(ssa)
+    if bad:
+        flags.add("malformed")
+    if len({s for s, _ in runs if s != "skip"}) > 1:
         flags.add("mixed_script")
     for script, chunk in runs:
+        if script == "skip":
+            continue
         if script == "deva":
-            ph, fl = _devanagari_phones(chunk)
+            ph, fl = _devanagari_phones(chunk, strict, underlying)
         elif script == "latin":
-            ph, fl = _latin_phones(chunk)
+            try:
+                ph, fl = _latin_phones(chunk)
+            except G2PError:
+                if strict:
+                    raise
+                ph, fl = (), {"malformed", "code_mixed"}
         else:
             ph, fl = [], {"numeral"}
             for nw in _digits_to_words(chunk).split():
-                sub = g2p_word(nw, use_exceptions)
+                sub = g2p_word(nw, use_exceptions, strict, underlying)
                 ph = [*ph, *sub.phones]
+                fl |= sub.flags
         phones += ph
         flags |= fl
     hp.validate(phones)
     return G2PResult(word, tuple(phones), frozenset(flags))
+
+
+def safe_g2p(word: str) -> G2PResult:
+    """Lenient G2P: never raises; problems give the flag ``malformed``."""
+    return g2p_word(word, strict=False)
+
+
+def safe_phones_of(word: str) -> tuple[str, ...]:
+    return safe_g2p(word).phones
 
 
 def g2p_text(text: str, use_exceptions: bool = True) -> list[G2PResult]:
@@ -524,6 +622,5 @@ if __name__ == "__main__":
             print(f"  FAIL {w}\tgold /{g}/\tg2p /{h}/")
 
 
-for _table in (EXCEPTIONS, ENGLISH_LEXICON):
-    for _phones in _table.values():
-        hp.validate(list(_phones))
+for _phones in EXCEPTIONS.values():
+    hp.validate(list(_phones))
