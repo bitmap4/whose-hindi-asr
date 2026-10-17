@@ -11,5 +11,9 @@ if "$CONDA" env list | awk '{print $1}' | grep -qx sal; then
 fi
 "$CONDA" create -y -n sal --override-channels -c conda-forge python=3.11 pip
 "$CONDA" run -n sal --no-capture-output python -m pip install --no-cache-dir -r envs/ada-pip.txt
-"$CONDA" env export -n sal --no-builds | grep -v '^prefix:' > envs/ada.yml
+# Export; make it recreatable: no Anaconda defaults channel, PyTorch cu121 index for +cu121 wheels.
+"$CONDA" env export -n sal --no-builds | grep -v '^prefix:' \
+  | sed -e 's/^  - defaults$/  - nodefaults/' \
+        -e 's|^  - pip:$|  - pip:\n      - --extra-index-url https://download.pytorch.org/whl/cu121|' \
+  > envs/ada.yml
 "$CONDA" run -n sal python -c "import torch, transformers, onnxruntime; print(torch.__version__, transformers.__version__, onnxruntime.__version__, onnxruntime.get_available_providers())"
