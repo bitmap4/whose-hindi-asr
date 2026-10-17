@@ -5,6 +5,7 @@ Reads only inventories and literature codings (no ASR output). Writes:
   prereg/contrasts.csv            contrast definitions (Hindi targets, theory)
   prereg/inventories_selected.csv inventories used per L1
   prereg/distances.csv            L1-Hindi distances for H2
+  prereg/groups.csv               speakers per L_s group (needs W1's results/speakers.csv)
 
 Usage: uv run python scripts/phonology/derive_predictions.py
 """
@@ -75,7 +76,8 @@ def main() -> None:
             "lacks_contrast", "graded", "derived_graded", "substitution", "override", "source",
             "n_inventories", "inventory_ids", "per_inventory_lack", "primary_mean", "union",
             "best_source", "ra_only"] + [f"lacks_{r}" for r in ph.RULES[1:]]
-    write(pred[cols], PREREG / "predictions.csv")
+    write(pred[cols].rename(columns={"substitution": "predicted_substitution"}),
+          PREREG / "predictions.csv")
 
     write(pd.DataFrame([{
         "contrast": c.id, "name": c.name, "hindi_targets": " ".join(c.targets),
@@ -99,6 +101,31 @@ def main() -> None:
 
     ft = ph.feature_table(ph.load_phoible(csv))
     write(ph.distances(invs, pred, ft), PREREG / "distances.csv")
+
+    # Speakers per L_s group (speaker metadata only, from W1's results/speakers.csv).
+    spk_csv = ROOT / "results" / "speakers.csv"
+    if spk_csv.exists():
+        spk = pd.read_csv(spk_csv, dtype=str)
+        unknown = set(spk.l1_iso) - set(ph.LANG_BY_CODE)
+        if unknown:
+            raise SystemExit(f"speaker L1 codes without inventory: {unknown}")
+        n_by_l1 = spk.l1_iso.value_counts()
+        g = []
+        for c in ph.CONTRASTS:
+            sub = pred[pred.contrast == c.id]
+            lack = sub[sub.lacks_contrast == 1].l1_code
+            have = sub[(sub.lacks_contrast == 0) & (sub.l1_code != "hin")].l1_code
+            g.append({
+                "contrast": c.id, "confirmatory": int(c.id in tested),
+                "l1_lacking": " ".join(lack), "n_l1_lacking": len(lack),
+                "n_speakers_lacking": int(n_by_l1.reindex(lack).fillna(0).sum()),
+                "n_l1_having_nonnative": len(have),
+                "n_speakers_having_nonnative": int(n_by_l1.reindex(have).fillna(0).sum()),
+                "n_speakers_hindi": int(n_by_l1.get("hin", 0)),
+            })
+        write(pd.DataFrame(g), PREREG / "groups.csv")
+    else:
+        print(f"{spk_csv} not found; prereg/groups.csv not written")
 
     print("confirmatory contrasts:", ", ".join(tested))
     m = pred.pivot(index="l1_code", columns="contrast", values="lacks_contrast")

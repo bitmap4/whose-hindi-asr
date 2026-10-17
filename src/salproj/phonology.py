@@ -84,7 +84,7 @@ LANGUAGES: tuple[Language, ...] = (
     Language("guj", "Gujarati", "guja1252", ("guj",), "Indo-Aryan"),
     Language("kan", "Kannada", "nucl1305", ("kan",), "Dravidian"),
     Language("kas", "Kashmiri", "kash1277", ("kas",), "Indo-Aryan"),
-    Language("kok", "Konkani", "konk1267", ("knn", "gom", "kok"), "Indo-Aryan"),
+    Language("gom", "Konkani", "konk1267", ("knn", "gom", "kok"), "Indo-Aryan"),
     Language("mai", "Maithili", "mait1250", ("mai",), "Indo-Aryan"),
     Language("mal", "Malayalam", "mala1464", ("mal",), "Dravidian"),
     Language("mar", "Marathi", "mara1378", ("mar",), "Indo-Aryan"),

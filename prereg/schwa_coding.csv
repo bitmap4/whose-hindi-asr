@@ -11,7 +11,7 @@ dgo,0,,Ghai 1980: 65,all consonants except j w occur word-finally; final [ə] is
 guj,0,,Cardona & Suthar 2003,word-final consonants
 kan,1,C# -> Cu (epenthetic final u),Sridhar 1990,native words end in vowels; consonant-final loans take -u
 kas,0,,Koul & Wali 2006,word-final consonants
-kok,0,,Katre 1966,coding uncertain (see docs/phonology.md)
+gom,0,,Katre 1966,coding uncertain (see docs/phonology.md)
 mai,0,,Yadav 1996,coding uncertain: final short vowels are retained in some forms (see docs/phonology.md)
 mal,0.75,C# -> Cɨ (enunciative vowel) after obstruents,Asher & Kumari 1997,words end in vowels or one of the 'chillu' sonorants n ɳ r l ɭ
 mar,0,,Pandharipande 1997,word-final consonants
