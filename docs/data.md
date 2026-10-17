@@ -62,4 +62,39 @@ Utterance key: `utt_id` = audio file name without `.wav`, pattern `<fname>_f<rec
 Applied to reference and hypothesis: Unicode NFC; delete `[...]`; zero-width characters (U+200B/C/D, U+2060, U+FEFF) → space; Unicode punctuation and symbol characters (categories P*, S*, includes `।` `॥` `-`) → space; lowercase (Latin only is affected); collapse spaces.
 Not done (W3 owns these): nukta folding, chandrabindu/anusvara folding, spelling variants, number verbalisation, transliteration of Latin-script output.
 
+Relation to W3 `salproj.normalize.normalize_minimal` (default `digits="ascii"`): both do NFC, P*/S* → space (hyphen splits words), Latin lowercase, whitespace collapse. Differences: `normalize_min` also deletes `[...]` tags and zero-width characters; `normalize_minimal` maps Devanagari digits to ASCII and keeps a decimal point between digits. Measured on LAHAJA references: identical output on all 6152 `text` rows; on `verbatim` 1434 rows differ (1433 from tags, which `normalize_minimal` keeps as words such as `uhh`; 1 from a zero-width space). For hypotheses the only extra difference is digit handling. W1 WER uses `normalize_min`; orthography-normalised WER is W3's.
+
 Metrics (`python -m salproj.decode score`): `jiwer`. WER = Σ(S+D+I)/ΣN over utterances (corpus level). CER over Unicode code points after normalisation, spaces included. Primary reference: `text` (the field the LAHAJA README calls the cleaned transcript). Secondary: `verbatim` with tags removed.
+
+## Decoding settings (`salproj.decode`, `MODELS`)
+
+All: greedy, fp32 (Ada GPUs are GTX 1080 Ti; fp16 is slow on Pascal), no external LM, no prompt, one utterance per segment (all ≤ 27.8 s, so no long-form chunking), seed 0. Batches sorted by duration.
+
+| Output | Model, revision | Settings |
+|---|---|---|
+| `whisper-large-v3` | `openai/whisper-large-v3` @ `06f233fe` | `language=hi, task=transcribe, num_beams=1, do_sample=False, return_timestamps=False, max_new_tokens=440`, no temperature fallback. Weights: `model.safetensors` (fp16 on Hub) loaded as fp32. |
+| `mms-1b-all` | `facebook/mms-1b-all` @ `3d33597e` | adapter + tokenizer `target_lang=hin`; CTC argmax over valid frames, collapse repeats, drop blank. |
+| `indicconformer-600m-ctc`, `-rnnt` | `ai4bharat/indic-conformer-600m-multilingual` @ `2a77d305` | model's remote code, `model(wav, "hi", "ctc")` and `model(wav, "hi", "rnnt")`, batch 1; ONNX Runtime. |
+
+Output: `results/decodes/<output>.jsonl.gz`, one JSON object per line: `utt_id, speaker_id, duration, scenario, ref_verbatim, ref_normalized, ref_text, hyp`. Sidecar `<file>.meta.json`: decode and merge git SHA, model id and revision, parameters, GPU, library versions, dates. The files are gzipped because plain JSONL is about 4.8 MB, over the 1 MB limit in `docs/conventions.md`. Per-utterance error counts: `results/decodes/<output>.scores.csv`.
+
+## Ada workflow
+
+Paths on Ada: code `~/sal-project`, env `~/miniconda3/envs/sal`, data and HF model cache `~/sal-project/data/{lahaja,hf_hub}` (git-ignored, about 12 GB), shard outputs `~/sal-project/outputs/decodes`, logs `~/sal-project/logs`. Jobs copy data and models to `/ssd_scratch/$USER/sal` and run offline (`HF_HUB_OFFLINE=1`).
+
+1. Env (once): `bash scripts/ada/make_env.sh` (conda-forge only; pip part in `envs/ada-pip.txt`; full export in `envs/ada.yml`).
+2. Local: `bash scripts/ada/sync.sh` (needs committed code; writes `.git_sha` on Ada).
+3. Ada login node: `hf auth login` (once, interactive), then `bash scripts/ada/fetch.sh`.
+4. Ada: smoke test `sbatch --array=0 slurm/decode.sbatch whisper-large-v3 8 8 16`, then full runs:
+   `sbatch --array=0-7 slurm/decode.sbatch whisper-large-v3 8 8`,
+   `sbatch --array=0-7 slurm/decode.sbatch mms-1b-all 8 4`,
+   `sbatch --array=0-7 slurm/decode.sbatch indicconformer-600m 8 1`.
+5. Local: `bash scripts/ada/pull.sh`; `uv run python -m salproj.decode merge --output <output> --parquet-dir data/lahaja/data` for each output; `uv run python -m salproj.decode score`.
+
+## Pre-registration gate
+
+`score --by-l1 results/wer_by_l1.csv` exits with an error until git tag `prereg-v1` exists (`docs/conventions.md`: no error statistics by L1 before the tag). `score` without `--by-l1` writes only overall and Read/Extempore WER.
+
+## Published reference numbers (LAHAJA paper, overall WER)
+
+Whisper large-v3 32.4%; MMS 34.4%; IndicConformer-family models about 14–19%.

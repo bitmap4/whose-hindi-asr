@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import platform
 import subprocess
 import time
 from pathlib import Path
@@ -139,6 +140,17 @@ DECODERS = {"whisper-large-v3": _decode_whisper, "mms-1b-all": _decode_mms,
             "indicconformer-600m": _decode_indicconformer}
 
 
+def _device_name(device: str) -> str:
+    import torch
+
+    if device.startswith("cuda"):
+        return torch.cuda.get_device_name(0)
+    if device == "mps":
+        r = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True)
+        return f"Apple MPS ({r.stdout.strip()})"
+    return f"cpu ({platform.processor()})"
+
+
 def cmd_run(args) -> None:
     import torch
 
@@ -146,6 +158,8 @@ def cmd_run(args) -> None:
     cfg = MODELS[args.model]
     if args.device.startswith("cuda") and not torch.cuda.is_available():
         raise RuntimeError("CUDA requested but not available")
+    if args.device == "mps" and not torch.backends.mps.is_available():
+        raise RuntimeError("MPS requested but not available")
     meta = data.load_meta(args.parquet_dir)
     ids = meta["utt_id"].tolist()[args.shard::args.nshards]
     if args.limit:
@@ -171,7 +185,7 @@ def cmd_run(args) -> None:
     import transformers
     data.write_meta(out, model=args.model, hf_id=cfg["hf_id"], revision=cfg["revision"],
                     params=cfg["params"], batch_size=args.batch_size, device=args.device,
-                    gpu=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+                    gpu=_device_name(args.device), host=platform.node(),
                     torch=torch.__version__, transformers=transformers.__version__,
                     seed=SEED, shard=args.shard, nshards=args.nshards, limit=args.limit,
                     n_utts=len(ids), audio_seconds=round(sum(len(w) for _, w in utts) / data.SAMPLE_RATE, 1),
