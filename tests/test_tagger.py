@@ -25,9 +25,10 @@ def test_correct_tokens_have_no_tag():
 
 
 def test_precedence_order_is_documented():
-    assert PRECEDENCE[:6] == (
+    assert PRECEDENCE[:7] == (
         "segmentation",
         "orthographic",
+        "homophone",
         "morphosyntactic",
         "phonological",
         "named_entity",
@@ -68,7 +69,9 @@ def test_morph_gender_agreement():
 
 def test_morph_participle_and_number():
     assert one("वह जाता है", "वह जाती है").primary == "morphosyntactic"
-    assert one("वे आते हैं", "वे आते है").primary == "morphosyntactic"
+    assert one("वे आते", "वे आता").primary == "morphosyntactic"
+    # nasal-only difference is not morphosyntax (B3): left to phonology
+    assert one("वे आते हैं", "वे आते है").primary == "phonological"
     assert one("बात करो", "बातें करो").primary == "morphosyntactic"
 
 
@@ -103,11 +106,17 @@ def test_phonological_rejects_large_substitution():
     assert one("टाल", "माल").primary == "lexical"  # ʈ -> m costs 1.0
 
 
-def test_phonological_rejects_more_than_k_edits():
-    t = one("दादाजी", "ताटेजी")  # three small edits in six phones, k = 2
+def test_phonological_caps_unpredicted_edits_by_rate():
+    # m->n, l->r, aː->iː: three small but unpredicted edits in four phones
+    t = one("मेला", "नेरी")
     assert t.primary == "lexical"
-    cfg = TaggerConfig(k=3)
-    assert one("दादाजी", "ताटेजी", cfg).primary == "phonological"
+    assert one("मेला", "नेरी", TaggerConfig(rate=1.0)).primary == "phonological"
+
+
+def test_predicted_pairs_do_not_count_against_the_cap():
+    assert one("चाट", "सात").primary == "phonological"  # tʃ->s, ʈ->t̪ both predicted
+    cfg = TaggerConfig(predicted_pairs=frozenset())
+    assert one("चाट", "सात", cfg).primary == "lexical"
 
 
 def test_phonological_rejects_change_of_more_than_half_the_word():
@@ -158,11 +167,24 @@ def test_segmentation_split_and_merge():
     assert [t.primary for t in tags] == ["segmentation", "segmentation"]
 
 
-def test_fuzzy_split_adds_phonological():
+def test_fuzzy_split_is_reported_in_details():
     _, tags = tag_pair("मेघालय", "मेघा लाय")
-    assert tags[0].primary == "segmentation"
-    assert "phonological" in tags[0].tags
-    assert tags[0].details["concat_match"] == "fuzzy"
+    assert tags[0].op == "S" and tags[0].details["fuzzy"] == ("split", (0, 1))
+
+
+def test_homophone_and_ssa():
+    assert one("जाति", "जाती").primary == "homophone"
+    assert one("भाषा", "भाशा").primary == "orthographic"
+
+
+def test_final_vowel_epenthesis_is_one_predicted_edit():
+    t = one("सड़क", "सड़कु")
+    assert t.primary == "phonological" and t.details["phone_edits"] == 1
+
+
+def test_details_carry_both_error_definitions():
+    t = one("गुरु आए", "गुरू आए")
+    assert t.details["err_string"] == 1 and t.details["err_phone"] == 0
 
 
 def test_plain_deletion_and_insertion():
@@ -183,3 +205,36 @@ def test_tag_alignment_accepts_prebuilt_alignment():
 
     tags = tag_alignment(align("मेरा घर", "मेरी घर"))
     assert tags[0].primary == "morphosyntactic"
+
+
+# --- predicted substitutions (prereg/predictions.csv) and delta -------------
+def _prediction_texts():
+    import csv
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "prereg" / "predictions.csv"
+    with path.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(ln for ln in f if not ln.startswith("#")))
+    return {r["predicted_substitution"] for r in rows}
+
+
+def test_every_predicted_substitution_text_is_mapped():
+    import unicodedata
+
+    from salproj.tagger import PREDICTED_SUBSTITUTIONS
+
+    missing = {
+        t
+        for t in _prediction_texts()
+        if unicodedata.normalize("NFC", t) not in PREDICTED_SUBSTITUTIONS
+    }
+    assert not missing
+
+
+def test_delta_admits_every_predicted_pair_with_margin():
+    from salproj.align import sub_cost
+    from salproj.tagger import PREDICTED_PAIRS
+
+    delta = TaggerConfig().delta
+    costs = [sub_cost(*sorted(p)) for p in PREDICTED_PAIRS]
+    assert max(costs) <= delta - 0.05  # no predicted pair sits at the threshold
