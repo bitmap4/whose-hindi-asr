@@ -1,0 +1,17 @@
+# generated_by=scripts/phonology/derive_predictions.py git_sha=e1110fd68a072e5e0bcc64ddd1782f3083d67827 date=2026-10-17
+# phoible=https://github.com/phoible/dev tag=v2.0 commit=862bec9af5db42e3c9ceedeaa378bf4c6fa0ec8b sha256=cc19b7a15b7614f6c10d359cb62fbbf8692da46aef53feb1de09a561e336b618
+# rule: graded = mean lack over inventories (lack per inventory = mean of core-only and all-segment scores); lacks_contrast = graded > 0.5; seed: none (deterministic)
+contrast,confirmatory,l1_lacking,n_l1_lacking,n_speakers_lacking,n_l1_having_nonnative,n_speakers_having_nonnative,n_speakers_hindi
+DENT_RETRO,1,asm brx,2,12,16,110,10
+ASP,0,tam,1,5,17,117,10
+BREATHY,1,brx dgo kas pan tam,5,31,13,91,10
+VOICING,0,,0,0,18,122,10
+SIB,1,asm brx npi ory tam,5,30,13,92,10
+AFFRIC,1,asm brx,2,12,16,110,10
+V_B,0,,0,0,18,122,10
+Z,1,ben dgo guj mai mal npi ory tam tel,9,67,9,55,10
+F,1,asm ben brx dgo kas gom mai npi ory tam,10,66,8,56,10
+FLAP,1,asm brx kan kas gom mal mar npi ory tam tel,11,81,7,41,10
+VLEN,1,asm ben brx mai npi ory,6,41,12,81,10
+NASAL,1,brx kan mal mar tam tel,6,48,12,74,10
+SCHWA,1,kan mal ory snd tam tel,6,49,12,73,10

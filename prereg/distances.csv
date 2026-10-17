@@ -1,4 +1,4 @@
-# generated_by=scripts/phonology/derive_predictions.py git_sha=88017843ad3841ee931eb6886ef5f6144eca9aa2 date=2026-10-17
+# generated_by=scripts/phonology/derive_predictions.py git_sha=e1110fd68a072e5e0bcc64ddd1782f3083d67827 date=2026-10-17
 # phoible=https://github.com/phoible/dev tag=v2.0 commit=862bec9af5db42e3c9ceedeaa378bf4c6fa0ec8b sha256=cc19b7a15b7614f6c10d359cb62fbbf8692da46aef53feb1de09a561e336b618
 # rule: graded = mean lack over inventories (lack per inventory = mean of core-only and all-segment scores); lacks_contrast = graded > 0.5; seed: none (deterministic)
 l1,l1_code,family,d_contrast_graded_all,d_contrast_graded_tested,d_contrast_binary_tested,n_contrasts_lacking,d_jaccard_inventory,d_jaccard_consonants,d_feature_hindi_to_l1,hindi_segments_missing,n_consensus_segments
@@ -10,7 +10,7 @@ Dogri,dgo,Indo-Aryan,0.23076923076923078,0.3,0.3,3,0.3508771929824561,0.33333333
 Gujarati,guj,Indo-Aryan,0.19230769230769232,0.25,0.1,1,0.19999999999999996,0.20512820512820518,0.001589825119236884,z ɪ̃ ʊ̃,57
 Kannada,kan,Dravidian,0.2692307692307692,0.35,0.3,3,0.368421052631579,0.21052631578947367,0.011128775834658189,ã ẽ ĩ õ ũ ɔ ə ə̃ ɛ ɦ ɪ ɪ̃ ɽ ʊ ʊ̃,42
 Kashmiri,kas,Indo-Aryan,0.2564102564102564,0.3333333333333333,0.3,3,0.3392857142857143,0.3142857142857143,0.009538950715421305,bʱ dʱ d̠ʒʱ f z æ ɖʱ ɛ ɡʱ ɪ ɪ̃ ɽ ʊ ʊ̃,42
-Konkani,kok,Indo-Aryan,0.36538461538461536,0.425,0.2,2,0.33870967741935487,0.3414634146341463,0.006889242183359831,f z æ ɦ ɪ ɪ̃ ɽ ʃ ʊ ʊ̃,52
+Konkani,gom,Indo-Aryan,0.36538461538461536,0.425,0.2,2,0.33870967741935487,0.3414634146341463,0.006889242183359831,f z æ ɦ ɪ ɪ̃ ɽ ʃ ʊ ʊ̃,52
 Maithili,mai,Indo-Aryan,0.38461538461538464,0.45,0.3,3,0.30508474576271183,0.2894736842105263,0.006889242183359831,f l z ɛ ɦ ɪ ɪ̃ ʃ ʊ ʊ̃,49
 Malayalam,mal,Dravidian,0.40384615384615385,0.475,0.4,4,0.3833333333333333,0.275,0.008479067302596715,ã ẽ ĩ õ ũ z ɔ ə̃ ɛ ɦ ɪ ɪ̃ ɽ ʊ̃,46
 Marathi,mar,Indo-Aryan,0.15384615384615385,0.2,0.2,2,0.4,0.30000000000000004,0.0100688924218336,ã ẽ ĩ õ ũ z ə̃ ɛ ɦ ɪ ɪ̃ ɽ ʃ ʊ ʊ̃,45

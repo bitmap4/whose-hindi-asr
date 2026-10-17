@@ -1,4 +1,4 @@
-# generated_by=scripts/phonology/derive_predictions.py git_sha=88017843ad3841ee931eb6886ef5f6144eca9aa2 date=2026-10-17
+# generated_by=scripts/phonology/derive_predictions.py git_sha=e1110fd68a072e5e0bcc64ddd1782f3083d67827 date=2026-10-17
 # phoible=https://github.com/phoible/dev tag=v2.0 commit=862bec9af5db42e3c9ceedeaa378bf4c6fa0ec8b sha256=cc19b7a15b7614f6c10d359cb62fbbf8692da46aef53feb1de09a561e336b618
 # rule: graded = mean lack over inventories (lack per inventory = mean of core-only and all-segment scores); lacks_contrast = graded > 0.5; seed: none (deterministic)
 l1_code,l1,inventory_id,source,reference,dialect,n_segments,n_marginal,reassigned
@@ -26,8 +26,8 @@ kan,Kannada,2277,ea,107876,Kannada (Standard),44,0,
 kas,Kashmiri,174,spa,KelkarTrisal1964,NA,56,0,
 kas,Kashmiri,389,upsid,Bhat1987; KelkarTrisal1964; Zakharin1974; ZakharinEdelman1971,NA,55,0,
 kas,Kashmiri,1738,ra,1738_Handoo1973,NA,56,0,
-kok,Konkani,422,upsid,Gajendragadkar1970; Madtha1984; Major1979,NA,37,1,
-kok,Konkani,1747,ra,1747_Katre1966,NA,45,0,
+gom,Konkani,422,upsid,Gajendragadkar1970; Madtha1984; Major1979,NA,37,1,
+gom,Konkani,1747,ra,1747_Katre1966,NA,45,0,
 mai,Maithili,1761,ra,1761_Davis1984,NA,42,0,
 mai,Maithili,2302,ea,100378,Maithili (Madhubani),51,0,
 mal,Malayalam,1762,ra,1762_Syamala1972,NA,43,0,
