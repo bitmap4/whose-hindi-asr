@@ -115,6 +115,12 @@ REASSIGNED_INVENTORIES: dict[str, tuple[str, str]] = {
     ),
 }
 
+# L1s whose tones come from lost voiced aspiration, so Hindi Cʱ is predicted to surface as
+# C + tone (substitution text only; L_s is still derived from the inventories).
+# Dogri: Ghai 1980: 53-54. Punjabi: Shackle 2003 (in Cardona & Jain, The Indo-Aryan Languages).
+# Bodo tone is lexical and not from aspirate loss, so it is not listed.
+ASPIRATE_TONOGENESIS = {"dgo", "pan"}
+
 # Source hierarchy for the 'best-source' sensitivity rule (most detailed first).
 # PH/UZ entries in our set are JIPA Illustrations or phonetic monographs.
 SOURCE_RANK = {"ph": 0, "uz": 0, "ea": 1, "upsid": 2, "spa": 3, "ra": 4, "nonphoible": 1}
@@ -647,7 +653,7 @@ def predicted_substitution(contrast: Contrast, invs: list[Inventory]) -> str:
     """Substitution implied by the L1 inventories (pooled, all segments)."""
     segs = _pooled(invs)
     has = {(s.kind, s.base) for s in segs}
-    tonal = any(inv.has_tone for inv in invs)
+    tonal = bool(invs) and invs[0].lang in ASPIRATE_TONOGENESIS
     cid = contrast.id
     if cid == "SIB":
         votes = [_sibilants(inv.segs) for inv in invs]
