@@ -36,7 +36,8 @@ MODELS: dict[str, dict] = {
         "hf_id": "facebook/mms-1b-all",
         "revision": "3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
         "params": {"target_lang": "hin", "decoding": "greedy CTC (argmax, collapse, drop blank)",
-                   "dtype": "float32", "lm": None},
+                   "dtype": "float32", "lm": None,
+                   "mps_note": "on device=mps the conv feature encoder runs on CPU"},
     },
     # One run produces both outputs (same encoder, two decoder heads).
     "indicconformer-600m": {
@@ -100,6 +101,12 @@ def _decode_mms(cfg, utts, device, batch_size):
                                            torch_dtype=torch.float32).to(device).eval()
     if proc.tokenizer.target_lang != lang:
         raise RuntimeError(f"tokenizer target_lang={proc.tokenizer.target_lang}, expected {lang}")
+    if device == "mps":
+        # MPS conv1d fails when the output length exceeds 65536 frames (utterances > ~20 s
+        # at the first conv layer). Run the conv feature encoder on CPU, the rest on MPS.
+        fe = model.wav2vec2.feature_extractor.to("cpu")
+        fe_forward = fe.forward
+        fe.forward = lambda x: fe_forward(x.to("cpu")).to(device)
     out = {}
     for batch in _batches(utts, batch_size):
         enc = proc([w for _, w in batch], sampling_rate=data.SAMPLE_RATE, padding=True,
