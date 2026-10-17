@@ -11,6 +11,8 @@
 #SBATCH --mem=32G
 #SBATCH --time=01:30:00
 #SBATCH --job-name=sal-decode
+# gnode004: GPU not visible inside jobs (nvidia-smi: No devices found), 2026-10-17
+#SBATCH --exclude=gnode004
 #SBATCH --output=logs/%x-%A_%a.out
 set -euo pipefail
 MODEL=$1; NSHARDS=$2; BS=$3; LIMIT=${4:-0}
@@ -20,6 +22,7 @@ conda activate sal
 export SALPROJ_GIT_SHA=$(cat .git_sha)
 export PYTHONPATH="$PWD/src"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 
 # Stage audio and model cache on node-local SSD.
 SCR=/ssd_scratch/$USER/sal
