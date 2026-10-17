@@ -4,6 +4,7 @@ import pytest
 
 from salproj import hindi_phones as hp
 from salproj.align import align, align_phones, concat_match, phone_distance, sub_cost
+from salproj.g2p import phones_of
 
 
 def test_sub_cost_properties():
@@ -76,13 +77,87 @@ def test_merge_and_phone_distribution():
     assert a.ref_phones == ["aː", "dʒ"] and b.ref_phones == ["k", "ə", "l"]
 
 
-def test_fuzzy_split_and_disable():
+def test_fuzzy_match_is_a_diagnostic_not_an_op():
     # one vowel differs inside a 1 -> 2 split
     assert concat_match(["मेघालय"], ["मेघा", "लाय"]) == "fuzzy"
-    al = align("मेघालय", "मेघा लाय", split_tau=0)
-    assert [t.op for t in al.ops] == ["S", "I"]
     al = align("मेघालय", "मेघा लाय")
-    assert al.tokens[0].op == "SPLIT"
+    assert [t.op for t in al.ops] == ["S", "I"]
+    assert al.tokens[0].fuzzy == ("split", (0, 1))
+    assert align("मेघालय", "मेघा लाय", split_tau=0).tokens[0].fuzzy is None
+    al = align("आज कल", "आजकाल")
+    assert sorted(t.op for t in al.tokens) == ["D", "S"]
+    assert al.tokens[0].fuzzy == ("merge", (0, 1)) == al.tokens[1].fuzzy
+
+
+def test_fuzzy_never_beats_correct_plus_insertion():
+    for ref, hyp in [("घर गया", "घर अ गया"), ("प्रधानमंत्री ने कहा", "प्रधानमंत्री कहा")]:
+        al = align(ref, hyp)
+        assert all(t.op in ("C", "D") for t in al.tokens)
+        assert sum(t.err_string for t in al.tokens) == len(ref.split()) - len(al.hyp_words) + len(
+            al.insertions
+        )
+
+
+def test_err_string_and_err_phone():
+    al = align("गुरु घर दुःख", "गुरू घर दुख")
+    assert [t.err_string for t in al.tokens] == [1, 0, 1]
+    assert [t.err_phone for t in al.tokens] == [0, 0, 0]
+    al = align("राम घर", "राम")
+    assert al.tokens[1].err_phone == 1
+    al = align("हिंदुस्तान", "हिंदु स्तान")
+    assert al.tokens[0].op == "SPLIT" and al.tokens[0].err_string == 1
+    assert al.tokens[0].err_phone == 0
+    # nukta: phonological under keep, equal under strip_loan
+    assert align("ज़रूर", "जरूर").tokens[0].err_phone == 1
+    assert align("ज़रूर", "जरूर", nukta="strip_loan").tokens[0].err_phone == 0
+
+
+def test_unit_cost_option():
+    ref, hyp = list(phones_of("ट्रक")), list(phones_of("तक"))
+    assert {(p.ref, p.hyp) for p in align_phones(ref, hyp) if p.op == "S"} == {("ʈ", "t̪")}
+    unit = {(p.ref, p.hyp) for p in align_phones(ref, hyp, cost="unit") if p.op == "S"}
+    assert unit == {("r", "t̪")}
+    with pytest.raises(ValueError):
+        align_phones(ref, hyp, cost="other")
+
+
+def test_malformed_tokens_are_flagged_not_raised():
+    al = align("राम घर गया", "कोी घर আমি")
+    assert [t.op for t in al.tokens] == ["S", "C", "S"]
+    assert al.tokens[0].hyp_malformed and al.tokens[2].hyp_malformed
+    assert not al.tokens[1].hyp_malformed
+
+
+def test_random_unicode_never_raises():
+    import random
+
+    rng = random.Random(20261018)
+    pools = [
+        (0x0900, 0x097F),  # Devanagari incl. stray signs
+        (0x0980, 0x09FF),  # Bengali
+        (0x0020, 0x007E),  # ASCII
+        (0x00A0, 0x024F),  # Latin-1 / Latin Extended
+        (0x2000, 0x206F),  # punctuation, zero-width
+        (0x1F300, 0x1F5FF),  # symbols
+    ]
+    from salproj.tagger import tag_pair
+
+    for _ in range(300):
+
+        def rand_text():
+            n = rng.randint(0, 12)
+            out = []
+            for _ in range(n):
+                lo, hi = rng.choice(pools)
+                out.append(chr(rng.randint(lo, hi)))
+                if rng.random() < 0.2:
+                    out.append(" ")
+            return "".join(out)
+
+        ref, hyp = rand_text(), rand_text()
+        al, _ = tag_pair(ref, hyp)
+        assert len(al.tokens) == len(al.ref_words)
+        align(ref, hyp)  # raw (unnormalised) text must not raise either
 
 
 def test_unrelated_words_are_not_split():

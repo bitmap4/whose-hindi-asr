@@ -2,36 +2,56 @@
 
 Word level
 ----------
-Levenshtein alignment over word lists with five moves:
+Dynamic programming over word lists with six moves:
 
-====== ==================================================== ======
+====== ==================================================== ==============
 op     meaning                                              cost
-====== ==================================================== ======
-C      ref word == hyp word                                 0
-S      substitution                                         1
-D      deletion (ref word, no hyp word)                     1
-I      insertion (hyp word, no ref word)                    1
-SPLIT  1 ref word <-> 2..``max_span`` hyp words             1
-MERGE  2..``max_span`` ref words <-> 1 hyp word             1
-====== ==================================================== ======
+====== ==================================================== ==============
+C      ref word == hyp word                                 (0, 0, 0)
+S      substitution                                         (1, 1, d)
+D      deletion (ref word, no hyp word)                     (1, 1, 0)
+I      insertion (hyp word, no ref word)                    (1, 0, 0)
+SPLIT  1 ref word <-> 2..``max_span`` hyp words             (1, 1, 0)
+MERGE  k = 2..``max_span`` ref words <-> 1 hyp word         (1, k, 0)
+====== ==================================================== ==============
 
-A SPLIT/MERGE move is allowed only when the two sides match after
-concatenation (see :func:`concat_match`): the strings without spaces are
-equal, or their G2P phone strings are equal, or (fuzzy) the feature-weighted
-phone distance divided by the longer length is at most ``split_tau``.
-A substitution costs ``1 + S_TIEBREAK * d`` where ``d`` is the normalised
-phone distance of the two words, so equal-error alignments prefer
-phonetically close pairs. Remaining ties are broken in the order C,
-SPLIT/MERGE, S, D, I.
+Path costs are tuples, summed move by move and compared lexicographically
+over the *whole path*: (1) number of edit moves, (2) number of reference
+tokens that are not C, (3) sum over substitutions of ``d``, the normalised
+phone distance of the two words (so equal-error paths pair phonetically
+close words). Remaining exact ties are broken by the last move in the order
+C, SPLIT/MERGE, S, D, I (deterministic).
+
+SPLIT/MERGE is allowed only when the concatenation matches *exactly*: equal
+strings without spaces, or equal G2P phone strings (:func:`concat_match`).
+A fuzzy match (phone distance / longer length <= ``split_tau``) is never an
+op; it is recorded as a diagnostic (``TokenAlignment.fuzzy``) on S tokens
+whose neighbours are insertions (fuzzy split) or deletions (fuzzy merge).
+
+The G2P is run in lenient mode (:func:`salproj.g2p.safe_g2p`), so no
+hypothesis or reference text makes :func:`align` raise. Words the G2P had to
+repair carry ``hyp_malformed`` / ``ref_malformed``.
+
+Two token error definitions (the pre-registration chooses one):
+
+``err_string``
+    1 iff op != C (string equality after the caller's normalisation).
+``err_phone``
+    1 iff the phones of the aligned hypothesis differ from the phones of the
+    reference after orthographic normalisation (``nukta`` mode). SPLIT and
+    MERGE compare concatenated phones: either the per-word phones joined, or
+    the G2P of the joined words, so a pure word-boundary difference
+    (हिंदुस्तान / हिंदु स्तान) is 0. D is 1; C is 0. Empty phones never match.
 
 Phone level
 -----------
-Weighted Levenshtein over phone symbols. Insertion and deletion cost 1.
-Substitution cost is :func:`sub_cost`, a feature distance in [0, 1]
-(``ʈ↔t̪`` = 0.25, ``tʃ↔s`` = 0.55, ``ʈ↔m`` = 1.0). For SPLIT the ref phones
-are aligned to the concatenated hyp phones; for MERGE the concatenated ref
-phones are aligned to the hyp phones and the pairs are given back to each
-ref token by ref-phone position.
+Levenshtein over phone symbols. Insertion and deletion cost 1.
+``cost="feature"`` (default): substitution cost :func:`sub_cost`, a feature
+distance in [0, 1] (``ʈ↔t̪`` = 0.25, ``tʃ↔s`` = 0.55, ``ʈ↔m`` = 1.0).
+``cost="unit"``: every substitution costs 1. For SPLIT the ref phones are
+aligned to the concatenated hyp phones; for MERGE the concatenated ref phones
+are aligned to the hyp phones and the pairs are given back to each ref token
+by ref-phone position.
 """
 
 from __future__ import annotations
@@ -40,9 +60,11 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
 from salproj import hindi_phones as hp
-from salproj.g2p import phones_of
+from salproj.g2p import G2PResult, safe_g2p
+from salproj.normalize import orth_word
 
 __all__ = [
+    "COSTS",
     "INDEL_COST",
     "Alignment",
     "PhonePair",
@@ -52,14 +74,12 @@ __all__ = [
     "concat_match",
     "phone_distance",
     "sub_cost",
+    "unit_cost",
 ]
 
 INDEL_COST = 1.0
-# Word-level substitutions cost 1 + S_TIEBREAK * (normalised phone distance),
-# so that among alignments with the same number of errors the one that pairs
-# phonetically closer words wins. Small enough never to change the error count
-# for utterances shorter than 1/S_TIEBREAK words.
-S_TIEBREAK = 1e-4
+COSTS = ("feature", "unit")
+
 
 _CORONAL = {"dental", "alveolar", "retroflex", "postalveolar", "palatal"}
 _LABIAL = {"bilabial", "labiodental"}
@@ -148,8 +168,22 @@ class PhonePair:
         return "C" if self.ref == self.hyp else "S"
 
 
-def align_phones(ref: Sequence[str], hyp: Sequence[str]) -> list[PhonePair]:
+def unit_cost(a: str, b: str) -> float:
+    """Unit substitution cost: 0 if equal, else 1."""
+    return 0.0 if a == b else 1.0
+
+
+def _cost_fn(cost: str) -> Callable[[str, str], float]:
+    if cost == "feature":
+        return sub_cost
+    if cost == "unit":
+        return unit_cost
+    raise ValueError(f"cost must be one of {COSTS}, got {cost!r}")
+
+
+def align_phones(ref: Sequence[str], hyp: Sequence[str], cost: str = "feature") -> list[PhonePair]:
     """Minimum-cost phone alignment (ties: substitution, deletion, insertion)."""
+    sc = _cost_fn(cost)
     n, m = len(ref), len(hyp)
     d = [[0.0] * (m + 1) for _ in range(n + 1)]
     for i in range(1, n + 1):
@@ -159,7 +193,7 @@ def align_phones(ref: Sequence[str], hyp: Sequence[str]) -> list[PhonePair]:
     for i in range(1, n + 1):
         for j in range(1, m + 1):
             d[i][j] = min(
-                d[i - 1][j - 1] + sub_cost(ref[i - 1], hyp[j - 1]),
+                d[i - 1][j - 1] + sc(ref[i - 1], hyp[j - 1]),
                 d[i - 1][j] + INDEL_COST,
                 d[i][j - 1] + INDEL_COST,
             )
@@ -168,7 +202,7 @@ def align_phones(ref: Sequence[str], hyp: Sequence[str]) -> list[PhonePair]:
     eps = 1e-9
     while i > 0 or j > 0:
         if i > 0 and j > 0:
-            c = sub_cost(ref[i - 1], hyp[j - 1])
+            c = sc(ref[i - 1], hyp[j - 1])
             if abs(d[i][j] - (d[i - 1][j - 1] + c)) < eps:
                 pairs.append(PhonePair(ref[i - 1], hyp[j - 1], c))
                 i, j = i - 1, j - 1
@@ -183,9 +217,9 @@ def align_phones(ref: Sequence[str], hyp: Sequence[str]) -> list[PhonePair]:
     return pairs
 
 
-def phone_distance(ref: Sequence[str], hyp: Sequence[str]) -> float:
+def phone_distance(ref: Sequence[str], hyp: Sequence[str], cost: str = "feature") -> float:
     """Total cost of :func:`align_phones`."""
-    return sum(p.cost for p in align_phones(ref, hyp))
+    return sum(p.cost for p in align_phones(ref, hyp, cost))
 
 
 @dataclass
@@ -195,7 +229,10 @@ class TokenAlignment:
     ``op`` is one of C, S, D, I, SPLIT, MERGE. ``hyp_indices`` lists the hyp
     words aligned to this token; for MERGE, ``group_ref_indices`` lists all
     ref tokens that share the hyp word. ``phone_pairs`` holds the pairs that
-    belong to this token.
+    belong to this token. ``err_string`` / ``err_phone``: see module doc.
+    ``fuzzy``: ``None``, or ``("split", hyp indices)`` / ``("merge", ref
+    indices)`` when an S token and its inserted/deleted neighbours match
+    fuzzily after concatenation (diagnostic only).
     """
 
     ref_index: int | None
@@ -205,7 +242,12 @@ class TokenAlignment:
     op: str
     phone_pairs: list[PhonePair] = field(default_factory=list)
     group_ref_indices: tuple[int, ...] = ()
-    concat_match: str | None = None  # "string" | "phones" | "fuzzy" for SPLIT/MERGE
+    concat_match: str | None = None  # "string" | "phones" for SPLIT/MERGE
+    err_string: int = 0
+    err_phone: int = 0
+    ref_malformed: bool = False
+    hyp_malformed: bool = False
+    fuzzy: tuple | None = None
 
     @property
     def correct(self) -> bool:
@@ -225,6 +267,7 @@ class Alignment:
     ref_words: list[str]
     hyp_words: list[str]
     ops: list[TokenAlignment]  # in order, including insertions
+    cost: str = "feature"
 
     @property
     def tokens(self) -> list[TokenAlignment]:
@@ -243,102 +286,123 @@ class Alignment:
 
 
 PhoneFn = Callable[[str], Sequence[str]]
+G2PFn = Callable[[str], G2PResult]
+
+
+def _safe_phones(word: str) -> tuple[str, ...]:
+    return safe_g2p(word).phones
 
 
 def concat_match(
     left: Sequence[str],
     right: Sequence[str],
-    phones: PhoneFn = phones_of,
+    phones: PhoneFn = _safe_phones,
     split_tau: float = 0.25,
+    cost: str = "feature",
 ) -> str | None:
     """Does the concatenation of ``left`` words match that of ``right`` words?
 
-    Returns ``"string"``, ``"phones"``, ``"fuzzy"`` or ``None``.
+    Returns ``"string"``, ``"phones"``, ``"fuzzy"`` or ``None``. Only the
+    first two allow a SPLIT/MERGE op in :func:`align`.
     """
     if "".join(left) == "".join(right):
         return "string"
     pl = [p for w in left for p in phones(w)]
     pr = [p for w in right for p in phones(w)]
-    if pl == pr:
+    if pl == pr and pl:
         return "phones"
-    if split_tau > 0 and pl and pr and phone_distance(pl, pr) / max(len(pl), len(pr)) <= split_tau:
+    close = pl and pr and phone_distance(pl, pr, cost) / max(len(pl), len(pr)) <= split_tau
+    if split_tau > 0 and close:
         return "fuzzy"
     return None
+
+
+_RANK = {"C": 0, "SPLIT": 1, "MERGE": 1, "S": 2, "D": 3, "I": 4}
+
+
+def _add(a: tuple, b: tuple) -> tuple:
+    return (a[0] + b[0], a[1] + b[1], a[2] + b[2])
 
 
 def align(
     ref: Sequence[str] | str,
     hyp: Sequence[str] | str,
-    phones: PhoneFn = phones_of,
+    g2p: G2PFn = safe_g2p,
     max_span: int = 4,
     split_tau: float = 0.25,
     word_equal: Callable[[str, str], bool] | None = None,
+    cost: str = "feature",
+    nukta: str = "keep",
 ) -> Alignment:
     """Align hypothesis words to reference words; then phones within each pair.
 
     ``ref``/``hyp`` are word lists or whitespace-separated strings that are
-    already normalised. ``word_equal`` decides a C match (default: string
-    equality). ``split_tau=0`` disables fuzzy SPLIT/MERGE.
+    already normalised. ``g2p`` maps a word to a :class:`G2PResult` and must
+    not raise (default: lenient G2P). ``word_equal`` decides a C match
+    (default: string equality). ``split_tau`` only controls the fuzzy
+    diagnostic. ``cost`` is the phone substitution cost (``"feature"`` or
+    ``"unit"``). ``nukta`` is the nukta mode used for ``err_phone``.
     """
+    sc_name = cost
+    _cost_fn(sc_name)
     R = ref.split() if isinstance(ref, str) else list(ref)
     H = hyp.split() if isinstance(hyp, str) else list(hyp)
     eq = word_equal or (lambda a, b: a == b)
     n, m = len(R), len(H)
-    INF = float("inf")
-    # cost, tie-rank (lower is preferred), back-pointer
-    rank = {"C": 0, "SPLIT": 1, "MERGE": 1, "S": 2, "D": 3, "I": 4}
-    d = [[INF] * (m + 1) for _ in range(n + 1)]
-    bp: list[list[tuple | None]] = [[None] * (m + 1) for _ in range(n + 1)]
-    d[0][0] = 0.0
+
+    def ph(w: str) -> tuple[str, ...]:
+        return g2p(w).phones
+
+    def malformed(ws: Sequence[str]) -> bool:
+        return any("malformed" in g2p(w).flags for w in ws)
+
     cm_cache: dict[tuple[int, int, int, int], str | None] = {}
 
     def cm(i0: int, i1: int, j0: int, j1: int) -> str | None:
         key = (i0, i1, j0, j1)
         if key not in cm_cache:
-            cm_cache[key] = concat_match(R[i0:i1], H[j0:j1], phones, split_tau)
+            cm_cache[key] = concat_match(R[i0:i1], H[j0:j1], ph, split_tau, sc_name)
         return cm_cache[key]
 
     sd_cache: dict[tuple[int, int], float] = {}
 
     def sub_dist(i: int, j: int) -> float:
-        """Normalised phone distance of a substituted word pair, in [0, 1]."""
         if (i, j) not in sd_cache:
-            pr, ph = list(phones(R[i])), list(phones(H[j]))
-            L = max(len(pr), len(ph), 1)
-            sd_cache[(i, j)] = min(1.0, phone_distance(pr, ph) / L)
+            pr, phh = list(ph(R[i])), list(ph(H[j]))
+            L = max(len(pr), len(phh), 1)
+            sd_cache[(i, j)] = min(1.0, phone_distance(pr, phh, sc_name) / L)
         return sd_cache[(i, j)]
 
+    INF = (float("inf"), float("inf"), float("inf"))
+    d = [[INF] * (m + 1) for _ in range(n + 1)]
+    bp: list[list[tuple | None]] = [[None] * (m + 1) for _ in range(n + 1)]
+    d[0][0] = (0, 0, 0.0)
     for i in range(n + 1):
         for j in range(m + 1):
             if i == 0 and j == 0:
                 continue
-            cands: list[tuple[float, int, tuple]] = []
+            cands: list[tuple[tuple, int, tuple]] = []
             if i > 0 and j > 0:
-                op = "C" if eq(R[i - 1], H[j - 1]) else "S"
-                c = 0.0 if op == "C" else 1.0 + S_TIEBREAK * sub_dist(i - 1, j - 1)
-                cands.append((d[i - 1][j - 1] + c, rank[op], (op, i - 1, j - 1, None)))
+                if eq(R[i - 1], H[j - 1]):
+                    cands.append((d[i - 1][j - 1], _RANK["C"], ("C", i - 1, j - 1, None)))
+                else:
+                    c = (1, 1, sub_dist(i - 1, j - 1))
+                    cands.append((_add(d[i - 1][j - 1], c), _RANK["S"], ("S", i - 1, j - 1, None)))
             if i > 0:
-                cands.append((d[i - 1][j] + 1, rank["D"], ("D", i - 1, j, None)))
+                cands.append((_add(d[i - 1][j], (1, 1, 0)), _RANK["D"], ("D", i - 1, j, None)))
             if j > 0:
-                cands.append((d[i][j - 1] + 1, rank["I"], ("I", i, j - 1, None)))
-            if i > 0:
-                for k in range(2, max_span + 1):
-                    if j - k < 0:
-                        break
+                cands.append((_add(d[i][j - 1], (1, 0, 0)), _RANK["I"], ("I", i, j - 1, None)))
+            for k in range(2, max_span + 1):
+                if i > 0 and j - k >= 0:
                     how = cm(i - 1, i, j - k, j)
-                    if how:
-                        cands.append(
-                            (d[i - 1][j - k] + 1, rank["SPLIT"], ("SPLIT", i - 1, j - k, how))
-                        )
-            if j > 0:
-                for k in range(2, max_span + 1):
-                    if i - k < 0:
-                        break
+                    if how in ("string", "phones"):
+                        c = _add(d[i - 1][j - k], (1, 1, 0))
+                        cands.append((c, _RANK["SPLIT"], ("SPLIT", i - 1, j - k, how)))
+                if j > 0 and i - k >= 0:
                     how = cm(i - k, i, j - 1, j)
-                    if how:
-                        cands.append(
-                            (d[i - k][j - 1] + 1, rank["MERGE"], ("MERGE", i - k, j - 1, how))
-                        )
+                    if how in ("string", "phones"):
+                        c = _add(d[i - k][j - 1], (1, k, 0))
+                        cands.append((c, _RANK["MERGE"], ("MERGE", i - k, j - 1, how)))
             best = min(cands, key=lambda c: (c[0], c[1]))
             d[i][j] = best[0]
             bp[i][j] = best[2]
@@ -351,32 +415,115 @@ def align(
         i, j = pi, pj
     steps.reverse()
 
+    def orth_forms(ws: Sequence[str]) -> list[list[str]]:
+        """Phones of the words after orthographic normalisation: the per-word
+        concatenation and, for several words, the G2P of the joined string."""
+        norm = [orth_word(w, nukta)[0] for w in ws]
+        forms = [[p for w in norm for p in ph(w)]]
+        if len(norm) > 1:
+            forms.append(list(ph("".join(norm))))
+        return forms
+
+    def phone_error(rws: Sequence[str], hws: Sequence[str]) -> int:
+        a, b = orth_forms(rws), orth_forms(hws)
+        return int(not any(x == y and x for x in a for y in b))
+
     ops: list[TokenAlignment] = []
     for op, i0, i1, j0, j1, how in steps:
         rws, hws = R[i0:i1], H[j0:j1]
         hidx = tuple(range(j0, j1))
+        hm = malformed(hws)
         if op == "I":
-            pairs = [PhonePair(None, p, INDEL_COST) for p in phones(hws[0])]
-            ops.append(TokenAlignment(None, None, hidx, tuple(hws), "I", pairs))
-        elif op == "D":
-            pairs = [PhonePair(p, None, INDEL_COST) for p in phones(rws[0])]
-            ops.append(TokenAlignment(i0, rws[0], (), (), "D", pairs))
-        elif op in ("C", "S", "SPLIT"):
-            hp_ = [p for w in hws for p in phones(w)]
-            pairs = align_phones(list(phones(rws[0])), hp_)
-            ops.append(TokenAlignment(i0, rws[0], hidx, tuple(hws), op, pairs, concat_match=how))
+            pairs = [PhonePair(None, p, INDEL_COST) for p in ph(hws[0])]
+            ops.append(TokenAlignment(None, None, hidx, tuple(hws), "I", pairs, hyp_malformed=hm))
+            continue
+        rm = malformed(rws)
+        if op == "D":
+            pairs = [PhonePair(p, None, INDEL_COST) for p in ph(rws[0])]
+            ops.append(
+                TokenAlignment(i0, rws[0], (), (), "D", pairs, err_string=1, err_phone=1,
+                               ref_malformed=rm)
+            )  # fmt: skip
+            continue
+        e_phone = 0 if op == "C" else phone_error(rws, hws)
+        if op in ("C", "S", "SPLIT"):
+            hp_ = [p for w in hws for p in ph(w)]
+            pairs = align_phones(list(ph(rws[0])), hp_, sc_name)
+            ops.append(
+                TokenAlignment(
+                    i0, rws[0], hidx, tuple(hws), op, pairs, concat_match=how,
+                    err_string=int(op != "C"), err_phone=e_phone,
+                    ref_malformed=rm, hyp_malformed=hm,
+                )
+            )  # fmt: skip
         else:  # MERGE
-            per_ref = [list(phones(w)) for w in rws]
-            pairs = align_phones([p for ph in per_ref for p in ph], list(phones(hws[0])))
-            buckets = _distribute(pairs, [len(ph) for ph in per_ref])
+            per_ref = [list(ph(w)) for w in rws]
+            pairs = align_phones([p for x in per_ref for p in x], list(ph(hws[0])), sc_name)
+            buckets = _distribute(pairs, [len(x) for x in per_ref])
             group = tuple(range(i0, i1))
             for k, w in enumerate(rws):
                 ops.append(
                     TokenAlignment(
-                        i0 + k, w, hidx, tuple(hws), "MERGE", buckets[k], group, concat_match=how
+                        i0 + k, w, hidx, tuple(hws), "MERGE", buckets[k], group,
+                        concat_match=how, err_string=1, err_phone=e_phone,
+                        ref_malformed=malformed([w]), hyp_malformed=hm,
                     )
-                )
-    return Alignment(R, H, ops)
+                )  # fmt: skip
+    _mark_fuzzy(ops, R, H, ph, split_tau, max_span, sc_name)
+    return Alignment(R, H, ops, sc_name)
+
+
+def _mark_fuzzy(ops, R, H, ph, split_tau, max_span, cost) -> None:
+    """Diagnostic: S tokens whose I/D neighbours would form a fuzzy SPLIT/MERGE."""
+    if split_tau <= 0:
+        return
+    for k, t in enumerate(ops):
+        if t.op != "S":
+            continue
+        # fuzzy split: the S hyp word plus adjacent inserted words
+        lo = k
+        while lo > 0 and ops[lo - 1].op == "I":
+            lo -= 1
+        hi = k
+        while hi + 1 < len(ops) and ops[hi + 1].op == "I":
+            hi += 1
+        hyp_ids = [j for o in ops[lo : hi + 1] for j in o.hyp_indices]
+        pos = hyp_ids.index(t.hyp_indices[0])
+        found = _fuzzy_window(
+            [t.ref_word], hyp_ids, pos, lambda ids: [H[x] for x in ids], ph, split_tau,
+            max_span, cost, side="hyp",
+        )  # fmt: skip
+        if found:
+            t.fuzzy = ("split", tuple(found))
+            continue
+        # fuzzy merge: the S ref word plus adjacent deleted ref words
+        lo = k
+        while lo > 0 and ops[lo - 1].op == "D":
+            lo -= 1
+        hi = k
+        while hi + 1 < len(ops) and ops[hi + 1].op == "D":
+            hi += 1
+        ref_ids = [o.ref_index for o in ops[lo : hi + 1]]
+        pos = ref_ids.index(t.ref_index)
+        found = _fuzzy_window(
+            [t.hyp_words[0]], ref_ids, pos, lambda ids: [R[x] for x in ids], ph, split_tau,
+            max_span, cost, side="ref",
+        )  # fmt: skip
+        if found:
+            for o in ops[lo : hi + 1]:
+                if o.ref_index in found:
+                    o.fuzzy = ("merge", tuple(found))
+
+
+def _fuzzy_window(one, ids, pos, words_of, ph, split_tau, max_span, cost, side):
+    for size in range(2, max_span + 1):
+        for start in range(max(0, pos - size + 1), min(pos, len(ids) - size) + 1):
+            window = ids[start : start + size]
+            many = words_of(window)
+            left, right = (one, many) if side == "hyp" else (many, one)
+            if concat_match(left, right, ph, split_tau, cost) == "fuzzy":
+                return window
+    return None
 
 
 def _distribute(pairs: list[PhonePair], lengths: list[int]) -> list[list[PhonePair]]:
