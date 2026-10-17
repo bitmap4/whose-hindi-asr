@@ -1,0 +1,133 @@
+speaker_id,l1_iso,l1_name,family,subgroup,state,district,district_raw,gender,age_group,minutes,n_utts,n_read,n_extempore
+6099600302192,asm,Assamese,Indo-European,Indo-Aryan,Assam,Dhemaji,Dhemaji,Male,45-60,8.99,73,12,61
+8008200342592,asm,Assamese,Indo-European,Indo-Aryan,Assam,Dhemaji,Dhemaji,Female,45-60,3.961,29,12,17
+8590300371871,asm,Assamese,Indo-European,Indo-Aryan,Assam,Biswanath,Biswanath,Female,30-45,2.032,19,12,7
+8590900371038,asm,Assamese,Indo-European,Indo-Aryan,Assam,Nalbari,Nalbari,Female,18-30,3.273,31,12,19
+8655400380199,asm,Assamese,Indo-European,Indo-Aryan,Assam,Nagaon,Nagaon,Male,30-45,6.824,54,12,42
+9727200368668,asm,Assamese,Indo-European,Indo-Aryan,Assam,Barpeta,Barpeta,Male,18-30,7.501,56,13,43
+6834000331270,ben,Bengali,Indo-European,Indo-Aryan,West Bengal,Purba Bardhaman,Purba Bardhaman,Female,30-45,5.688,45,12,33
+7028700306484,ben,Bengali,Indo-European,Indo-Aryan,West Bengal,Kolkata,Kolkata,Female,60+,0.82,11,5,6
+8015100392843,ben,Bengali,Indo-European,Indo-Aryan,West Bengal,Kolkata,Kolkata,Male,45-60,6.689,52,12,40
+8396500346827,ben,Bengali,Indo-European,Indo-Aryan,West Bengal,Birbhum,Birbhum,Male,30-45,4.111,40,15,25
+9349600308430,ben,Bengali,Indo-European,Indo-Aryan,West Bengal,Kolkata,Kolkata,Male,18-30,6.84,65,15,50
+9369800372540,ben,Bengali,Indo-European,Indo-Aryan,West Bengal,Paschim Medinipur,Paschim Medinipur,Female,30-45,7.951,58,12,46
+9381900308922,ben,Bengali,Indo-European,Indo-Aryan,West Bengal,Kolkata,Kolkata,Female,30-45,2.947,30,12,18
+9382100314995,ben,Bengali,Indo-European,Indo-Aryan,West Bengal,Purba Bardhaman,Purba Bardhaman,Male,18-30,3.833,24,12,12
+9593500301510,ben,Bengali,Indo-European,Indo-Aryan,West Bengal,South 24 Parganas,South 24 Parganas,Female,18-30,10.491,72,12,60
+9924000353731,ben,Bengali,Indo-European,Indo-Aryan,West Bengal,Paschim Medinipur,Paschim Medinipur,Female,18-30,2.614,21,12,9
+7063600302954,brx,Bodo,Sino-Tibetan,Tibeto-Burman (Boro-Garo),Assam,Kokrajhar,Kokrajhar,Female,45-60,8.579,69,13,56
+8315300368605,brx,Bodo,Sino-Tibetan,Tibeto-Burman (Boro-Garo),Assam,Kokrajhar,Kokrajhar,Male,30-45,2.348,25,12,13
+8398900315876,brx,Bodo,Sino-Tibetan,Tibeto-Burman (Boro-Garo),Assam,Kokrajhar,Kokrajhar,Male,18-30,7.144,57,12,45
+9049100311966,brx,Bodo,Sino-Tibetan,Tibeto-Burman (Boro-Garo),Assam,Kokrajhar,Kokrajhar,Female,30-45,9.984,80,12,68
+9314000345810,brx,Bodo,Sino-Tibetan,Tibeto-Burman (Boro-Garo),Assam,Udalguri,Udalguri,Male,45-60,7.941,85,12,73
+9663000350478,brx,Bodo,Sino-Tibetan,Tibeto-Burman (Boro-Garo),Assam,Chirang,Chirang,Female,45-60,7.584,64,12,52
+7037000306250,dgo,Dogri,Indo-European,Indo-Aryan,Jammu Kashmir,Jammu,Jammu,Female,18-30,5.613,42,12,30
+7875200389140,dgo,Dogri,Indo-European,Indo-Aryan,Jammu Kashmir,Jammu,Jammu,Male,18-30,3.667,31,15,16
+7891100370162,dgo,Dogri,Indo-European,Indo-Aryan,Jammu Kashmir,Udhampur,Udhampur,Male,18-30,2.927,16,0,16
+9110800349304,dgo,Dogri,Indo-European,Indo-Aryan,Jammu Kashmir,Jammu,Jammu,Male,45-60,5.195,37,11,26
+9110800349804,dgo,Dogri,Indo-European,Indo-Aryan,Jammu Kashmir,Jammu,Jammu,Female,30-45,6.503,47,14,33
+9991600377132,dgo,Dogri,Indo-European,Indo-Aryan,Jammu Kashmir,Jammu,Jammu,Female,30-45,6.539,46,12,34
+8344700380515,gom,Konkani,Indo-European,Indo-Aryan,Goa,North Goa,North Goa,Male,18-30,7.617,58,12,46
+8808200378513,gom,Konkani,Indo-European,Indo-Aryan,Goa,North Goa,North,Female,45-60,5.963,54,11,43
+9254000393897,gom,Konkani,Indo-European,Indo-Aryan,Goa,North Goa,North Goa,Male,30-45,4.776,42,13,29
+9258200391493,gom,Konkani,Indo-European,Indo-Aryan,Goa,South Goa,South Goa,Male,18-30,6.033,47,12,35
+9446700355474,gom,Konkani,Indo-European,Indo-Aryan,Goa,North Goa,North Goa,Male,60+,8.095,70,13,57
+9612100375987,gom,Konkani,Indo-European,Indo-Aryan,Goa,North Goa,North Goa,Female,18-30,9.872,74,12,62
+9627300374422,gom,Konkani,Indo-European,Indo-Aryan,Goa,North Goa,North Goa,Female,30-45,7.958,77,12,65
+7773700384303,guj,Gujarati,Indo-European,Indo-Aryan,Gujarat,Sabarkantha,Sabarkantha,Male,30-45,3.383,25,13,12
+7902000340478,guj,Gujarati,Indo-European,Indo-Aryan,Gujarat,Amreli,Amreli,Female,30-45,4.774,46,12,34
+9091000399210,guj,Gujarati,Indo-European,Indo-Aryan,Gujarat,Surat,Surat,Male,60+,19.968,153,12,141
+9905400398384,guj,Gujarati,Indo-European,Indo-Aryan,Gujarat,Junagadh,Junagadh,Male,30-45,8.859,75,12,63
+6052300306044,hin,Hindi,Indo-European,Indo-Aryan,Jammu Kashmir,Kulgam,Kulgam,Male,18-30,0.545,5,0,5
+7122500345796,hin,Hindi,Indo-European,Indo-Aryan,Chhattisgarh,Bilaspur,Bilaspur,Male,30-45,3.864,40,13,27
+9201100348786,hin,Hindi,Indo-European,Indo-Aryan,Gujarat,Vadodara,Vadodara,Male,30-45,6.88,75,12,63
+9225700396197,hin,Hindi,Indo-European,Indo-Aryan,Madhya Pradesh,Mandsaur,Mandsaur,Male,60+,9.126,102,12,90
+9242100347979,hin,Hindi,Indo-European,Indo-Aryan,Punjab,Rupnagar,Rupnagar,Male,60+,5.051,77,12,65
+9353400311709,hin,Hindi,Indo-European,Indo-Aryan,Madhya Pradesh,Khandwa,Khandwa,Female,18-30,11.38,84,11,73
+9448200348883,hin,Hindi,Indo-European,Indo-Aryan,Karnataka,Bangalore Rural,Bangalore Rural,Female,18-30,1.618,14,10,4
+9846200342474,hin,Hindi,Indo-European,Indo-Aryan,Maharashtra,Mumbai City,Mumbai City,Female,45-60,6.471,50,11,39
+9927300339119,hin,Hindi,Indo-European,Indo-Aryan,Madhya Pradesh,Khandwa,Khandwa,Female,30-45,10.767,81,16,65
+9994200339312,hin,Hindi,Indo-European,Indo-Aryan,Madhya Pradesh,Shajapur,Shajapur,Female,45-60,5.404,47,12,35
+6695900330902,kan,Kannada,Dravidian,South Dravidian,Karnataka,Udupi,Udupi,Female,18-30,1.446,16,16,0
+7365800338031,kan,Kannada,Dravidian,South Dravidian,Karnataka,Hassan,Hassan,Female,18-30,5.93,45,15,30
+9696900317860,kan,Kannada,Dravidian,South Dravidian,Karnataka,Udupi,Udupi,Male,30-45,7.07,62,11,51
+9781200392109,kan,Kannada,Dravidian,South Dravidian,Karnataka,Bangalore Urban,Bangalore Urban,Male,30-45,1.078,14,11,3
+9879000343609,kan,Kannada,Dravidian,South Dravidian,Karnataka,Bangalore Urban,Bangalore Urban,Male,30-45,1.686,16,12,4
+9883600390346,kan,Kannada,Dravidian,South Dravidian,Karnataka,Mysore,Mysore,Male,30-45,6.053,57,12,45
+9929900351145,kan,Kannada,Dravidian,South Dravidian,Karnataka,Gulbarga,Gulbarga,Female,30-45,11.272,83,10,73
+9996300384219,kan,Kannada,Dravidian,South Dravidian,Karnataka,Udupi,Udupi,Female,30-45,2.418,20,13,7
+7833000389853,kas,Kashmiri,Indo-European,Indo-Aryan (Dardic),Jammu Kashmir,Anantnag,Anantnag,Male,18-30,9.015,69,12,57
+7887200370373,kas,Kashmiri,Indo-European,Indo-Aryan (Dardic),Jammu Kashmir,Srinagar,Srinagar,Female,18-30,6.691,54,13,41
+9065300396091,kas,Kashmiri,Indo-European,Indo-Aryan (Dardic),Jammu Kashmir,Anantnag,Anantnag,Male,60+,2.64,28,2,26
+9485500319706,kas,Kashmiri,Indo-European,Indo-Aryan (Dardic),Jammu Kashmir,Kulgam,Kulgam,Male,18-30,6.917,54,0,54
+9817200362664,kas,Kashmiri,Indo-European,Indo-Aryan (Dardic),Jammu Kashmir,Anantnag,Anantnag,Female,45-60,4.289,33,2,31
+9945400399166,kas,Kashmiri,Indo-European,Indo-Aryan (Dardic),Jammu Kashmir,Anantnag,Anantnag,Male,18-30,7.306,59,11,48
+9978800376479,kas,Kashmiri,Indo-European,Indo-Aryan (Dardic),Jammu Kashmir,Anantnag,Anantnag,Female,18-30,2.643,23,7,16
+8456200348573,mai,Maithili,Indo-European,Indo-Aryan,Bihar,Darbhanga,Darbhanga,Male,30-45,3.351,38,12,26
+8526700377377,mai,Maithili,Indo-European,Indo-Aryan,Bihar,Darbhanga,Darbhanga,Female,18-30,8.074,72,12,60
+9138700380723,mai,Maithili,Indo-European,Indo-Aryan,Bihar,Sitamarhi,Sitamarhi,Male,30-45,5.089,31,13,18
+9165800331770,mai,Maithili,Indo-European,Indo-Aryan,Bihar,Darbhanga,Darbhanga,Female,30-45,5.424,51,11,40
+9307300381352,mai,Maithili,Indo-European,Indo-Aryan,Bihar,Madhubani,Madhubani,Male,60+,3.983,27,12,15
+9495600350097,mai,Maithili,Indo-European,Indo-Aryan,Bihar,Madhubani,Madhubani,Female,30-45,8.72,68,12,56
+8004900331532,mal,Malayalam,Dravidian,South Dravidian,Kerala,Kottayam,Kottayam,Female,18-30,5.291,45,12,33
+8518800306898,mal,Malayalam,Dravidian,South Dravidian,Kerala,Palakkad,Palakkad,Male,45-60,4.937,42,11,31
+8816500306821,mal,Malayalam,Dravidian,South Dravidian,Kerala,Wayanad,Wayanad,Female,30-45,3.059,33,12,21
+8821400321281,mal,Malayalam,Dravidian,South Dravidian,Kerala,Kannur,Kannur,Female,45-60,2.879,33,12,21
+9024800303541,mal,Malayalam,Dravidian,South Dravidian,Kerala,Thiruvananthapuram,Thiruvananthapuram,Male,18-30,2.59,24,13,11
+9434300345750,mal,Malayalam,Dravidian,South Dravidian,Tamil Nadu,Tiruchirappalli,Tiruchirappalli,Female,18-30,4.547,52,13,39
+9443900308819,mal,Malayalam,Dravidian,South Dravidian,Kerala,Ernakulam,Ernakulam,Male,18-30,1.187,14,14,0
+9778900302402,mal,Malayalam,Dravidian,South Dravidian,Kerala,Kannur,Kannur,Female,18-30,2.015,24,13,11
+9955900385550,mal,Malayalam,Dravidian,South Dravidian,Kerala,Kollam,Kollam,Male,30-45,3.24,35,14,21
+9961900347891,mal,Malayalam,Dravidian,South Dravidian,Kerala,Ernakulam,Ernakulam,Female,18-30,6.242,36,12,24
+9979400347660,mal,Malayalam,Dravidian,South Dravidian,Kerala,Pathanamthitta,Pathanamthitta,Female,18-30,2.775,27,12,15
+9212900343635,mar,Marathi,Indo-European,Indo-Aryan,Maharashtra,Kolhapur,Kolhapur,Female,45-60,12.504,89,12,77
+9221000382096,mar,Marathi,Indo-European,Indo-Aryan,Maharashtra,Satara,Satara,Female,30-45,6.134,44,11,33
+9244600382288,mar,Marathi,Indo-European,Indo-Aryan,Maharashtra,Pune,Pune,Male,30-45,5.396,41,12,29
+9272200308066,mar,Marathi,Indo-European,Indo-Aryan,Maharashtra,Raigad,Raigad,Male,30-45,11.846,93,12,81
+9591700380987,mar,Marathi,Indo-European,Indo-Aryan,Goa,North Goa,North Goa,Male,45-60,8.309,58,12,46
+9675200380192,mar,Marathi,Indo-European,Indo-Aryan,Maharashtra,Yavatmal,Yavatmal,Female,18-30,8.358,70,12,58
+7209900389612,npi,Nepali,Indo-European,Indo-Aryan,West Bengal,Kalimpong,Kalimpong,Female,30-45,6.817,46,14,32
+8117700306552,npi,Nepali,Indo-European,Indo-Aryan,West Bengal,Kalimpong,Kalimpong,Male,18-30,15.777,137,15,122
+9573700394695,npi,Nepali,Indo-European,Indo-Aryan,Meghalaya,Ri Bhoi,Ri Bhoi,Male,45-60,4.025,37,12,25
+9902800353924,npi,Nepali,Indo-European,Indo-Aryan,West Bengal,Darjeeling,Darjeeling,Male,30-45,5.988,58,12,46
+9919500353239,npi,Nepali,Indo-European,Indo-Aryan,West Bengal,Darjeeling,Darjeeling,Female,18-30,9.703,81,12,69
+6718400334883,ory,Odia,Indo-European,Indo-Aryan,Odisha,Bargarh,Bargarh,Female,18-30,4.602,35,12,23
+6733800330307,ory,Odia,Indo-European,Indo-Aryan,Odisha,Angul,Angul,Female,60+,4.881,43,12,31
+7021900308774,ory,Odia,Indo-European,Indo-Aryan,Odisha,Sundergarh,Sundergarh,Male,18-30,5.801,48,13,35
+8410300329795,ory,Odia,Indo-European,Indo-Aryan,Odisha,Sundergarh,Sundergarh,Male,60+,1.192,22,12,10
+9047600374972,ory,Odia,Indo-European,Indo-Aryan,Odisha,Puri,Puri,Male,45-60,3.664,41,12,29
+9473600309577,ory,Odia,Indo-European,Indo-Aryan,Odisha,Bargarh,Bargarh,Male,30-45,4.083,25,16,9
+9728000316746,ory,Odia,Indo-European,Indo-Aryan,Odisha,Bargarh,Bargarh,Female,45-60,12.006,87,15,72
+9833300300249,ory,Odia,Indo-European,Indo-Aryan,Odisha,Khordha,Khordha,Female,45-60,8.499,73,22,51
+7057700309544,pan,Punjabi,Indo-European,Indo-Aryan,Punjab,Rupnagar,Rupnagar,Male,18-30,5.283,39,12,27
+7813800389973,pan,Punjabi,Indo-European,Indo-Aryan,Punjab,Barnala,Barnala,Female,18-30,6.586,54,12,42
+8210100347379,pan,Punjabi,Indo-European,Indo-Aryan,Punjab,Shaheed Bhagat Singh Nagar,Shaheed Bhagat Singh Nagar,Male,18-30,3.317,28,12,16
+8757200382037,pan,Punjabi,Indo-European,Indo-Aryan,Punjab,Shaheed Bhagat Singh Nagar,Shaheed Bhagat Singh Nagar,Male,30-45,4.089,26,12,14
+8889500323237,pan,Punjabi,Indo-European,Indo-Aryan,Punjab,Patiala,Patiala,Female,30-45,3.083,23,12,11
+9188700347474,pan,Punjabi,Indo-European,Indo-Aryan,Punjab,Rupnagar,Rupnagar,Male,30-45,6.849,50,12,38
+9669100343032,pan,Punjabi,Indo-European,Indo-Aryan,Punjab,Rupnagar,Rupnagar,Female,45-60,1.591,16,12,4
+7890700345627,snd,Sindhi,Indo-European,Indo-Aryan,Gujarat,Ahmedabad,Ahmedabad,Female,18-30,1.274,12,12,0
+9322200350190,snd,Sindhi,Indo-European,Indo-Aryan,Rajasthan,Ajmer,Ajmer,Male,18-30,5.418,39,12,27
+9610200340820,snd,Sindhi,Indo-European,Indo-Aryan,Rajasthan,Ajmer,Ajmer,Male,45-60,2.7,20,12,8
+9761800309662,snd,Sindhi,Indo-European,Indo-Aryan,Rajasthan,Ajmer,Ajmer,Female,45-60,2.708,34,12,22
+9907600398400,snd,Sindhi,Indo-European,Indo-Aryan,Gujarat,Ahmedabad,Ahmedabad,Female,30-45,5.241,36,12,24
+8550100374349,tam,Tamil,Dravidian,South Dravidian,Tamil Nadu,Nilgiris,Nilgiris,Female,45-60,2.809,24,11,13
+9311200362123,tam,Tamil,Dravidian,South Dravidian,Tamil Nadu,Chennai,Chennai,Male,18-30,6.342,42,13,29
+9487100344110,tam,Tamil,Dravidian,South Dravidian,Tamil Nadu,Salem,Salem,Female,30-45,9.666,70,12,58
+9615300356571,tam,Tamil,Dravidian,South Dravidian,Tamil Nadu,Chennai,Chennai,Male,18-30,3.272,27,15,12
+9829200384793,tam,Tamil,Dravidian,South Dravidian,Tamil Nadu,Chennai,Chennai,Female,18-30,2.652,19,13,6
+6012000339299,tel,Telugu,Dravidian,South-Central Dravidian,Andhra Pradesh,Chittoor,Chittoor,Male,18-30,3.901,50,20,30
+7308700302004,tel,Telugu,Dravidian,South-Central Dravidian,Telangana,Wanaparthy,Wanaparthy,Male,18-30,3.528,28,14,14
+7896900336586,tel,Telugu,Dravidian,South-Central Dravidian,Andhra Pradesh,Kurnool,Kurnool,Female,45-60,2.583,20,12,8
+7921700379153,tel,Telugu,Dravidian,South-Central Dravidian,Andhra Pradesh,West Godavari,West Godavari,Male,45-60,2.613,20,17,3
+8763200302208,tel,Telugu,Dravidian,South-Central Dravidian,Andhra Pradesh,Anantapur,Anantapur,Female,18-30,1.386,18,12,6
+8765200302278,tel,Telugu,Dravidian,South-Central Dravidian,Andhra Pradesh,Annamaya,Annamaya,Male,45-60,2.058,15,15,0
+8955700387769,tel,Telugu,Dravidian,South-Central Dravidian,Telangana,Hyderabad,Hyderabad,Male,18-30,4.278,27,12,15
+9480400341666,tel,Telugu,Dravidian,South-Central Dravidian,Telangana,Ranga Reddy,Ranga Reddy,Female,45-60,3.32,26,13,13
+9494200345618,tel,Telugu,Dravidian,South-Central Dravidian,Andhra Pradesh,Kadapa,Kadapa,Female,30-45,4.306,31,12,19
+9611600310645,tel,Telugu,Dravidian,South-Central Dravidian,Andhra Pradesh,Eluru,Eluru,Female,30-45,11.266,108,12,96
+9698300387652,tel,Telugu,Dravidian,South-Central Dravidian,Andhra Pradesh,Konaseema,Konaseema,Male,18-30,6.172,60,14,46
+9868700334336,tel,Telugu,Dravidian,South-Central Dravidian,Odisha,Sambalpur,Sambalpur,Female,45-60,9.661,71,12,59
+9003300374950,urd,Urdu,Indo-European,Indo-Aryan,Telangana,Hyderabad,Hyderabad,Male,30-45,6.078,61,12,49
+9805200379104,urd,Urdu,Indo-European,Indo-Aryan,Tamil Nadu,Chennai,Chennai,Female,30-45,3.549,22,10,12
+9851700380091,urd,Urdu,Indo-European,Indo-Aryan,Karnataka,Bangalore Urban,Bangalore Urban,Female,30-45,5.148,48,12,36
