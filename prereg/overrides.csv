@@ -1,0 +1,3 @@
+# Hand overrides of derived values. Each row needs a reason and a citation (field: graded | substitution).
+# None are used in prereg-v1: every L_s value is the mechanical result. See docs/phonology.md for cases considered and rejected.
+lang,contrast,field,value,reason,citation

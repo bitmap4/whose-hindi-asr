@@ -1,0 +1,24 @@
+# SCHWA contrast: lack score coded from the literature (not derivable from inventories).
+# Binary criterion: lack (L_s = 1) iff native words of the L1 cannot end in an obstruent.
+# Graded: 1 = no word-final consonants at all; 0.75 = word-final sonorants only (no final obstruents);
+# 0 = word-final consonants, including obstruents (Hindi-like).
+lang,graded,substitution,citation,note
+hin,0,,Ohala 1983,reference language
+asm,0,,Goswami 2003,inherent vowel deleted word-finally as in Bengali
+ben,0,,Ferguson & Chowdhury 1960,inherent vowel deleted word-finally
+brx,0,,Bhattacharya 1977,closed syllables with final consonants are native
+dgo,0,,Ghai 1980: 65,all consonants except j w occur word-finally; final [ə] is non-phonemic
+guj,0,,Cardona & Suthar 2003,word-final consonants
+kan,1,C# -> Cu (epenthetic final u),Sridhar 1990,native words end in vowels; consonant-final loans take -u
+kas,0,,Koul & Wali 2006,word-final consonants
+kok,0,,Katre 1966,coding uncertain (see docs/phonology.md)
+mai,0,,Yadav 1996,coding uncertain: final short vowels are retained in some forms (see docs/phonology.md)
+mal,0.75,C# -> Cɨ (enunciative vowel) after obstruents,Asher & Kumari 1997,words end in vowels or one of the 'chillu' sonorants n ɳ r l ɭ
+mar,0,,Pandharipande 1997,word-final consonants
+npi,0,,Khatiwada 2009,inherent vowel deleted word-finally in most words
+ory,1,C# -> Cɔ (inherent vowel kept),Ray 2003,inherent vowel kept word-finally
+pan,0,,Shackle 2003,word-final consonants
+snd,1,C# -> C + short final vowel,Khubchandani 2003,native words end in (short) vowels
+tam,0.75,C# -> Cu (enunciative vowel) after obstruents,Annamalai & Steever 1998,words end in vowels or sonorants m n ɳ l ɭ r ɻ j
+tel,1,C# -> Cu (epenthetic final u),Krishnamurti & Gwynn 1985,native words end in vowels
+urd,0,,Schmidt 1999,word-final consonants
