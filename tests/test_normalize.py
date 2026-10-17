@@ -41,7 +41,10 @@ def test_digits_policies():
 def test_number_to_hindi():
     assert number_to_hindi(0) == "शून्य"
     assert number_to_hindi(99) == "निन्यानवे"
-    assert number_to_hindi(1947) == nfc("एक हज़ार नौ सौ सैंतालीस")
+    assert number_to_hindi(1947) == "उन्नीस सौ सैंतालीस"
+    assert number_to_hindi(1947, hundreds_reading=False) == "एक हजार नौ सौ सैंतालीस"
+    assert number_to_hindi(1000) == "एक हजार"
+    assert number_to_hindi(2025) == "दो हजार पच्चीस"
     assert number_to_hindi(2_50_00_000) == nfc("दो करोड़ पचास लाख")
 
 
@@ -56,7 +59,10 @@ def test_number_to_hindi():
         ("चाहिये", "चाहिए", "ORTH_YA_GLIDE"),
         ("जायेगा", "जाएगा", "ORTH_YA_GLIDE"),
         ("जगत्", "जगत", "ORTH_FINAL_VIRAMA"),
-        ("क्‍ष", "क्ष", "ORTH_ZERO_WIDTH"),
+        ("हुवा", "हुआ", "ORTH_VA_GLIDE"),
+        ("जावो", "जाओ", "ORTH_VA_GLIDE"),
+        ("हज़ार", "हजार", "ORTH_NUMBER_VARIANT"),
+        ("भाषा", "भाशा", "ORTH_SSA"),
         ("मारकेट", "मार्केट", "ORTH_LOAN_VARIANT"),
     ],
 )
@@ -93,3 +99,21 @@ def test_rule_subset_and_unknown_rule():
 def test_every_rule_documented_with_examples():
     for rule in ORTH_RULES:
         assert rule.description and rule.examples
+
+
+def test_bracket_tags_dropped_and_counted():
+    r = normalize_minimal("[uhh] ठीक [noise] है")
+    assert r.text == "ठीक है"
+    assert r.counts() == {"MIN_BRACKET_TAG": 2}
+
+
+def test_zero_width_deleted_without_space_at_minimal_level():
+    r = normalize_minimal("क्‍ष द्‌व")
+    assert r.text == "क्ष द्व"
+    assert r.counts() == {"MIN_ZERO_WIDTH": 2}
+
+
+def test_number_words_have_no_nukta_and_match_written_words():
+    a = normalize_orthographic("एक हज़ार", digits="words").text
+    b = normalize_orthographic("1000", digits="words").text
+    assert a == b == "एक हजार"
