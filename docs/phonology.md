@@ -70,7 +70,7 @@ File `prereg/inventories_nonphoible.csv`, inventory `DGO-GHAI1980`. Source: Ghai
 
 Defined in `CONTRASTS`; `prereg/contrasts.csv`. Targets are `salproj.hindi_phones` symbols (G2P alphabet); `contrasts.csv` also gives PHOIBLE spellings. `phone_roles(phones, c, word)` returns T (target), C (comparison) or none for each phone; `token_role(word, phones)` serves SCHWA_FINAL; `c_w(...)` gives word-level C_w.
 
-Candidates for the confirmatory family (rule in prereg §3). After the power screen (prereg §6.3) the confirmatory family is **K = 4: CORONAL_NE, BREATHY, VLEN, SCHWA_FINAL**; SIB_SH (power 0.495) and FLAP (0.285) are exploratory.
+Candidates for the confirmatory family (rule in prereg §3). After the power screen (prereg §6.3) and the Odia SCHWA_FINAL recoding (round-2 review R2-1) the confirmatory family is **K = 3: CORONAL_NE, BREATHY, VLEN**; SCHWA_FINAL (power 0.475 after the rerun), SIB_SH (0.495) and FLAP (0.285) are exploratory.
 
 | ID | Hindi targets | Comparison phones | L1 has the contrast if its inventory has | Predicted substitution |
 |---|---|---|---|---|
@@ -88,6 +88,7 @@ Theory for every contrast: contrastive analysis (Lado 1957) gives the candidate;
 ## 5. Derivation of L_s
 
 - Per inventory: lack = mean of the predicate on core segments (PHOIBLE `Marginal` removed) and on all segments: 0 = present, 0.5 = only marginal (loanword) segments, 1 = absent (AFFRIC and VLEN have partial scores). FLAP and F also see the inventory's PHOIBLE allophones (phone availability, F-B4).
+- FLAP: a nasalised flap [ɽ̃] (an allophone of /n/ in Hindi 2190 and of /ŋ/ in Nepali 2204) does not count (R2-6). Only 12 of 53 inventories have allophone data; an inventory without it is scored on its phonemes only, so it can count as lacking [ɽ] although the language has the allophone (Kashmiri: only SPA 174 has allophones, and it lists [ɽ]; Kashmiri stays FLAP-lack). FLAP is exploratory.
 - Graded L = mean over the L1's inventories. **Status: lack if graded L > 0.5, have if < 0.5, tie if = 0.5.** Ties are excluded from that contrast's primary models (F-M1). Hindi has status have for every contrast (asserted in code).
 - Sensitivity columns in `prereg/predictions.csv`: `union`, `best_source` (PH/UZ first, then non-PHOIBLE, EA, UPSID, SPA, RA), `ra_only` (one uniform source; no Dogri), `old_rule` (first-draft predicates: no allophones, Z = z only), `status_threshold_ge` (≥ 0.5 rule). An intersection rule was dropped: Hindi would lack 9 of 12 contrasts.
 
@@ -127,7 +128,7 @@ Rule changes after seeing inventory results (no ASR data existed or was read), a
 | Malayalam | 0 | _0.5_ | 0 | 0 | 0 | **0.75** | 0 | 0 | **1** | _0.5_ | **1** | 0 | _0.5_ | 0 | 0 |
 | Marathi | 0 | 0 | 0 | **1** | **1** | 0 | 0 | 0 | 0 | 0 | **1** | 0 | 0 | 0 | 0 |
 | Nepali | 0.25 | 0 | **0.75** | 0 | **0.75** | 0 | 0 | 0.25 | **1** | **0.75** | 0.25 | 0 | 0 | 0 | _0.5_ |
-| Odia | 0 | 0 | **1** | 0 | **1** | **1** | 0 | 0 | **1** | **1** | 0 | 0 | 0 | 0 | 0 |
+| Odia | 0 | 0 | **1** | 0 | **1** | _0.5_ | 0 | 0 | **1** | **1** | 0 | 0 | 0 | 0 | 0 |
 | Punjabi | 0 | **1** | 0 | 0 | 0 | 0 | 0 | 0 | 0.33 | 0.33 | 0 | 0 | 0 | 0 | 0 |
 | Sindhi | 0 | 0 | 0 | 0 | 0 | **1** | 0 | 0 | 0 | 0 | _0.5_ | 0 | 0 | 0 | 0 |
 | Tamil | 0 | **1** | **0.67** | 0.33 | 0 | **1** | 0 | 0 | **1** | **0.67** | **1** | 0.33 | **1** | 0.17 | 0 |
@@ -149,7 +150,7 @@ Rule changes after seeing inventory results (no ASR data existed or was read), a
 - **Malayalam**: lacks SCHWA_FINAL (0.75: final sonorants only, Namboodiripad & Garellek 2017: 112, 115); BREATHY tie.
 - **Marathi**: lacks FLAP, VLEN (Grierson 1905: 22). Final schwa not pronounced (Grierson 1905: 21).
 - **Nepali**: lacks SIB_SH, VLEN (Khatiwada 2009: 378); has [ɽ] (p. 374).
-- **Odia**: lacks SIB_SH, VLEN, SCHWA_FINAL (final a always pronounced, Grierson 1903: 378–379); has [ɽ] (p. 379).
+- **Odia**: lacks SIB_SH, VLEN; SCHWA_FINAL tie (standard Katki Odia keeps or adds a final vowel, Grierson 1903: 378–379 and Guru, Nayak & Sanyal 2025: 186, but Sambalpuri has C-final words, pp. 185, 187, and 5 of the 8 LAHAJA Odia speakers are from western Odisha); has [ɽ] (Grierson 1903: 379; Sambalpuri ɡoɽ, Guru et al. 2025: 185).
 - **Punjabi**: lacks BREATHY (tone).
 - **Sindhi**: lacks SCHWA_FINAL (native words in Nihalani 1995: 97 end in vowels).
 - **Tamil**: lacks BREATHY, SIB_SH, SCHWA_FINAL (Keane 2004: 114); has [ɽ] (p. 112). Exploratory: ASP lack, VOICING weak (0.17).
@@ -161,7 +162,7 @@ Rule changes after seeing inventory results (no ASR data existed or was read), a
 - `d_contrast_graded_tested` (primary for H2): mean graded L over the K confirmatory contrasts (ties count 0.5); `d_contrast_mechanical_tested`: the same without overrides.
 - `d_jaccard_inventory`, `d_jaccard_consonants`: 1 − Jaccard between consensus inventories (coarse segments in ≥ half of an L1's inventories; dental/alveolar merged, consonant length dropped, palatal stops and postalveolar affricates merged, `ç` = ʃ, tones and diphthongs dropped).
 - `d_feature_hindi_to_l1`: mean over Hindi consensus segments of the share of PHOIBLE features that differ from the nearest L1 segment (PAM-style, asymmetric).
-- With K = 4, d takes few distinct values: Bodo 0.88; Tamil, Odia 0.50; Assamese 0.42; Maithili, Gujarati, Kashmiri, Konkani 0.375; Malayalam 0.31; Telugu 0.30; Bengali, Marathi, Nepali, Punjabi, Sindhi, Dogri 0.25; Kannada, Urdu 0.125. Directional H2 predictions: prereg §7.
+- Primary H2 distance (round-2 review R2-3): `d_contrast_graded_candidates` = mean graded L over the 6 candidates, fixed before the power screen; SCHWA_FINAL cells marked "none read" are missing. Values: Bodo 1.00; Assamese 0.61; Tamil, Konkani 0.50; Odia 0.42; Maithili 0.40; Kashmiri, Marathi 0.33; Gujarati 0.30; Nepali 0.29; Kannada 0.25; Bengali 0.23; Malayalam 0.21; Telugu 0.20; Punjabi, Sindhi, Dogri 0.17; Urdu 0.00. `d_contrast_graded_tested` (K = 3) is a robustness variant.
 
 ## 9. SCHWA_FINAL coding (`prereg/schwa_coding.csv`)
 
@@ -169,10 +170,10 @@ Criterion: lack iff native words of the L1 cannot end in an obstruent. Graded: 1
 
 | Graded | L1s | Sources (page) |
 |---|---|---|
-| 1 | Odia, Sindhi, Tamil, Telugu | Grierson 1903: 378–379; Nihalani 1995: 97; Keane 2004: 114; Bhaskararao & Ray 2017: 234 |
+| 1 | Sindhi, Tamil, Telugu | Nihalani 1995: 97; Keane 2004: 114; Bhaskararao & Ray 2017: 234 |
 | 0.75 | Malayalam | Namboodiripad & Garellek 2017: 112, 115 |
 | 0 | Hindi, Assamese, Bengali, Dogri, Marathi, Nepali, Punjabi | Ohala 1994: 37; Mahanta 2012: 222; Khan 2010: 224; Ghai 1980: 65; Grierson 1905: 21; Khatiwada 2009: 379; Hussain et al. 2020: 295 |
-| 0.5 (tie) | Bodo, Gujarati, Kannada, Kashmiri, Konkani, Maithili, Urdu | Kannada: Grierson 1906: 286 (mixed); others: no primary page read |
+| 0.5 (tie) | Bodo, Gujarati, Kannada, Kashmiri, Konkani, Maithili, Odia, Urdu | Kannada: Grierson 1906: 286 (mixed); Odia: Guru, Nayak & Sanyal 2025: 185–187 vs Grierson 1903: 378–379 (variety of the speakers mixed); others: no primary page read |
 
 Notes: Sindhi is coded from the transcribed passage (native words vowel-final; final consonants only in Perso-Arabic loans *axɪr*, *kəbul*). Punjabi uses the Lyallpuri (Pakistan) Illustration. Telugu: final /m/ is phonetically [ʋ̃], so all native words end in vocoids (p. 234); the reviewer's 0.75 was not adopted.
 
@@ -182,7 +183,9 @@ Notes: Sindhi is coded from the transcribed passage (native words vowel-final; f
 - `scripts/phonology/text_verbatim_pairs.py` (Ada, `ada_textverb.sbatch`): pooled `text` → `verbatim` differences → `prereg/text_verbatim_pairs.csv`. W2 selected `prereg/standardisation_pairs.csv` from it by hand, without L1 information (rules in that file's header).
 - `scripts/phonology/build_power_table.py` (Ada): eligible reference tokens of non-native speakers, P1 roles, L1 status (`data/derived/power/`).
 - `scripts/phonology/power_p1.R` (Ada, `ada_power.sbatch`, R env `scripts/phonology/ada_salr.yml`): simulation of the P1 test; `power_summary.py` writes `prereg/power.csv`. Spec and results: prereg §6.3.
-- Power at OR = 2 (α = 0.05/6, 200 simulations each): VLEN 0.92, CORONAL_NE 0.64, BREATHY 0.56, SCHWA_FINAL 0.56, SIB_SH 0.495, FLAP 0.285. Null rejection (100 each): 0–2 % at α/6, 2–8 % at 0.05. Raw per-simulation files: `results/power/*.csv` (180 files, 720 KB).
+- Power at OR = 2 (α = 0.05/6, 200 simulations each): VLEN 0.92, CORONAL_NE 0.64, BREATHY 0.56, SIB_SH 0.495, SCHWA_FINAL 0.475 (rerun after the Odia tie; 0.56 before), FLAP 0.285. Null rejection (100 each): 0–2 % at α/6, 2–8 % at 0.05. Raw per-simulation files are on Ada (`~/sal-project/w2/results/power/`; round-1 SCHWA_FINAL files in `results/power_r1_superseded/`); `results/power/` is git-ignored.
+- `scripts/phonology/word_freq.py` (Ada, `ada_word_freq.sbatch`): counts every normalised LAHAJA `text` type in hiwiki-20261001 → `prereg/word_freq.csv`.
+- `scripts/phonology/h3_sample_sites.py`: H3 site sample (reference-only; prereg §8).
 
 ## 11. Exploratory (literature) predictions, not confirmatory
 
@@ -212,6 +215,7 @@ Notes: Sindhi is coded from the transcribed passage (native words vowel-final; f
 - Grierson, George A. 1903. *Linguistic Survey of India*, vol. V, part II: *Specimens of the Bihārī and Oriyā Languages*. Calcutta: Superintendent of Government Printing. (Reprint Delhi: Motilal Banarsidass 1968; scan archive.org `in.ernet.dli.2015.42223`.)
 - Grierson, George A. 1905. *Linguistic Survey of India*, vol. VII: *Specimens of the Marāṭhī Language*. Calcutta. (Scan archive.org `in.ernet.dli.2015.32107`.)
 - Grierson, George A. 1906. *Linguistic Survey of India*, vol. IV: *Muṇḍā and Dravidian Languages*. Calcutta. (Scan archive.org `in.ernet.dli.2015.42222`.)
+- Guru, Pratikshya, Nayak, Anusuya & Sanyal, Paroma 2025. Prosodic licensing of /o/ in Katki and Sambalpuri: a nonce-based study. In *Proceedings of FASAL-15*, 184–200 (pp. 184–188 read). ojs.ub.uni-konstanz.de/jsal/index.php/fasal/article/view/354
 - Holm, Sture 1979. A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics* 6: 65–70.
 - Hussain, Qandeel, Proctor, Michael, Harvey, Mark & Demuth, Katherine 2020. Punjabi (Lyallpuri variety). *Journal of the International Phonetic Association* 50(2): 282–297. doi:10.1017/S0025100319000021
 - Kaye, Alan S. 1997. Hindi-Urdu phonology. In A. S. Kaye & P. T. Daniels (eds.), *Phonologies of Asia and Africa*, vol. 2, 637–652. Winona Lake: Eisenbrauns.
