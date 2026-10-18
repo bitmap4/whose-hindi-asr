@@ -186,3 +186,13 @@ def test_split_and_merge_err_phone_is_always_zero():
         al = align(ref, hyp)
         assert {t.op for t in al.tokens} <= {"SPLIT", "MERGE"}
         assert all(t.err_phone == 0 for t in al.tokens)
+
+
+def test_fuzzy_cost_changes_only_the_window():
+    a = align("मेघालय में", "मेघा लाय में")
+    b = align("मेघालय में", "मेघा लाय में", fuzzy_cost="unit")
+    assert [t.op for t in a.ops] == [t.op for t in b.ops]
+    assert [t.err_phone for t in a.tokens] == [t.err_phone for t in b.tokens]
+    assert a.cost == b.cost == "feature"
+    with pytest.raises(ValueError):
+        align("क", "ख", fuzzy_cost="other")

@@ -61,7 +61,6 @@ by ref-phone position.
 
 from __future__ import annotations
 
-import functools
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
@@ -79,6 +78,7 @@ __all__ = [
     "align",
     "align_phones",
     "concat_match",
+    "coopt_final_epenthesis",
     "coopt_final_vowel_insertion",
     "coopt_phone_status",
     "phone_distance",
@@ -326,36 +326,71 @@ def coopt_phone_status(ref: Sequence[str], hyp: Sequence[str]) -> list[PhoneStat
     return out
 
 
-def coopt_final_vowel_insertion(ref: Sequence[str], hyp: Sequence[str]) -> int | None:
-    """1 if every co-optimal unit-cost alignment inserts a vowel after the last
-    reference phone, 0 if none does, ``None`` if only some do."""
+def _trailing_insertions(ref: Sequence[str], hyp: Sequence[str]) -> dict[int, int]:
+    """For each column k: number of co-optimal unit-cost alignments whose
+    insertions after the last reference phone are exactly ``hyp[k:]``.
+
+    Once a path reaches row n (all reference phones consumed) it can only
+    insert, so its trailing insertions are fixed by the column k where it
+    enters row n.
+    """
     ref = [hp.canon(p) for p in ref]
     hyp = [hp.canon(p) for p in hyp]
     n, m = len(ref), len(hyp)
     if n == 0:
-        return int(any(hp.is_vowel(h) for h in hyp))
+        return {0: 1}
     F, B = _unit_tables(ref, hyp)
     opt = F[n][m]
-    # count optimal paths, and optimal paths that avoid every vowel insertion in row n
+    # C[i][j]: number of optimal-edge paths from (0, 0) to (i, j) on optimal paths
+    C = [[0] * (m + 1) for _ in range(n + 1)]
+    C[0][0] = 1
+    for i in range(n + 1):
+        for j in range(m + 1):
+            if (i, j) == (0, 0) or F[i][j] + B[i][j] != opt:
+                continue
+            c = 0
+            if i > 0 and j > 0 and F[i - 1][j - 1] + (ref[i - 1] != hyp[j - 1]) == F[i][j]:
+                c += C[i - 1][j - 1]
+            if i > 0 and F[i - 1][j] + 1 == F[i][j]:
+                c += C[i - 1][j]
+            if j > 0 and F[i][j - 1] + 1 == F[i][j] and i < n:
+                c += C[i][j - 1]  # insertions inside the word; row n handled below
+            C[i][j] = c
+    out: dict[int, int] = {}
+    for k in range(m + 1):
+        if F[n][k] + B[n][k] == opt and C[n][k]:
+            out[k] = C[n][k]  # entered row n at column k (from row n - 1)
+    return out
 
-    @functools.cache
-    def count(i: int, j: int, avoid: bool) -> int:
-        if i == n and j == m:
-            return 1
-        total = 0
-        if i < n and j < m and F[i][j] + (ref[i] != hyp[j]) + B[i + 1][j + 1] == opt:
-            total += count(i + 1, j + 1, avoid)
-        if i < n and F[i][j] + 1 + B[i + 1][j] == opt:
-            total += count(i + 1, j, avoid)
-        skip = avoid and i == n and j < m and hp.is_vowel(hyp[j])
-        if j < m and F[i][j] + 1 + B[i][j + 1] == opt and not skip:
-            total += count(i, j + 1, avoid)
-        return total
 
-    all_paths, without = count(0, 0, False), count(0, 0, True)
-    if without == 0:
+def coopt_final_vowel_insertion(ref: Sequence[str], hyp: Sequence[str]) -> int | None:
+    """1 if every co-optimal unit-cost alignment inserts a vowel after the last
+    reference phone, 0 if none does, ``None`` if only some do."""
+    hyp = [hp.canon(p) for p in hyp]
+    counts = _trailing_insertions(ref, hyp)
+    has = [any(hp.is_vowel(h) for h in hyp[k:]) for k in counts]
+    if all(has):
         return 1
-    if without == all_paths:
+    if not any(has):
+        return 0
+    return None
+
+
+def coopt_final_epenthesis(ref: Sequence[str], hyp: Sequence[str]) -> int | None:
+    """Final epenthesis over co-optimal unit-cost alignments (prereg §5.2.1).
+
+    1 iff in every co-optimal alignment exactly one phone is inserted after
+    the last reference phone and that phone is a vowel; 0 iff no co-optimal
+    alignment inserts a vowel after the last reference phone; ``None``
+    otherwise (ambiguous, or two or more phones inserted there).
+    """
+    hyp = [hp.canon(p) for p in hyp]
+    counts = _trailing_insertions(ref, hyp)
+    one_vowel = [len(hyp) - k == 1 and hp.is_vowel(hyp[k]) for k in counts]
+    any_vowel = [any(hp.is_vowel(h) for h in hyp[k:]) for k in counts]
+    if all(one_vowel):
+        return 1
+    if not any(any_vowel):
         return 0
     return None
 
@@ -472,6 +507,7 @@ def align(
     word_equal: Callable[[str, str], bool] | None = None,
     cost: str = "feature",
     nukta: str = "keep",
+    fuzzy_cost: str | None = None,
 ) -> Alignment:
     """Align hypothesis words to reference words; then phones within each pair.
 
@@ -481,6 +517,9 @@ def align(
     (default: string equality). ``split_tau`` only controls the fuzzy
     diagnostic. ``cost`` is the phone substitution cost (``"feature"`` or
     ``"unit"``). ``nukta`` is the nukta mode used for ``err_phone``.
+    ``fuzzy_cost`` (default: ``cost``) is the phone cost used only to find
+    the fuzzy split/merge window (prereg robustness R16: ``"unit"``); it does
+    not change the word alignment.
     """
     sc_name = cost
     _cost_fn(sc_name)
@@ -625,7 +664,9 @@ def align(
                         ref_malformed=malformed([w]), hyp_malformed=hm, hyp_latin=hl,
                     )
                 )  # fmt: skip
-    _mark_fuzzy(ops, R, H, ph, split_tau, max_span, sc_name)
+    fz = sc_name if fuzzy_cost is None else fuzzy_cost
+    _cost_fn(fz)
+    _mark_fuzzy(ops, R, H, ph, split_tau, max_span, fz)
     return Alignment(R, H, ops, sc_name)
 
 
