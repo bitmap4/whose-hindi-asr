@@ -61,6 +61,8 @@ def check_predicates() -> None:
     assert ph.lack_sib_sh(segs + [ph.parse_segment("ç")]) == 0.0
     assert ph.coarse(ph.parse_segment("ç")) == "ʃ"
     assert ph.status(0.5) == "tie" and ph.status(0.51) == "lack" and ph.status(0.49) == "have"
+    # round-2 review R2-6: a nasalised flap is not [ɽ]
+    assert ph.lack_flap([ph.parse_segment("ɽ̃")]) == 1.0 and ph.lack_flap([ph.parse_segment("ɽ")]) == 0.0
 
 
 def check_hindi() -> None:

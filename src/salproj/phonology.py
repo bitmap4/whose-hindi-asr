@@ -359,7 +359,10 @@ def lack_f(segs: list[Seg]) -> float:
 
 
 def lack_flap(segs: list[Seg]) -> float:
-    return 0.0 if any(s.kind == "rhotic" and s.base == "ɽ" for s in segs) else 1.0
+    """[ɽ] as a phoneme or allophone. A nasalised flap [ɽ̃] (allophone of /n/ or /ŋ/ in some
+    inventories) does not count (round-2 review R2-6)."""
+    return 0.0 if any(s.kind == "rhotic" and s.base == "ɽ" and COMB_TILDE not in nfd(s.raw)
+                      for s in segs) else 1.0
 
 
 def lack_vowel_length(segs: list[Seg]) -> float:
@@ -1078,8 +1081,12 @@ def distances(invs: dict[str, list[Inventory]], pred: pd.DataFrame, ft: pd.DataF
         # PAM-style asymmetric distance: each Hindi segment to its nearest L1 segment
         nearest = [min(feature_distance(h, x, ft) for x in l1) for h in sorted(hindi)]
         t = p.loc[tested]
+        cand = p.loc[list(CANDIDATES)]
+        coded = cand[~cand.source.str.contains("none read", regex=False)]
         rows.append({
             "l1": lang.name, "l1_code": lang.code, "family": lang.family,
+            "d_contrast_graded_candidates": float(coded.graded.astype(float).mean()),
+            "n_candidates_coded": len(coded),
             "d_contrast_graded_tested": float(t.graded.astype(float).mean()),
             "d_contrast_mechanical_tested": float(t.primary_mean.astype(float).mean()),
             "n_tested_lack": int((t.status == "lack").sum()),
