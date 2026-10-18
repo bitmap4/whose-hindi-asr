@@ -42,6 +42,11 @@ Two token error definitions (the pre-registration chooses one):
     MERGE compare concatenated phones: either the per-word phones joined, or
     the G2P of the joined words, so a pure word-boundary difference
     (हिंदुस्तान / हिंदु स्तान) is 0. D is 1; C is 0. Empty phones never match.
+    Because SPLIT/MERGE need an exact match, their ``err_phone`` is always 0.
+
+Insertion records (op I, no reference token) carry ``err_string = err_phone
+= 1``, so the error count of an utterance is the sum over ``ops``; per
+reference token use ``tokens``.
 
 Phone level
 -----------
@@ -56,6 +61,7 @@ by ref-phone position.
 
 from __future__ import annotations
 
+import functools
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
@@ -68,10 +74,13 @@ __all__ = [
     "INDEL_COST",
     "Alignment",
     "PhonePair",
+    "PhoneStatus",
     "TokenAlignment",
     "align",
     "align_phones",
     "concat_match",
+    "coopt_final_vowel_insertion",
+    "coopt_phone_status",
     "phone_distance",
     "sub_cost",
     "unit_cost",
@@ -222,6 +231,135 @@ def phone_distance(ref: Sequence[str], hyp: Sequence[str], cost: str = "feature"
     return sum(p.cost for p in align_phones(ref, hyp, cost))
 
 
+# ---------------------------------------------------------------------------
+# Co-optimal unit-cost alignments (pre-registration §5.1, P1 outcome)
+# ---------------------------------------------------------------------------
+@dataclass(frozen=True)
+class PhoneStatus:
+    """Fate of one reference phone over all co-optimal unit-cost alignments.
+
+    ``outcomes``: the hypothesis phones aligned to this phone in at least one
+    co-optimal alignment; ``None`` in the set means "deleted".
+    ``y``: 1 if every co-optimal alignment substitutes or deletes the phone,
+    0 if every one matches it to an identical phone, ``None`` otherwise
+    (ambiguous: the prereg drops and counts such rows).
+    """
+
+    index: int
+    ref: str
+    y: int | None
+    outcomes: frozenset
+
+    @property
+    def ambiguous(self) -> bool:
+        return self.y is None
+
+    @property
+    def hyp(self) -> str | None:
+        """The single substituting hypothesis phone if ``y == 1`` and every
+        co-optimal alignment agrees on it; ``None`` otherwise (deleted or ambiguous)."""
+        if self.y == 1 and len(self.outcomes) == 1:
+            (h,) = self.outcomes
+            return h
+        return None
+
+    @property
+    def deleted(self) -> bool | None:
+        """True if deleted in every co-optimal alignment, False if never, None if mixed."""
+        if self.outcomes == frozenset({None}):
+            return True
+        return None if None in self.outcomes else False
+
+
+def _unit_tables(ref: Sequence[str], hyp: Sequence[str]):
+    """Prefix (F) and suffix (B) unit-cost edit-distance tables."""
+    n, m = len(ref), len(hyp)
+    F = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        for j in range(m + 1):
+            if i == 0 or j == 0:
+                F[i][j] = i + j
+            else:
+                F[i][j] = min(
+                    F[i - 1][j - 1] + (ref[i - 1] != hyp[j - 1]), F[i - 1][j] + 1, F[i][j - 1] + 1
+                )
+    B = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n, -1, -1):
+        for j in range(m, -1, -1):
+            if i == n or j == m:
+                B[i][j] = (n - i) + (m - j)
+            else:
+                B[i][j] = min(
+                    B[i + 1][j + 1] + (ref[i] != hyp[j]), B[i + 1][j] + 1, B[i][j + 1] + 1
+                )
+    return F, B
+
+
+def coopt_phone_status(ref: Sequence[str], hyp: Sequence[str]) -> list[PhoneStatus]:
+    """Status of every reference phone over all co-optimal unit-cost alignments.
+
+    An edge of the edit graph lies on some optimal path iff prefix cost + edge
+    cost + suffix cost equals the optimum; every optimal path consumes
+    reference phone ``i`` through exactly one diagonal or deletion edge of row
+    ``i``, so the union over those edges is the set of its fates.
+    """
+    ref = [hp.canon(p) for p in ref]
+    hyp = [hp.canon(p) for p in hyp]
+    n, m = len(ref), len(hyp)
+    F, B = _unit_tables(ref, hyp)
+    opt = F[n][m]
+    out: list[PhoneStatus] = []
+    for i in range(n):
+        fates: set = set()
+        for j in range(m + 1):
+            if j < m and F[i][j] + (ref[i] != hyp[j]) + B[i + 1][j + 1] == opt:
+                fates.add(hyp[j])
+            if F[i][j] + 1 + B[i + 1][j] == opt:
+                fates.add(None)
+        if fates == {ref[i]}:
+            y: int | None = 0
+        elif ref[i] not in fates:
+            y = 1
+        else:
+            y = None
+        out.append(PhoneStatus(i, ref[i], y, frozenset(fates)))
+    return out
+
+
+def coopt_final_vowel_insertion(ref: Sequence[str], hyp: Sequence[str]) -> int | None:
+    """1 if every co-optimal unit-cost alignment inserts a vowel after the last
+    reference phone, 0 if none does, ``None`` if only some do."""
+    ref = [hp.canon(p) for p in ref]
+    hyp = [hp.canon(p) for p in hyp]
+    n, m = len(ref), len(hyp)
+    if n == 0:
+        return int(any(hp.is_vowel(h) for h in hyp))
+    F, B = _unit_tables(ref, hyp)
+    opt = F[n][m]
+    # count optimal paths, and optimal paths that avoid every vowel insertion in row n
+
+    @functools.cache
+    def count(i: int, j: int, avoid: bool) -> int:
+        if i == n and j == m:
+            return 1
+        total = 0
+        if i < n and j < m and F[i][j] + (ref[i] != hyp[j]) + B[i + 1][j + 1] == opt:
+            total += count(i + 1, j + 1, avoid)
+        if i < n and F[i][j] + 1 + B[i + 1][j] == opt:
+            total += count(i + 1, j, avoid)
+        skip = avoid and i == n and j < m and hp.is_vowel(hyp[j])
+        if j < m and F[i][j] + 1 + B[i][j + 1] == opt and not skip:
+            total += count(i, j + 1, avoid)
+        return total
+
+    all_paths, without = count(0, 0, False), count(0, 0, True)
+    if without == 0:
+        return 1
+    if without == all_paths:
+        return 0
+    return None
+
+
 @dataclass
 class TokenAlignment:
     """Alignment record for one reference token (or one inserted hyp word).
@@ -247,6 +385,7 @@ class TokenAlignment:
     err_phone: int = 0
     ref_malformed: bool = False
     hyp_malformed: bool = False
+    hyp_latin: bool = False  # some hyp word is (partly) Latin script (G2P flag code_mixed)
     fuzzy: tuple | None = None
 
     @property
@@ -356,6 +495,9 @@ def align(
     def malformed(ws: Sequence[str]) -> bool:
         return any("malformed" in g2p(w).flags for w in ws)
 
+    def latin(ws: Sequence[str]) -> bool:
+        return any("code_mixed" in g2p(w).flags for w in ws)
+
     cm_cache: dict[tuple[int, int, int, int], str | None] = {}
 
     def cm(i0: int, i1: int, j0: int, j1: int) -> str | None:
@@ -433,9 +575,23 @@ def align(
         rws, hws = R[i0:i1], H[j0:j1]
         hidx = tuple(range(j0, j1))
         hm = malformed(hws)
+        hl = latin(hws)
         if op == "I":
             pairs = [PhonePair(None, p, INDEL_COST) for p in ph(hws[0])]
-            ops.append(TokenAlignment(None, None, hidx, tuple(hws), "I", pairs, hyp_malformed=hm))
+            ops.append(
+                TokenAlignment(
+                    None,
+                    None,
+                    hidx,
+                    tuple(hws),
+                    "I",
+                    pairs,
+                    err_string=1,
+                    err_phone=1,
+                    hyp_malformed=hm,
+                    hyp_latin=hl,
+                )
+            )
             continue
         rm = malformed(rws)
         if op == "D":
@@ -453,7 +609,7 @@ def align(
                 TokenAlignment(
                     i0, rws[0], hidx, tuple(hws), op, pairs, concat_match=how,
                     err_string=int(op != "C"), err_phone=e_phone,
-                    ref_malformed=rm, hyp_malformed=hm,
+                    ref_malformed=rm, hyp_malformed=hm, hyp_latin=hl,
                 )
             )  # fmt: skip
         else:  # MERGE
@@ -466,7 +622,7 @@ def align(
                     TokenAlignment(
                         i0 + k, w, hidx, tuple(hws), "MERGE", buckets[k], group,
                         concat_match=how, err_string=1, err_phone=e_phone,
-                        ref_malformed=malformed([w]), hyp_malformed=hm,
+                        ref_malformed=malformed([w]), hyp_malformed=hm, hyp_latin=hl,
                     )
                 )  # fmt: skip
     _mark_fuzzy(ops, R, H, ph, split_tau, max_span, sc_name)

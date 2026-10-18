@@ -171,3 +171,18 @@ def test_empty_sides(ref, hyp):
     al = align(ref, hyp)
     assert len(al.tokens) == len(ref.split())
     assert len(al.insertions) == len(hyp.split())
+
+
+def test_insertions_count_as_errors_in_ops():
+    al = align("राम गया", "राम जी गया")
+    (ins,) = al.insertions
+    assert ins.err_string == 1 and ins.err_phone == 1
+    assert sum(t.err_phone for t in al.ops) == 1
+    assert sum(t.err_phone for t in al.tokens) == 0
+
+
+def test_split_and_merge_err_phone_is_always_zero():
+    for ref, hyp in [("हिंदुस्तान", "हिंदु स्तान"), ("आज कल", "आजकल"), ("हिन्दी", "हिन दी")]:
+        al = align(ref, hyp)
+        assert {t.op for t in al.tokens} <= {"SPLIT", "MERGE"}
+        assert all(t.err_phone == 0 for t in al.tokens)
