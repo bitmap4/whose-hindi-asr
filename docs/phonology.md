@@ -70,7 +70,7 @@ File `prereg/inventories_nonphoible.csv`, inventory `DGO-GHAI1980`. Source: Ghai
 
 Defined in `CONTRASTS`; `prereg/contrasts.csv`. Targets are `salproj.hindi_phones` symbols (G2P alphabet); `contrasts.csv` also gives PHOIBLE spellings. `phone_roles(phones, c, word)` returns T (target), C (comparison) or none for each phone; `token_role(word, phones)` serves SCHWA_FINAL; `c_w(...)` gives word-level C_w.
 
-Candidates for the confirmatory family (rule in prereg §3):
+Candidates for the confirmatory family (rule in prereg §3). After the power screen (prereg §6.3) the confirmatory family is **K = 4: CORONAL_NE, BREATHY, VLEN, SCHWA_FINAL**; SIB_SH (power 0.495) and FLAP (0.285) are exploratory.
 
 | ID | Hindi targets | Comparison phones | L1 has the contrast if its inventory has | Predicted substitution |
 |---|---|---|---|---|
@@ -161,7 +161,7 @@ Rule changes after seeing inventory results (no ASR data existed or was read), a
 - `d_contrast_graded_tested` (primary for H2): mean graded L over the K confirmatory contrasts (ties count 0.5); `d_contrast_mechanical_tested`: the same without overrides.
 - `d_jaccard_inventory`, `d_jaccard_consonants`: 1 − Jaccard between consensus inventories (coarse segments in ≥ half of an L1's inventories; dental/alveolar merged, consonant length dropped, palatal stops and postalveolar affricates merged, `ç` = ʃ, tones and diphthongs dropped).
 - `d_feature_hindi_to_l1`: mean over Hindi consensus segments of the share of PHOIBLE features that differ from the nearest L1 segment (PAM-style, asymmetric).
-- Values and the directional H2 predictions are in prereg §7 (they depend on K).
+- With K = 4, d takes few distinct values: Bodo 0.88; Tamil, Odia 0.50; Assamese 0.42; Maithili, Gujarati, Kashmiri, Konkani 0.375; Malayalam 0.31; Telugu 0.30; Bengali, Marathi, Nepali, Punjabi, Sindhi, Dogri 0.25; Kannada, Urdu 0.125. Directional H2 predictions: prereg §7.
 
 ## 9. SCHWA_FINAL coding (`prereg/schwa_coding.csv`)
 
@@ -182,6 +182,7 @@ Notes: Sindhi is coded from the transcribed passage (native words vowel-final; f
 - `scripts/phonology/text_verbatim_pairs.py` (Ada, `ada_textverb.sbatch`): pooled `text` → `verbatim` differences → `prereg/text_verbatim_pairs.csv`. W2 selected `prereg/standardisation_pairs.csv` from it by hand, without L1 information (rules in that file's header).
 - `scripts/phonology/build_power_table.py` (Ada): eligible reference tokens of non-native speakers, P1 roles, L1 status (`data/derived/power/`).
 - `scripts/phonology/power_p1.R` (Ada, `ada_power.sbatch`, R env `scripts/phonology/ada_salr.yml`): simulation of the P1 test; `power_summary.py` writes `prereg/power.csv`. Spec and results: prereg §6.3.
+- Power at OR = 2 (α = 0.05/6, 200 simulations each): VLEN 0.92, CORONAL_NE 0.64, BREATHY 0.56, SCHWA_FINAL 0.56, SIB_SH 0.495, FLAP 0.285. Null rejection (100 each): 0–2 % at α/6, 2–8 % at 0.05. Raw per-simulation files: `results/power/*.csv` (180 files, 720 KB).
 
 ## 11. Exploratory (literature) predictions, not confirmatory
 
