@@ -55,6 +55,7 @@ def main() -> None:
     tok_rows, ph_rows = [], []
     n_std = n_inel = 0
     g2p_cache: dict[str, object] = {}
+    role_cache: dict[str, tuple] = {}
     tid = 0
     for r in refs.itertuples():
         l1 = spk.loc[r.sp_id, "l1_iso"]
@@ -82,18 +83,18 @@ def main() -> None:
             if g is None or set(g.flags) & EXCL_FLAGS or not g.phones:
                 n_inel += 1
                 continue
-            phones = list(g.phones)
+            if w not in role_cache:
+                phones = list(g.phones)
+                pos = ph.positions(len(phones))
+                mcl = ph.manner_classes(phones)
+                rows_w = [(c, role, pos[j], mcl[j] or "vowel", phones[j])
+                          for c in cands if ph.CONTRAST_BY_ID[c].domain != "word"
+                          for j, role in enumerate(ph.phone_roles(phones, c, w)) if role]
+                role_cache[w] = (len(phones), ph.token_role(w, phones) or "", rows_w)
+            nph, srole, rows_w = role_cache[w]
             tok_rows.append({"tok": tid, "row": r.row, "speaker": r.sp_id, "l1": l1,
-                             "scen": r.scenario, "word": wn, "nph": len(phones),
-                             "schwa_role": ph.token_role(w, phones) or ""})
-            pos = ph.positions(len(phones))
-            mcl = ph.manner_classes(phones)
-            for c in cands:
-                if ph.CONTRAST_BY_ID[c].domain == "word":
-                    continue
-                for j, role in enumerate(ph.phone_roles(phones, c, w)):
-                    if role:
-                        ph_rows.append((tid, c, role, pos[j], mcl[j] or "vowel", phones[j]))
+                             "scen": r.scenario, "word": wn, "nph": nph, "schwa_role": srole})
+            ph_rows += [(tid, *x) for x in rows_w]
             tid += 1
     toks = pd.DataFrame(tok_rows)
     toks["logf"] = np.log1p(toks.word.map(toks.word.value_counts()))
