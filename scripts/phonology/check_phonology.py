@@ -31,22 +31,36 @@ def check_contrast_helper() -> None:
     from salproj.g2p import g2p_word
 
     assert ph.contains_contrast(["ɡʱ", "ə", "r"], "BREATHY")
-    assert ph.contains_contrast(["tʃ", "aː"], "AFFRIC")
-    assert not ph.contains_contrast(["k", "aː", "m"], "DENT_RETRO")
-    assert ph.contains_contrast(["ʂ"], "SIB")
-    r = g2p_word("घर")  # final schwa deleted
+    assert ph.contains_contrast(["tʃ", "aː"], "CORONAL_NE")
+    assert not ph.contains_contrast(["k", "aː", "m"], "CORONAL_NE")
+    assert ph.contains_contrast(["ʃ"], "SIB_SH") and not ph.contains_contrast(["s"], "SIB_SH")
+    # roles: target, comparison, excluded partner
+    assert ph.phone_roles(["s", "ʃ", "k", "aː"], "SIB_SH") == [None, "T", "C", None]
+    # VLEN: word-final high vowel is not a row
+    assert ph.phone_roles(["d̪", "ɪ", "n", "iː"], "VLEN") == [None, "T", None, None]
+    # NASAL_LEX: है/हैं and inflectional endings are not targets
+    assert ph.phone_roles(["ɦ", "ɛ̃ː"], "NASAL_LEX", "हैं") == [None, None]
+    r = g2p_word("घर")  # ends in r (sonorant): not a SCHWA_FINAL target
     assert ph.c_w(r.phones, r.flags, "BREATHY") == 1
-    assert ph.c_w(r.phones, r.flags, "SCHWA") == 1
+    assert ph.token_role("घर", r.phones) is None
+    r = g2p_word("बात")
+    assert ph.c_w(r.phones, r.flags, "SCHWA_FINAL", "बात") == 1
+    r = g2p_word("राजा")
+    assert ph.token_role("राजा", r.phones) == "C"
     r = g2p_word("ज़रा")
-    assert ph.c_w(r.phones, r.flags, "Z") == 1 and ph.c_w(r.phones, r.flags, "AFFRIC") == 0
+    assert ph.c_w(r.phones, r.flags, "Z") == 1 and ph.c_w(r.phones, r.flags, "CORONAL_NE") == 0
 
 
 def check_predicates() -> None:
     segs = [ph.parse_segment(x) for x in ["p", "b", "t", "d", "k", "ɡ", "s"]]
     assert ph.lack_dental_retroflex(segs) == 1.0
     assert ph.lack_voicing(segs) == 0.0
-    assert ph.lack_sibilant(segs) == 1.0
+    assert ph.lack_sib_sh(segs) == 1.0
     assert ph.lack_affricate(segs + [ph.parse_segment("ts")]) == 0.5
+    # review F-M2: RA/SPA write श as ç; it counts as the non-anterior sibilant
+    assert ph.lack_sib_sh(segs + [ph.parse_segment("ç")]) == 0.0
+    assert ph.coarse(ph.parse_segment("ç")) == "ʃ"
+    assert ph.status(0.5) == "tie" and ph.status(0.51) == "lack" and ph.status(0.49) == "have"
 
 
 def check_hindi() -> None:
@@ -56,8 +70,11 @@ def check_hindi() -> None:
     pred = ph.derive_predictions(invs, ph.load_overrides(ROOT / "prereg" / "overrides.csv"),
                                  ph.load_schwa_coding(ROOT / "prereg" / "schwa_coding.csv"))
     hin = pred[pred.l1_code == "hin"]
-    assert (hin.lacks_contrast == 0).all()
+    assert (hin.status == "have").all()
     assert len(pred) == len(ph.LANGUAGES) * len(ph.CONTRASTS)
+    # FLAP uses allophones: PHOIBLE 2204 (Nepali) lists [ɽ] as an allophone of /ɖ/
+    npi = next(i for i in invs["npi"] if i.inventory_id == "2204")
+    assert ph.inventory_lack(ph.CONTRAST_BY_ID["FLAP"], npi) == 0.0
 
 
 if __name__ == "__main__":

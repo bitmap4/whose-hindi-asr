@@ -18,10 +18,12 @@ Pipeline
    [0, 1] for one segment list. Per inventory, the lack score is the mean of the
    score on core segments (marginal ones removed) and on all segments, so a
    contrast attested only by marginal (loanword) segments scores 0.5.
-4. ``derive`` aggregates over a language's inventories with several rules.
-   Primary rule: graded L = mean lack over inventories; binary L_s = 1 iff
-   graded L > 0.5 (a strict majority of the inventories lack the contrast).
-5. Hand overrides from ``prereg/overrides.csv`` are applied last and flagged.
+4. ``derive_language`` aggregates over a language's inventories with several
+   rules. Primary rule: graded L = mean lack over inventories; status = lack if
+   graded L > 0.5, have if < 0.5, tie if = 0.5 (ties are excluded from that
+   contrast's primary models).
+5. Hand overrides from ``prereg/overrides.csv`` are applied last and flagged;
+   each needs a primary source with a page number.
 """
 
 from __future__ import annotations
@@ -269,6 +271,9 @@ def parse_segment(raw: str, marginal: bool = False) -> Seg:
 
 Predicate = Callable[[list[Seg]], float]  # returns lack score in [0, 1]
 
+# Voiceless non-anterior sibilants. RA and SPA write श as ``ç`` (review F-M2).
+NONANT_SIBILANTS = ("ʃ", "ɕ", "ʂ", "ç")
+
 
 def _obstruent_stops(segs: Iterable[Seg]) -> list[Seg]:
     return [s for s in segs if s.kind in ("stop", "affricate")]
@@ -297,13 +302,18 @@ def lack_voicing(segs: list[Seg]) -> float:
 def _sibilants(segs: list[Seg]) -> tuple[bool, bool]:
     fr = [s for s in segs if s.kind == "fricative" and not s.voiced]
     ant = any(s.base == "s" for s in fr)
-    non = any(s.base in ("ʃ", "ɕ", "ʂ") for s in fr)
+    non = any(s.base in NONANT_SIBILANTS for s in fr)
     return ant, non
 
 
-def lack_sibilant(segs: list[Seg]) -> float:
-    ant, non = _sibilants(segs)
-    return 0.0 if (ant and non) else 1.0
+def lack_sib_sh(segs: list[Seg]) -> float:
+    """Hindi ʃ is at risk iff the L1 has no voiceless non-anterior sibilant."""
+    return 0.0 if _sibilants(segs)[1] else 1.0
+
+
+def lack_sib_s(segs: list[Seg]) -> float:
+    """Hindi s is at risk iff the L1 has no /s/."""
+    return 0.0 if _sibilants(segs)[0] else 1.0
 
 
 def lack_affricate(segs: list[Seg]) -> float:
@@ -313,6 +323,11 @@ def lack_affricate(segs: list[Seg]) -> float:
     if any(s.kind == "affricate" and s.place == "alv" for s in st):
         return 0.5  # affricate manner present, but only alveolar ts/dz
     return 1.0
+
+
+def lack_coronal_ne(segs: list[Seg]) -> float:
+    """DENT_RETRO and AFFRIC merged (review F-B1): the worse of the two."""
+    return max(lack_dental_retroflex(segs), lack_affricate(segs))
 
 
 def lack_v_b(segs: list[Seg]) -> float:
@@ -332,6 +347,11 @@ def lack_z(segs: list[Seg]) -> float:
     has_dz = any(s.kind == "affricate" and s.place == "alv" and s.voiced for s in segs)
     has_pal = any(s.place == "pal" and s.voiced and not s.breathy for s in _obstruent_stops(segs))
     return 0.0 if (has_dz and has_pal) else 1.0
+
+
+def lack_z_old(segs: list[Seg]) -> float:
+    """The first Z rule (z only); robustness variant R5 (review F-m4)."""
+    return 0.0 if any(s.kind == "fricative" and s.base == "z" for s in segs) else 1.0
 
 
 def lack_f(segs: list[Seg]) -> float:
@@ -358,11 +378,15 @@ class Contrast:
     id: str
     name: str
     targets: tuple[str, ...]  # Hindi phones (salproj.hindi_phones symbols) that make C_w = 1
-    partners: tuple[str, ...]  # Hindi phones they are predicted to merge with
+    partners: tuple[str, ...]  # Hindi phones excluded from the comparison set
     default_substitution: str
     theory: str
-    predicate: Predicate | None  # None: coded from the literature, not from inventories
+    predicate: Predicate | None  # None: coded from the literature (prereg/schwa_coding.csv)
     note: str = ""
+    candidate: bool = False  # candidate for the confirmatory family (prereg §3)
+    domain: str = "consonant"  # comparison phones: consonant | vowel | word (token-level)
+    non_final: bool = False  # targets and comparisons exclude the word-final phone
+    use_allophones: bool = False  # the predicate also sees PHOIBLE allophones
 
     @property
     def targets_phoible(self) -> tuple[str, ...]:
@@ -370,147 +394,222 @@ class Contrast:
 
 
 _NASAL_V = tuple(sorted(hp.NASAL_VOWELS - {hp.nasalize(v) for v in ("ɛ", "ɔ")}))
+_DR = ("t̪", "t̪ʰ", "d̪", "d̪ʱ", "ʈ", "ʈʰ", "ɖ", "ɖʱ")
+_AFF = ("tʃ", "tʃʰ", "dʒ", "dʒʱ")
+_THEORY = ("Contrastive analysis (Lado 1957) gives the candidate; the L_s = 1 cell is a candidate "
+           "single-category assimilation (PAM-L2, Best & Tyler 2007) inferred from the inventory.")
 
-# Targets use the project phone symbols of salproj.hindi_phones (the G2P output alphabet):
+# Targets use the project phone symbols of salproj.hindi_phones (the G2P alphabet):
 # breathy voice ʱ, affricates tʃ dʒ. ``Contrast.targets_phoible`` gives PHOIBLE 2.0 spellings.
 CONTRASTS: tuple[Contrast, ...] = (
+    # --- candidates for the confirmatory family ---------------------------------------------
     Contrast(
-        "DENT_RETRO", "dental vs retroflex stops",
-        ("t̪", "t̪ʰ", "d̪", "d̪ʱ", "ʈ", "ʈʰ", "ɖ", "ɖʱ"), (),
-        "t̪, ʈ -> one L1 coronal stop series (alveolar t, d); aspirated and breathy forms alike",
-        "Lado 1957: the L1 has one coronal stop series. PAM-L2 single-category assimilation: "
-        "two Hindi categories map onto one L1 category, so the pair merges.",
-        lack_dental_retroflex,
-        "L1 has the contrast if it has plain stops at two or more of dental, alveolar, retroflex.",
-    ),
-    Contrast(
-        "ASP", "voiceless aspiration",
-        ("pʰ", "t̪ʰ", "ʈʰ", "tʃʰ", "kʰ"), ("p", "t̪", "ʈ", "tʃ", "k"),
-        "Cʰ -> C (pʰ->p, t̪ʰ->t̪, ʈʰ->ʈ, tʃʰ->tʃ, kʰ->k)",
-        "Lado 1957; SLM (Flege 1995): no L1 category for aspirated stops, so the Hindi "
-        "aspirate is identified with the L1 plain stop (equivalence classification).",
-        lack_aspiration,
+        "CORONAL_NE", "dental vs retroflex stops, and postalveolar affricates",
+        _DR + _AFF, ("s", "z", "ʃ", "ʂ"),
+        "dental and retroflex -> one alveolar series; tʃ -> s, dʒ -> z",
+        _THEORY + " One L1 coronal stop series and no affricate (North-East India).",
+        lack_coronal_ne,
+        "DENT_RETRO and AFFRIC merged into one unit (review F-B1): both rest on the same two L1s.",
+        candidate=True,
     ),
     Contrast(
         "BREATHY", "breathy-voiced (voiced aspirated) stops",
         ("bʱ", "d̪ʱ", "ɖʱ", "dʒʱ", "ɡʱ"), ("b", "d̪", "ɖ", "dʒ", "ɡ"),
         "Cʱ -> plain voiced C (bʱ->b, d̪ʱ->d̪, ɖʱ->ɖ, dʒʱ->dʒ, ɡʱ->ɡ)",
-        "Lado 1957; PAM-L2 single-category assimilation of C and Cʱ to the L1 voiced stop.",
-        lack_breathy,
+        _THEORY + " C and Cʱ map onto the L1 voiced stop.",
+        lack_breathy, candidate=True,
+    ),
+    Contrast(
+        "SIB_SH", "ʃ (vs s)",
+        ("ʃ", "ʂ"), ("s",),
+        "ʃ -> s",
+        _THEORY + " s and ʃ map onto the L1 /s/.",
+        lack_sib_sh,
+        "Targets ʃ only (the G2P writes ष as ʃ; ʂ kept for older G2P output). L1 lacks iff no "
+        "voiceless non-anterior sibilant (ʃ ɕ ʂ ç) is a phoneme.",
+        candidate=True,
+    ),
+    Contrast(
+        "FLAP", "retroflex flap [ɽ] after vowels",
+        ("ɽ", "ɽʱ"), ("ɖ", "ɖʱ", "r"),
+        "ɽ -> ɖ (L1 has ɖ) or r",
+        _THEORY + " With no [ɽ], Hindi ɽ maps onto L1 ɖ or r.",
+        lack_flap,
+        "Coded by phone availability: ɽ as a phoneme or as a PHOIBLE allophone (review F-B4).",
+        candidate=True, use_allophones=True,
+    ),
+    Contrast(
+        "VLEN", "length / tenseness in high vowels",
+        ("ɪ", "iː", "ʊ", "uː", "ɪ̃", "ĩː", "ʊ̃", "ũː"), (),
+        "ɪ, iː -> i; ʊ, uː -> u",
+        _THEORY + " Short-lax and long-tense high vowels map onto one L1 vowel.",
+        lack_vowel_length,
+        "Word-final vowels are excluded (the G2P lengthens final ɪ ʊ; review F-B3).",
+        candidate=True, domain="vowel", non_final=True,
+    ),
+    Contrast(
+        "SCHWA_FINAL", "word-final obstruent after a deleted final schwa",
+        (), (),
+        "final vowel added, or the word is split",
+        "Phonotactic transfer (Lado 1957): an L1 whose native words cannot end in an obstruent "
+        "adds a final vowel.",
+        None,
+        "L_s from prereg/schwa_coding.csv. Token-level: T = 1 iff the surface form ends in an "
+        "obstruent and the underlying form has one more final ə; T = 0 iff it ends in a vowel.",
+        candidate=True, domain="word",
+    ),
+    # --- exploratory ------------------------------------------------------------------------
+    Contrast(
+        "DENT_RETRO", "dental vs retroflex stops (part of CORONAL_NE)",
+        _DR, (), "both series -> one alveolar series", _THEORY, lack_dental_retroflex,
+    ),
+    Contrast(
+        "AFFRIC", "postalveolar affricates (part of CORONAL_NE)",
+        _AFF, ("s", "z", "ʃ", "ʂ"),
+        "tʃ -> s, dʒ -> z (no affricates); tʃ -> ts, dʒ -> dz (only alveolar affricates)",
+        _THEORY, lack_affricate, "Lack 0.5 when the L1 has only alveolar ts/dz.",
+    ),
+    Contrast(
+        "Z", "z (loans) vs dʒ",
+        ("z",), ("dʒ",), "z -> dʒ", _THEORY, lack_z,
+        "Loan contrast, exploratory (review F-M3). Old rule (z only) is robustness R5.",
+    ),
+    Contrast(
+        "F", "f (loans) vs pʰ",
+        ("f",), ("pʰ",), "f -> pʰ (p where the L1 has no pʰ); or pʰ -> f", _THEORY, lack_f,
+        "Loan contrast, exploratory. Phone availability: f/ɸ as phoneme or allophone.",
+        use_allophones=True,
+    ),
+    Contrast(
+        "NASAL_LEX", "lexical nasal vowels",
+        _NASAL_V, (), "Ṽ -> V or VN", _THEORY, lack_nasal_vowel,
+        "Exploratory. No है/हैं; no nasal vowel in a final inflectional ending (-ें -ों -ीं -एँ).",
+        domain="vowel",
+    ),
+    Contrast(
+        "SIB_S", "s (vs ʃ)",
+        ("s",), ("ʃ", "ʂ"), "s -> ʃ", _THEORY, lack_sib_s, "Exploratory (Bengali type).",
+    ),
+    Contrast(
+        "ASP", "voiceless aspiration",
+        ("pʰ", "t̪ʰ", "ʈʰ", "tʃʰ", "kʰ"), ("p", "t̪", "ʈ", "tʃ", "k"),
+        "Cʰ -> C", _THEORY, lack_aspiration,
     ),
     Contrast(
         "VOICING", "voicing in plain stops",
         ("b", "d̪", "ɖ", "dʒ", "ɡ"), ("p", "t̪", "ʈ", "tʃ", "k"),
-        "voiced -> voiceless word-initially (b->p, d̪->t̪, ɖ->ʈ, ɡ->k, dʒ->tʃ); voiceless "
-        "-> voiced between vowels",
-        "Lado 1957; PAM-L2: voicing is positional (allophonic) in the L1, so Hindi voiced and "
-        "voiceless stops map onto one L1 category per position.",
-        lack_voicing,
-    ),
-    Contrast(
-        "SIB", "sibilants s vs ʃ",
-        ("s", "ʃ", "ʂ"), (),
-        "direction set by the L1 sibilant: ʃ -> s (L1 has s only) or s -> ʃ (L1 has ʃ only)",
-        "Lado 1957; PAM-L2 single-category assimilation of s and ʃ.",
-        lack_sibilant,
-        "Standard Hindi ष is [ʃ] (Ohala 1983); the G2P writes ष as ʂ, which counts as ʃ here.",
-    ),
-    Contrast(
-        "AFFRIC", "postalveolar affricates vs fricatives",
-        ("tʃ", "tʃʰ", "dʒ", "dʒʱ"), ("s", "z", "ʃ"),
-        "tʃ -> s, dʒ -> z (no affricates); tʃ -> ts, dʒ -> dz (only alveolar affricates)",
-        "Lado 1957; SLM: no new category is formed if the L1 has no affricate at this "
-        "place; the nearest L1 category is a fricative (or alveolar affricate).",
-        lack_affricate,
-        "Lack 0.5 when the L1 has only alveolar ts/dz: manner kept, place changed.",
+        "voiced -> voiceless word-initially", _THEORY, lack_voicing,
     ),
     Contrast(
         "V_B", "ʋ vs b",
-        ("ʋ",), ("b",),
-        "ʋ -> b",
-        "Lado 1957; PAM-L2: with no labial approximant/fricative in the L1, Hindi ʋ is "
-        "assimilated to L1 b and merges with Hindi b.",
-        lack_v_b,
-        "L1 has the contrast if it has ʋ, v, w, β or β̞.",
-    ),
-    Contrast(
-        "Z", "z (Perso-Arabic loans) vs dʒ",
-        ("z",), ("dʒ",),
-        "z -> dʒ (dz where the L1 has dz but no postalveolar affricate)",
-        "Lado 1957; PAM-L2: Hindi z is assimilated to the nearest L1 category, an affricate.",
-        lack_z,
-        "L1 keeps the contrast if it has z, or dz beside a voiced palatal affricate. "
-        "C_w depends on the nukta in the reference transcript (ज़). Native Hindi speakers "
-        "also merge z/dʒ; the Hindi control group absorbs this in β1.",
-    ),
-    Contrast(
-        "F", "f (Perso-Arabic/English loans) vs pʰ",
-        ("f",), ("pʰ",),
-        "f -> pʰ (p where the L1 has no pʰ)",
-        "Lado 1957; PAM-L2 assimilation of f to the L1 labial stop.",
-        lack_f,
-        "C_w depends on the nukta (फ़) in the reference transcript.",
-    ),
-    Contrast(
-        "FLAP", "retroflex flap ɽ vs ɖ / r",
-        ("ɽ", "ɽʱ"), ("ɖ", "ɖʱ", "r"),
-        "ɽ -> ɖ (L1 has ɖ) or r/ɾ; ɽʱ -> ɖʱ / ɽ",
-        "Lado 1957; PAM-L2: ɽ is assimilated either to L1 ɖ or to L1 r, merging with one of "
-        "them.",
-        lack_flap,
-    ),
-    Contrast(
-        "VLEN", "vowel length / tenseness in high vowels",
-        ("ɪ", "iː", "ʊ", "uː", "ɪ̃", "ĩː", "ʊ̃", "ũː"), (),
-        "ɪ, iː -> i; ʊ, uː -> u",
-        "PAM-L2 single-category assimilation of the Hindi short-lax and long-tense high vowels.",
-        lack_vowel_length,
-        "Lack 0.5 when the L1 has the distinction for front or back high vowels only.",
-    ),
-    Contrast(
-        "NASAL", "contrastive vowel nasalisation",
-        _NASAL_V, (),
-        "Ṽ -> V (oral) or V + nasal consonant",
-        "Lado 1957; SLM: no L1 nasal-vowel category, so Ṽ is identified with V or VN.",
-        lack_nasal_vowel,
-        "Targets: all native nasal vowels of salproj.hindi_phones (not loan ɛ̃ ɔ̃). ASR effect "
-        "is mostly in है/हैं, में/मे type pairs.",
-    ),
-    Contrast(
-        "SCHWA", "schwa deletion / word-final consonants",
-        (), (),
-        "deleted schwa kept or a final vowel added (C# -> Cu, Cɨ, Cɔ)",
-        "Phonotactic transfer (Lado 1957; Flege 1995): an L1 whose native words cannot end in "
-        "an obstruent keeps the Hindi inherent vowel or adds an epenthetic one, giving "
-        "insertions and word splits.",
-        None,
-        "Coded from the literature (prereg/schwa_coding.csv), not from inventories. C_w = 1 iff "
-        "the G2P deletes at least one inherent schwa of w (flag 'schwa_deleted').",
+        ("ʋ",), ("b",), "ʋ -> b", _THEORY, lack_v_b, "L1 has the contrast if it has ʋ v w β β̞.",
     ),
 )
 CONTRAST_BY_ID = {c.id: c for c in CONTRASTS}
-INVENTORY_CONTRASTS = tuple(c for c in CONTRASTS if c.predicate is not None)
+CANDIDATES = tuple(c.id for c in CONTRASTS if c.candidate)
 for _c in CONTRASTS:
     hp.validate([hp.canon(t) for t in _c.targets + _c.partners])
 
+# Variants used only for robustness (R5): same targets, old predicate.
+ROBUSTNESS_PREDICATES: dict[str, Predicate] = {"Z": lack_z_old}
 
-def contains_contrast(phones: Iterable[str], contrast_id: str) -> bool:
-    """C_w from a phone sequence: True iff it contains a target phone of the contrast.
+_NASAL_LEX_EXCLUDED_WORDS = {unicodedata.normalize("NFC", w) for w in ("है", "हैं")}
+_NASAL_LEX_SUFFIXES = tuple(unicodedata.normalize("NFC", s)
+                            for s in ("ें", "ों", "ीं", "एँ", "एं", "ओं", "ईं", "ाएँ", "ाएं"))
 
-    ``phones`` are salproj.hindi_phones symbols (G2P output). Not defined for SCHWA.
+
+def _manner_class(p: str) -> str:
+    m = hp.features(p).manner
+    return {"trill": "liquid", "flap": "liquid", "lateral": "liquid",
+            "approximant": "glide"}.get(m, m)
+
+
+def phone_roles(phones: Iterable[str], contrast_id: str, word: str | None = None
+                ) -> list[str | None]:
+    """Role of each phone of a reference word for the phone-level model P1.
+
+    'T' = target phone of the contrast, 'C' = comparison phone, None = not a row.
+    Comparison phones: same domain (consonant or vowel), not a target, not a partner.
+    VLEN: the word-final phone is never a row. NASAL_LEX needs ``word``.
     """
     c = CONTRAST_BY_ID[contrast_id]
-    if c.predicate is None:
-        raise ValueError(f"{contrast_id} is not defined on phones; use c_w() with G2P flags")
+    if c.domain == "word":
+        raise ValueError(f"{contrast_id} is token-level; use token_role()")
+    ph = [hp.canon(p) for p in phones]
     targets = {hp.canon(t) for t in c.targets}
-    return any(hp.canon(p) in targets for p in phones)
+    partners = {hp.canon(t) for t in c.partners}
+    roles: list[str | None] = []
+    for i, p in enumerate(ph):
+        if p not in hp.PHONES:
+            roles.append(None)
+            continue
+        dom = "vowel" if hp.is_vowel(p) else "consonant"
+        if c.non_final and i == len(ph) - 1:
+            roles.append(None)
+        elif p in targets:
+            roles.append("T")
+        elif dom == c.domain and p not in partners:
+            roles.append("C")
+        else:
+            roles.append(None)
+    if contrast_id == "NASAL_LEX":
+        if word is None:
+            raise ValueError("NASAL_LEX needs the word")
+        w = unicodedata.normalize("NFC", word)
+        if w in _NASAL_LEX_EXCLUDED_WORDS:
+            return [None] * len(ph)
+        if w.endswith(_NASAL_LEX_SUFFIXES):
+            last_v = max((i for i, p in enumerate(ph) if hp.is_vowel(p)), default=None)
+            if last_v is not None and roles[last_v] == "T":
+                roles[last_v] = None
+    return roles
 
 
-def c_w(phones: Iterable[str], flags: Iterable[str], contrast_id: str) -> int:
-    """C_w for a word from its G2P result (``G2PResult.phones``, ``G2PResult.flags``)."""
-    if contrast_id == "SCHWA":
-        return int("schwa_deleted" in set(flags))
-    return int(contains_contrast(phones, contrast_id))
+def token_role(word: str, phones: Iterable[str]) -> str | None:
+    """SCHWA_FINAL: 'T' if the surface form ends in an obstruent after a deleted final schwa,
+    'C' if it ends in a vowel, None otherwise."""
+    surf = [hp.canon(p) for p in phones]
+    if not surf or surf[-1] not in hp.PHONES:
+        return None
+    if hp.is_vowel(surf[-1]):
+        return "C"
+    und = _underlying(word)
+    if (len(und) >= 2 and und[-1] == hp.canon("ə") and und[-2] == surf[-1]
+            and hp.features(surf[-1]).obstruent):
+        return "T"
+    return None
+
+
+def _underlying(word: str) -> list[str]:
+    from salproj.g2p import g2p_word
+
+    return [hp.canon(p) for p in g2p_word(word, strict=False, underlying=True).phones]
+
+
+def manner_classes(phones: Iterable[str]) -> list[str | None]:
+    return [(_manner_class(hp.canon(p)) if hp.is_consonant(p) else None) for p in phones]
+
+
+def positions(n: int) -> list[str]:
+    """Position class of each phone of an n-phone word."""
+    if n == 1:
+        return ["final"]
+    return ["initial"] + ["medial"] * (n - 2) + ["final"]
+
+
+def contains_contrast(phones: Iterable[str], contrast_id: str, word: str | None = None) -> bool:
+    """True iff some phone of the word has role 'T' for the contrast (phone-level contrasts)."""
+    return "T" in phone_roles(phones, contrast_id, word)
+
+
+def c_w(phones: Iterable[str], flags: Iterable[str], contrast_id: str,
+        word: str | None = None) -> int:
+    """C_w for a word from its G2P result. SCHWA_FINAL and NASAL_LEX need ``word``."""
+    if contrast_id == "SCHWA_FINAL":
+        if word is None:
+            raise ValueError("SCHWA_FINAL needs the word")
+        return int(token_role(word, phones) == "T")
+    return int(contains_contrast(phones, contrast_id, word))
 
 
 # ---------------------------------------------------------------------------
@@ -526,9 +625,16 @@ class Inventory:
     reference: str
     dialect: str
     segs: list[Seg] = field(default_factory=list)
+    allo: list[Seg] = field(default_factory=list)  # PHOIBLE allophones (marginal if parent is)
 
-    def core(self) -> list[Seg]:
-        return [s for s in self.segs if not s.marginal]
+    def core(self, allophones: bool = False) -> list[Seg]:
+        out = [s for s in self.segs if not s.marginal]
+        if allophones:
+            out += [s for s in self.allo if not s.marginal]
+        return out
+
+    def all(self, allophones: bool = False) -> list[Seg]:
+        return self.segs + (self.allo if allophones else [])
 
     @property
     def has_tone(self) -> bool:
@@ -549,7 +655,7 @@ def read_commented_csv(path: Path) -> pd.DataFrame:
 
 def load_phoible(path: Path) -> pd.DataFrame:
     df = pd.read_csv(path, dtype=str, keep_default_na=False)
-    need = {"InventoryID", "Glottocode", "ISO6393", "Phoneme", "Marginal", "Source"}
+    need = {"InventoryID", "Glottocode", "ISO6393", "Phoneme", "Allophones", "Marginal", "Source"}
     missing = need - set(df.columns)
     if missing:
         raise ValueError(f"PHOIBLE file lacks columns {missing}")
@@ -583,6 +689,9 @@ def load_inventories(phoible_csv: Path, bib_map_csv: Path | None,
             inv = Inventory(i, code, rows.Source.iloc[0], refs.get(i, ""),
                             rows.SpecificDialect.iloc[0] if "SpecificDialect" in rows else "")
             inv.segs = [parse_segment(p, m == "TRUE") for p, m in zip(rows.Phoneme, rows.Marginal)]
+            for a, m in zip(rows.Allophones, rows.Marginal):
+                if a and a != "NA":
+                    inv.allo += [parse_segment(x, m == "TRUE") for x in a.split()]
             out[code].append(inv)
     np_df = read_commented_csv(nonphoible_csv)
     for (inv_id, code), rows in np_df.groupby(["inventory_id", "lang"], sort=False):
@@ -603,15 +712,18 @@ def load_inventories(phoible_csv: Path, bib_map_csv: Path | None,
 # ---------------------------------------------------------------------------
 
 
-def inventory_lack(contrast: Contrast, inv: Inventory) -> float:
+def inventory_lack(contrast: Contrast, inv: Inventory,
+                   predicate: Predicate | None = None) -> float:
     """Lack score of one inventory: mean of the score on core and on all segments."""
-    assert contrast.predicate is not None
-    return (contrast.predicate(inv.core()) + contrast.predicate(inv.segs)) / 2
+    pred = predicate or contrast.predicate
+    assert pred is not None
+    a = contrast.use_allophones
+    return (pred(inv.core(a)) + pred(inv.all(a))) / 2
 
 
-def _pooled(invs: list[Inventory]) -> list[Seg]:
+def _pooled(invs: list[Inventory], allophones: bool = False) -> list[Seg]:
     """Union of segment strings (NFD) across inventories; marginal iff marginal everywhere."""
-    sets = [{nfd(s.raw): s for s in inv.segs} for inv in invs]
+    sets = [{nfd(s.raw): s for s in inv.all(allophones)} for inv in invs]
     keys = set().union(*sets)
     segs = []
     for k in sorted(keys):
@@ -623,7 +735,7 @@ def _pooled(invs: list[Inventory]) -> list[Seg]:
 
 # An "intersection" rule was tried and dropped: it fails the Hindi check (Hindi would lack 9
 # of 12 contrasts) because single sources omit segments.
-RULES = ("primary_mean", "union", "best_source", "ra_only")
+RULES = ("primary_mean", "union", "best_source", "ra_only", "old_rule")
 
 
 def derive_language(contrast: Contrast, invs: list[Inventory]) -> dict[str, float]:
@@ -631,7 +743,7 @@ def derive_language(contrast: Contrast, invs: list[Inventory]) -> dict[str, floa
     assert contrast.predicate is not None
     per_inv = [inventory_lack(contrast, inv) for inv in invs]
     res: dict[str, float] = {"primary_mean": float(np.mean(per_inv))}
-    segs = _pooled(invs)
+    segs = _pooled(invs, contrast.use_allophones)
     core = [s for s in segs if not s.marginal]
     res["union"] = (contrast.predicate(core) + contrast.predicate(segs)) / 2
     best_rank = min(SOURCE_RANK[inv.source] for inv in invs)
@@ -639,11 +751,23 @@ def derive_language(contrast: Contrast, invs: list[Inventory]) -> dict[str, floa
     res["best_source"] = float(np.mean(best))
     ra = [x for x, inv in zip(per_inv, invs) if inv.source == "ra"]
     res["ra_only"] = float(np.mean(ra)) if ra else float("nan")
+    # old rule: the predicate as in the first draft (no allophones; old Z rule)
+    old = ROBUSTNESS_PREDICATES.get(contrast.id, contrast.predicate)
+    res["old_rule"] = float(np.mean([(old(inv.core()) + old(inv.segs)) / 2 for inv in invs]))
     return res
 
 
+def status(graded: float) -> str:
+    """lack iff graded > 0.5; have iff graded < 0.5; tie iff graded = 0.5 (review F-M1)."""
+    if np.isnan(graded):
+        return "undefined"
+    if abs(graded - 0.5) < 1e-9:
+        return "tie"
+    return "lack" if graded > 0.5 else "have"
+
+
 def binary(graded: float) -> int:
-    """L_s = 1 iff graded lack > 0.5; ties (0.5) count as having the contrast. -1 if undefined."""
+    """Old binary rule (> 0.5); kept for the sensitivity columns."""
     if np.isnan(graded):
         return -1
     return int(graded > 0.5)
@@ -655,47 +779,91 @@ def predicted_substitution(contrast: Contrast, invs: list[Inventory]) -> str:
     has = {(s.kind, s.base) for s in segs}
     tonal = bool(invs) and invs[0].lang in ASPIRATE_TONOGENESIS
     cid = contrast.id
-    if cid == "SIB":
-        votes = [_sibilants(inv.segs) for inv in invs]
-        n_s = sum(a and not b for a, b in votes)
-        n_sh = sum(b and not a for a, b in votes)
-        if n_s > n_sh:
-            return "ʃ -> s"
-        if n_sh > n_s:
-            return "s -> ʃ"
-        return "s ~ ʃ merged (direction not fixed by inventories)"
     if cid == "BREATHY":
         if tonal:
-            return "Cʱ -> C + tone; word-initial Cʱ devoiced (ɡ̤ -> k + low tone)"
+            return "Cʱ -> C + tone; word-initial Cʱ devoiced (ɡʱ -> k + low tone)"
         if lack_voicing([s for s in segs if not s.marginal]) >= 1:
-            return "Cʱ -> voiceless C (b̤ -> p)"
+            return "Cʱ -> voiceless C (bʱ -> p)"
         return contrast.default_substitution
-    if cid == "AFFRIC":
+    if cid in ("AFFRIC", "CORONAL_NE"):
         n_alv = sum(any(s.kind == "affricate" and s.place == "alv" for s in inv.segs)
                     for inv in invs)
-        if n_alv > len(invs) / 2:
-            return "t̠ʃ -> ts, d̠ʒ -> dz"
-        return "t̠ʃ -> s, d̠ʒ -> z" if ("fricative", "z") in has else "t̠ʃ -> s, d̠ʒ -> d / dz"
+        aff = ("tʃ -> ts, dʒ -> dz" if n_alv > len(invs) / 2 else
+               "tʃ -> s, dʒ -> z" if ("fricative", "z") in has else "tʃ -> s, dʒ -> d / dz")
+        if cid == "AFFRIC":
+            return aff
+        return "dental and retroflex -> one alveolar series; " + aff
     if cid == "Z":
         pal = any(s.place == "pal" and s.voiced for s in _obstruent_stops(segs))
         if not pal and ("affricate", "dz") in has:
             return "z -> dz"
-        return "z -> d̠ʒ"
+        return "z -> dʒ"
     if cid == "F":
         return "f -> pʰ" if any(s.asp and s.place == "lab" for s in segs) else "f -> p"
     if cid == "FLAP":
-        return "ɽ -> ɖ" if ("stop", "ɖ") in has else "ɽ -> r / ɾ"
-    if cid == "VOICING":
-        return contrast.default_substitution
+        return "ɽ -> ɖ" if ("stop", "ɖ") in has else "ɽ -> r"
     return contrast.default_substitution
+
+
+# Predicted hypothesis phones per target (project symbols), used for the direction test D1.
+def predicted_hyp_phones(contrast_id: str, substitution: str) -> dict[str, set[str]]:
+    sw = {"t̪": "ʈ", "ʈ": "t̪", "d̪": "ɖ", "ɖ": "d̪", "t̪ʰ": "ʈʰ", "ʈʰ": "t̪ʰ",
+          "d̪ʱ": "ɖʱ", "ɖʱ": "d̪ʱ"}
+    if contrast_id in ("CORONAL_NE", "DENT_RETRO", "AFFRIC"):
+        out: dict[str, set[str]] = {}
+        if contrast_id != "AFFRIC":
+            out.update({k: {v} for k, v in sw.items()})
+        if contrast_id != "DENT_RETRO":
+            if "ts" in substitution:  # alveolar affricates: no Hindi phone; s/z nearest
+                out.update({"tʃ": {"s"}, "tʃʰ": {"s"}, "dʒ": {"z", "dʒ"}, "dʒʱ": {"z", "dʒ"}})
+            else:
+                out.update({"tʃ": {"s"}, "tʃʰ": {"s"}, "dʒ": {"z"}, "dʒʱ": {"z"}})
+        return out
+    if contrast_id == "BREATHY":
+        plain = {"bʱ": "b", "d̪ʱ": "d̪", "ɖʱ": "ɖ", "dʒʱ": "dʒ", "ɡʱ": "ɡ"}
+        dev = {"bʱ": "p", "d̪ʱ": "t̪", "ɖʱ": "ʈ", "dʒʱ": "tʃ", "ɡʱ": "k"}
+        if "tone" in substitution or "voiceless" in substitution:
+            return {k: {plain[k], dev[k]} for k in plain}
+        return {k: {v} for k, v in plain.items()}
+    if contrast_id == "SIB_SH":
+        out = {"ʃ": {"s"}, "ʂ": {"s"}}
+        if "tʃ" in substitution:
+            out = {"ʃ": {"s", "tʃ"}, "ʂ": {"s", "tʃ"}}
+        return out
+    if contrast_id == "SIB_S":
+        return {"s": {"ʃ"}}
+    if contrast_id == "FLAP":
+        return {"ɽ": {"ɖ", "r"}, "ɽʱ": {"ɖʱ", "ɖ", "r", "ɽ"}}
+    if contrast_id == "VLEN":
+        pairs = {"ɪ": "iː", "iː": "ɪ", "ʊ": "uː", "uː": "ʊ",
+                 "ɪ̃": "ĩː", "ĩː": "ɪ̃", "ʊ̃": "ũː", "ũː": "ʊ̃"}
+        return {hp.canon(k): {hp.canon(v)} for k, v in pairs.items()}
+    if contrast_id == "Z":
+        return {"z": {"dʒ"}}
+    if contrast_id == "F":
+        return {"f": {"pʰ", "p"}}
+    if contrast_id == "ASP":
+        return {"pʰ": {"p"}, "t̪ʰ": {"t̪"}, "ʈʰ": {"ʈ"}, "tʃʰ": {"tʃ"}, "kʰ": {"k"}}
+    if contrast_id == "VOICING":
+        return {"b": {"p"}, "d̪": {"t̪"}, "ɖ": {"ʈ"}, "dʒ": {"tʃ"}, "ɡ": {"k"}}
+    if contrast_id == "V_B":
+        return {"ʋ": {"b"}}
+    if contrast_id == "NASAL_LEX":
+        return {v: {hp.denasalize(v)} for v in _NASAL_V}
+    return {}
 
 
 # ---------------------------------------------------------------------------
 # Overrides and literature coding
 # ---------------------------------------------------------------------------
 
+_PAGE = r"\d{4}.*:\s*\d"  # "Author 2004 (Journal): 112" style page citation
+
 
 def load_overrides(path: Path) -> pd.DataFrame:
+    """Hand overrides. Every row needs a reason and a primary citation with a page."""
+    import re
+
     ov = read_commented_csv(path)
     need = {"lang", "contrast", "field", "value", "reason", "citation"}
     if need - set(ov.columns):
@@ -705,17 +873,22 @@ def load_overrides(path: Path) -> pd.DataFrame:
             raise ValueError(f"bad override row {r.to_dict()}")
         if r.field not in ("graded", "substitution"):
             raise ValueError(f"override field must be graded or substitution: {r.to_dict()}")
-        if not r.reason.strip() or not r.citation.strip():
-            raise ValueError(f"override without reason or citation: {r.to_dict()}")
+        if not r.reason.strip() or not re.search(_PAGE, r.citation):
+            raise ValueError(f"override without reason or page citation: {r.to_dict()}")
     return ov
 
 
 def load_schwa_coding(path: Path) -> pd.DataFrame:
+    import re
+
     sc = read_commented_csv(path)
     missing = set(LANG_BY_CODE) - set(sc.lang)
     if missing:
         raise ValueError(f"schwa coding lacks {missing}")
     sc["graded"] = sc.graded.astype(float)
+    for r in sc.itertuples():
+        if r.graded != 0.5 and not re.search(_PAGE, r.citation):
+            raise ValueError(f"schwa coding for {r.lang} is not a tie but has no page: {r}")
     return sc.set_index("lang")
 
 
@@ -733,6 +906,7 @@ def derive_predictions(invs: dict[str, list[Inventory]], overrides: pd.DataFrame
             row = {
                 "l1": lang.name, "l1_code": lang.code, "glottocode": lang.glottocode,
                 "family": lang.family, "contrast": c.id, "contrast_name": c.name,
+                "candidate": int(c.candidate),
                 "inventory_ids": ";".join(i.inventory_id for i in li),
                 "n_inventories": len(li),
             }
@@ -760,32 +934,59 @@ def derive_predictions(invs: dict[str, list[Inventory]], overrides: pd.DataFrame
             for _, o in sel.iterrows():
                 if o.field == "graded":
                     row["graded"] = float(o.value)
+                    if row["substitution"] == "none predicted" and row["graded"] > 0.5:
+                        row["substitution"] = (predicted_substitution(c, li) if c.predicate
+                                               else c.default_substitution)
                 else:
                     row["substitution"] = o.value
                 row["override"] += f"{o.field}={o.value} ({o.citation}); "
             row["override"] = row["override"].strip()
-            row["lacks_contrast"] = binary(row["graded"])
-            if row["lacks_contrast"] == 0 and row["derived_graded"] == 0:
+            row["status"] = status(row["graded"])
+            row["lacks_contrast"] = {"lack": "1", "have": "0"}.get(row["status"], "")
+            if row["status"] == "have":
                 row["substitution"] = "none predicted"
             rows.append(row)
     out = pd.DataFrame(rows)
     hin = out[out.l1_code == "hin"]
-    bad = hin[hin.lacks_contrast != 0]
+    bad = hin[hin.status != "have"]
     if len(bad):
-        raise AssertionError(f"Hindi itself lacks contrasts: {list(bad.contrast)}")
+        raise AssertionError(f"Hindi does not have status 'have' for: {list(bad.contrast)}")
     return out
 
 
-def testable_contrasts(pred: pd.DataFrame, min_l1: int = 2) -> list[str]:
-    """Contrasts with >= min_l1 non-Hindi L1s lacking it and >= min_l1 having it."""
-    keep = []
+def family_counts(pred: pd.DataFrame, n_speakers: dict[str, int] | None = None) -> pd.DataFrame:
+    """Per contrast: non-native L1s and speakers that lack / have / tie."""
+    rows = []
     nn = pred[pred.l1_code != "hin"]
-    for cid, g in nn.groupby("contrast", sort=False):
-        n_lack = int((g.lacks_contrast == 1).sum())
-        n_have = int((g.lacks_contrast == 0).sum())
-        if n_lack >= min_l1 and n_have >= min_l1:
-            keep.append(cid)
-    return keep
+    for cid in [c.id for c in CONTRASTS]:
+        g = nn[nn.contrast == cid]
+        r = {"contrast": cid, "candidate": int(CONTRAST_BY_ID[cid].candidate)}
+        for st in ("lack", "have", "tie"):
+            ls = list(g[g.status == st].l1_code)
+            r[f"l1_{st}"] = " ".join(ls)
+            r[f"n_l1_{st}"] = len(ls)
+            if n_speakers is not None:
+                r[f"n_speakers_{st}"] = int(sum(n_speakers.get(x, 0) for x in ls))
+        rows.append(r)
+    return pd.DataFrame(rows)
+
+
+def confirmatory_rule(row: pd.Series, power: float | None) -> tuple[bool, str]:
+    """prereg §3: candidate, >= 2 L1s lack, >= 3 have, >= 10 lacking speakers, power >= 0.5."""
+    why = []
+    if not row["candidate"]:
+        why.append("not a candidate")
+    if row["n_l1_lack"] < 2:
+        why.append("< 2 L1s lack")
+    if row["n_l1_have"] < 3:
+        why.append("< 3 L1s have")
+    if row.get("n_speakers_lack", 10) < 10:
+        why.append("< 10 lacking speakers")
+    if power is None:
+        why.append("power not computed")
+    elif power < 0.5:
+        why.append(f"power {power:.2f} < 0.5")
+    return (not why), "; ".join(why)
 
 
 # ---------------------------------------------------------------------------
@@ -819,7 +1020,7 @@ def coarse(seg: Seg) -> str | None:
             return nfd(b + "ʱ")
         return nfd(b)
     if k == "fricative":
-        b = {"ɕ": "ʃ", "ʑ": "ʒ", "β": "ʋ", "v": "ʋ"}.get(seg.base, seg.base)
+        b = {"ɕ": "ʃ", "ç": "ʃ", "ʑ": "ʒ", "β": "ʋ", "v": "ʋ"}.get(seg.base, seg.base)
         return nfd(b)
     if k == "approx":
         return "ʋ" if seg.base in ("ʋ", "w", "β̞") else seg.base
@@ -862,11 +1063,11 @@ def feature_distance(a: str, b: str, ft: pd.DataFrame) -> float:
     return float(np.mean(va != vb))
 
 
-def distances(invs: dict[str, list[Inventory]], pred: pd.DataFrame,
-              ft: pd.DataFrame) -> pd.DataFrame:
+def distances(invs: dict[str, list[Inventory]], pred: pd.DataFrame, ft: pd.DataFrame,
+              tested: list[str]) -> pd.DataFrame:
+    """L1-Hindi distances. ``tested``: the contrasts d_contrast is averaged over."""
     hindi = consensus_inventory(invs["hin"])
     rows = []
-    tested = testable_contrasts(pred)
     for lang in LANGUAGES:
         l1 = consensus_inventory(invs[lang.code])
         p = pred[pred.l1_code == lang.code].set_index("contrast")
@@ -876,12 +1077,16 @@ def distances(invs: dict[str, list[Inventory]], pred: pd.DataFrame,
         jac_c = 1 - len(cons_l & cons_h) / len(cons_l | cons_h)
         # PAM-style asymmetric distance: each Hindi segment to its nearest L1 segment
         nearest = [min(feature_distance(h, x, ft) for x in l1) for h in sorted(hindi)]
+        t = p.loc[tested]
         rows.append({
             "l1": lang.name, "l1_code": lang.code, "family": lang.family,
-            "d_contrast_graded_all": float(p.graded.mean()),
-            "d_contrast_graded_tested": float(p.loc[tested, "graded"].mean()),
-            "d_contrast_binary_tested": float(p.loc[tested, "lacks_contrast"].mean()),
-            "n_contrasts_lacking": int(p.lacks_contrast.sum()),
+            "d_contrast_graded_tested": float(t.graded.astype(float).mean()),
+            "d_contrast_mechanical_tested": float(t.primary_mean.astype(float).mean()),
+            "n_tested_lack": int((t.status == "lack").sum()),
+            "n_tested_tie": int((t.status == "tie").sum()),
+            "d_contrast_graded_all_inventory": float(
+                p[p.index.isin([c.id for c in CONTRASTS if c.predicate is not None])]
+                .graded.astype(float).mean()),
             "d_jaccard_inventory": jac,
             "d_jaccard_consonants": jac_c,
             "d_feature_hindi_to_l1": float(np.mean(nearest)),
