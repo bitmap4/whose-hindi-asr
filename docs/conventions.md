@@ -30,6 +30,7 @@ Decoding and per-utterance WER are allowed; phone-level confusion analysis is no
 
 ## Ada (GPU cluster)
 
+- Heavy compute (model downloads, decoding, training, large data processing) runs on Ada only, never on the local Mac.
 - Host: `abhyudit.singh@ada-gw1.iiit.ac.in` (pass it to `ssh` directly; `ada.iiit.ac.in` is retired).
 - Use `ssh -o BatchMode=yes`. Slurm accounts: `irel` (normal QoS), `research` (medium QoS). Partition `u22`.
 - Project root on Ada: `~/sal-project` (home quota is 50 GB; keep caches small). Use node-local `/ssd_scratch/$USER` inside jobs for audio and model caches when it exists; copy results back.
