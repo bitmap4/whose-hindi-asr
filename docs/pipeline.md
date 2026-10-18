@@ -269,22 +269,41 @@ Output (`Alignment`):
 
 ## 4a. Phone-level outcomes for the pre-registration (`align.py`, `outcomes.py`)
 
-The pre-registration (§5.1–§5.2.1) uses a unit-cost phone outcome. The API:
+The pre-registration (§5.1–§5.2.1, round-2 review R2-2) uses a unit-cost phone outcome. Word-level e_t, WER and token eligibility use the exact alignment. Phone-level outcomes (P1, O1, D1, SCHWA_FINAL) use an *outcome view*.
+
+**Outcome view** (`outcomes.VIEWS`; the `view=` argument). It decides the hypothesis words of an S token marked `fuzzy = ("split", …)`. The fuzzy window is found with the `align` defaults: feature cost and `split_tau = 0.25`. `align(fuzzy_cost="unit")` changes only the window (R16).
+
+| View | Hypothesis words of the S token | Use |
+|---|---|---|
+| `"no_single_vowel"` (`VIEW_DEFAULT`) | its own word plus the other words of the fuzzy window, except words whose surface phones are a single vowel (fillers अ, ए, उ are never reattached) | primary |
+| `"exact"` | its own word only | R14 |
+| `"fuzzy"` | every word of the window | R15 |
+
+A fuzzy merge (an S token with deleted neighbours) is not changed by the view. The S token is a row; its deleted neighbours are D tokens and never rows.
 
 | Function | Returns |
 |---|---|
-| `align.coopt_phone_status(ref, hyp)` | one `PhoneStatus(index, ref, y, outcomes)` per reference phone, over all co-optimal unit-cost alignments. `y = 1`: substituted or deleted in every one. `y = 0`: matched to an identical phone in every one. `y = None`: ambiguous. `outcomes` is the set of hypothesis phones it became (`None` = deleted). `.hyp` is the substituting phone when it is unique. |
-| `align.coopt_final_vowel_insertion(ref, hyp)` | 1 / 0 / `None`: a vowel is inserted after the last reference phone in every / no / some co-optimal alignment |
-| `outcomes.token_phone_status(al, tok)` | `coopt_phone_status` for one reference token. Hypothesis phones are the surface phones of its hypothesis words, concatenated. MERGE aligns the group's concatenated phones once and slices the result per token. C gives all 0; D gives all 1 (deleted). |
-| `outcomes.p1_eligible(tok)` | the token conditions of prereg §5.2: `err_phone == 1`, op in S/SPLIT/MERGE, no `hyp_malformed`, no `hyp_latin` |
-| `outcomes.phone_rows(al, contrast)` | `PhoneRow`s for the T and C phones (`phonology.phone_roles`) of P1-eligible tokens. Each row has `pos`, `mclass`, `y`, `outcomes` and `hyp`. Ambiguous rows are kept with `y = None`, so the caller can drop and count them. |
-| `outcomes.schwa_final_outcome(al, tok)` | y of prereg §5.2.1 for an S or SPLIT token. It is 1 if the token is a SPLIT, if the hypothesis phones equal the reference's `underlying=True` form, or if every co-optimal alignment inserts a final vowel. It is `None` if only some co-optimal alignments insert one. |
+| `align.coopt_phone_status(ref, hyp)` | one `PhoneStatus(index, ref, y, outcomes)` per reference phone, over all co-optimal unit-cost alignments. `y = 1`: substituted or deleted in every one. `y = 0`: matched to an identical phone in every one. `y = None`: ambiguous. `outcomes` is the set of hypothesis phones it became (`None` = deleted). `.hyp` is the substituting phone when every co-optimal alignment agrees, else `None`; D1 drops `y = 1` rows with `hyp = None`. |
+| `align.coopt_final_epenthesis(ref, hyp)` | 1 iff every co-optimal unit-cost alignment inserts exactly one phone after the last reference phone and that phone is a vowel; 0 iff none inserts a vowel there; `None` otherwise |
+| `align.coopt_final_vowel_insertion(ref, hyp)` | 1 / 0 / `None`: at least one vowel is inserted after the last reference phone in every / no / some co-optimal alignment |
+| `outcomes.hyp_words_for_outcome(al, tok, view)` | the hypothesis words of a token under a view |
+| `outcomes.token_phone_status(al, tok, view=…)` | `coopt_phone_status` for one reference token against the concatenated surface phones of its view's hypothesis words. MERGE aligns the group once and slices the result per token. C gives all 0; D gives all 1 (deleted). |
+| `outcomes.p1_eligible(tok)` | `err_phone == 1`, op = S, no `hyp_malformed`, no `hyp_latin` (exact alignment, not the view) |
+| `outcomes.phone_rows(al, contrast, view=…)` | `PhoneRow`s for the T and C phones (`phonology.phone_roles`) of P1-eligible tokens. Each row has `pos`, `mclass`, `y`, `outcomes` and `hyp`. Ambiguous rows are kept with `y = None`, so the caller can drop and count them. |
+| `outcomes.schwa_final_outcome(al, tok, view=…)` | for an S token: 1 iff the view's hypothesis phones equal the reference's `underlying=True` form, or `coopt_final_epenthesis` = 1; 0 iff `coopt_final_vowel_insertion` = 0; `None` otherwise. Raises for other ops. |
 
-How `y` is computed: an edit-graph edge lies on some optimal path iff prefix cost + edge cost + suffix cost equals the optimum. A test compares the result with brute-force enumeration of all optimal alignments on 300 random pairs.
+How the functions are computed:
 
-`TokenAlignment.hyp_latin` is true when a hypothesis word carries the G2P flag `code_mixed`, i.e. it is wholly or partly in Latin script. Insertion records carry `err_string = err_phone = 1`, so an utterance's error count is the sum over `ops`.
+- `coopt_phone_status`: an edit-graph edge lies on some optimal path iff prefix cost + edge cost + suffix cost equals the optimum.
+- Final insertions: a path's insertions after the last reference phone are fixed by the column where it enters the last row, so optimal paths are counted per entry column.
+- Tests compare `coopt_phone_status`, `coopt_final_epenthesis` and `coopt_final_vowel_insertion` with brute-force enumeration of all optimal alignments on random pairs.
 
-**SPLIT and MERGE have `err_phone = 0` by construction**, because they need an exact match. A split that changes a phone (मेघालय → मेघा लाय) is an S token plus insertions with `fuzzy = ("split", …)`. With `fuzzy_split=True` (off by default, as in the prereg text), `token_phone_status`, `phone_rows` and `schwa_final_outcome` use all those hypothesis words.
+Other fields:
+
+- `TokenAlignment.hyp_latin` is true when a hypothesis word carries the G2P flag `code_mixed`, i.e. it contains Latin letters.
+- Insertion records carry `err_string = err_phone = 1`.
+- `TokenAlignment.phone_pairs` (feature cost) feed only the tagger (O3).
+- Exact SPLIT and MERGE always have `err_phone = 0`.
 
 ## 5. Error tagging (`tagger.py`)
 
