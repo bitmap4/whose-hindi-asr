@@ -188,19 +188,13 @@ def test_minimal_drops_bracket_tags():
     assert normalize_minimal("[uhh] ठीक है").text == "ठीक है"
 
 
-PENDING_W1 = xfail(
-    "B12",
-    "pending W1: data.normalize_min must import normalize.normalize_minimal (lead decision 4); "
-    "W3 cannot edit data.py",
-)
-
 
 @pytest.mark.parametrize(
     "text",
     [
-        pytest.param("क्" + ZWJ + "ष", marks=PENDING_W1),
-        pytest.param("2.5 किलो", marks=PENDING_W1),
-        pytest.param("३.५", marks=PENDING_W1),
+        "क्" + ZWJ + "ष",
+        "2.5 किलो",
+        "३.५",
         "[noise] ठीक",
     ],
 )

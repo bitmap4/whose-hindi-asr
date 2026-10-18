@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import io
 import re
-import unicodedata
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -147,29 +146,17 @@ def speaker_table(meta: pd.DataFrame) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# Minimal normalisation for WER/CER (documented in docs/data.md).
-# Deliberately NOT done: nukta folding, chandrabindu/anusvara folding, spelling
-# variants, number verbalisation, script transliteration (W3 owns those).
+# Minimal normalisation for WER/CER: the project's single minimal normaliser,
+# salproj.normalize.normalize_minimal (W3), with ASCII digit policy. It does NFC,
+# drops [..] tags, deletes zero-width characters, maps Devanagari digits to ASCII,
+# turns punctuation/symbols into spaces (keeps a decimal point between digits),
+# lowercases Latin and collapses whitespace. No spelling normalisation.
 # ---------------------------------------------------------------------------
-_TAG_RE = re.compile(r"\[[^\]]*\]")
-_ZERO_WIDTH = dict.fromkeys(map(ord, "​‌‍⁠﻿"), " ")
-_WS_RE = re.compile(r"\s+")
-
-
-def _is_punct(ch: str) -> bool:
-    # Unicode P* (includes danda U+0964, double danda U+0965) and S* (symbols such as $, %, +).
-    return unicodedata.category(ch)[0] in "PS"
-
-
 def normalize_min(s: str) -> str:
-    """NFC; drop [..] tags; zero-width chars -> space; punctuation/symbols -> space;
-    lowercase Latin; collapse whitespace."""
-    s = unicodedata.normalize("NFC", s)
-    s = _TAG_RE.sub(" ", s)
-    s = s.translate(_ZERO_WIDTH)
-    s = "".join(" " if _is_punct(ch) else ch for ch in s)
-    s = s.lower()
-    return _WS_RE.sub(" ", s).strip()
+    """Minimal normalisation used for W1 WER/CER (= normalize_minimal(s, digits="ascii").text)."""
+    from salproj.normalize import normalize_minimal
+
+    return normalize_minimal(s, digits="ascii").text
 
 
 # ---------------------------------------------------------------------------
@@ -201,7 +188,7 @@ def write_meta(out_path: str | Path, **fields) -> Path:
     import json
 
     meta = {"git_sha": git_sha(),
-            "date_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+            "date_utc": datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"),
             **fields}
     p = Path(str(out_path) + ".meta.json")
     p.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
