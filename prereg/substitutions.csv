@@ -1,4 +1,4 @@
-# generated_by=scripts/phonology/derive_predictions.py git_sha=117d5507a90917ffef1d075d39fbc5fe6776da56-dirty date=2026-10-19
+# generated_by=scripts/phonology/derive_predictions.py git_sha=c71be0ec21a8de48cf84ed4f2c5bc5cc4548dc33 date=2026-10-19
 # phoible=https://github.com/phoible/dev tag=v2.0 commit=862bec9af5db42e3c9ceedeaa378bf4c6fa0ec8b sha256=cc19b7a15b7614f6c10d359cb62fbbf8692da46aef53feb1de09a561e336b618
 # rule: graded = mean lack over inventories (lack per inventory = mean of core-only and all-segment scores); status = lack if graded > 0.5, have if < 0.5, tie if = 0.5; seed: none (deterministic)
 l1_code,contrast,target,predicted_hyp_phones
