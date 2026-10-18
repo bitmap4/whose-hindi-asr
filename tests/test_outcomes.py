@@ -6,9 +6,20 @@ import random
 import pytest
 
 from salproj import hindi_phones as hp
-from salproj.align import align, coopt_final_vowel_insertion, coopt_phone_status
+from salproj.align import (
+    align,
+    coopt_final_epenthesis,
+    coopt_final_vowel_insertion,
+    coopt_phone_status,
+)
 from salproj.g2p import phones_of
-from salproj.outcomes import p1_eligible, phone_rows, schwa_final_outcome, token_phone_status
+from salproj.outcomes import (
+    hyp_words_for_outcome,
+    p1_eligible,
+    phone_rows,
+    schwa_final_outcome,
+    token_phone_status,
+)
 
 
 def ph(s):
@@ -114,15 +125,99 @@ def test_schwa_final_outcome():
     assert schwa_final_outcome(al, k) == 1
     al = align("बस", "बात")
     assert schwa_final_outcome(al, al.tokens[0]) == 0
-    with pytest.raises(ValueError):
-        schwa_final_outcome(al, align("आज कल", "आजकल").tokens[0])
+    # two phones inserted after the last reference phone: not epenthesis, not 0
+    al = align("बस", "बसुन")
+    assert schwa_final_outcome(al, al.tokens[0]) is None
+    for ref, hyp in [("आज कल", "आजकल"), ("हिंदुस्तान", "हिंदु स्तान")]:
+        al = align(ref, hyp)
+        with pytest.raises(ValueError):  # exact SPLIT/MERGE are never SCHWA_FINAL rows
+            schwa_final_outcome(al, al.tokens[0])
 
 
-def test_fuzzy_split_option_sees_vowel_in_inserted_word():
+def test_final_epenthesis():
+    assert coopt_final_epenthesis(phones_of("बस"), phones_of("बसु")) == 1
+    assert coopt_final_epenthesis(phones_of("बस"), phones_of("बाद")) == 0
+    assert coopt_final_epenthesis(ph("k"), ph("k ə ʊ")) is None  # two vowels inserted
+    assert coopt_final_epenthesis(ph("k"), ph("k t̪ ə")) is None  # two phones, one vowel
+    assert coopt_final_epenthesis(ph("k"), ph("k t̪")) == 0  # consonant only
+    assert coopt_final_epenthesis(ph("k ə"), ph("k ə ə")) is None  # ambiguous
+    assert coopt_final_epenthesis([], ph("ə")) == 1
+
+
+def test_final_insertion_functions_match_brute_force():
+    rng = random.Random(2027)
+    alphabet = ph("k ə t̪ aː")
+    for _ in range(300):
+        ref = [rng.choice(alphabet) for _ in range(rng.randint(1, 4))]
+        hyp = [rng.choice(alphabet) for _ in range(rng.randint(0, 5))]
+        trails = _trailing_by_path(ref, hyp)
+        one_vowel = [len(t) == 1 and hp.is_vowel(t[0]) for t in trails]
+        any_vowel = [any(hp.is_vowel(x) for x in t) for t in trails]
+        exp_e = 1 if all(one_vowel) else 0 if not any(any_vowel) else None
+        exp_v = 1 if all(any_vowel) else 0 if not any(any_vowel) else None
+        assert coopt_final_epenthesis(ref, hyp) == exp_e, (ref, hyp)
+        assert coopt_final_vowel_insertion(ref, hyp) == exp_v, (ref, hyp)
+
+
+def _trailing_by_path(ref, hyp):
+    """Brute force: trailing inserted phones of every optimal alignment path."""
+    n, m = len(ref), len(hyp)
+    best, out = None, []
+
+    def rec(i, j, cost, last_ref_col):
+        nonlocal best
+        if best is not None and cost > best:
+            return
+        if i == n and j == m:
+            trail = tuple(hyp[last_ref_col:])
+            if best is None or cost < best:
+                best, out[:] = cost, []
+            out.append(trail)
+            return
+        if i < n and j < m:
+            rec(i + 1, j + 1, cost + (ref[i] != hyp[j]), j + 1 if i + 1 == n else last_ref_col)
+        if i < n:
+            rec(i + 1, j, cost + 1, j if i + 1 == n else last_ref_col)
+        if j < m:
+            rec(i, j + 1, cost + 1, last_ref_col)
+
+    rec(0, 0, 0, 0)
+    return out
+
+
+def test_outcome_views():
     al = align("किताब", "किता बु")
     tok = al.tokens[0]
-    assert tok.op == "S" and tok.fuzzy and tok.fuzzy[0] == "split"
-    assert schwa_final_outcome(al, tok, fuzzy_split=True) == 1
+    assert tok.op == "S" and tok.fuzzy == ("split", (0, 1))
+    assert hyp_words_for_outcome(al, tok) == ["किता", "बु"]  # default reattaches
+    assert hyp_words_for_outcome(al, tok, "exact") == ["किता"]
+    assert hyp_words_for_outcome(al, tok, "fuzzy") == ["किता", "बु"]
+    # a single-vowel word (filler अ/ए/उ) is never reattached by the default view
+    al = align("किताब", "किता उ")
+    tok = al.tokens[0]
+    assert hyp_words_for_outcome(al, tok) == ["किता"]
+    assert hyp_words_for_outcome(al, tok, "fuzzy") == ["किता", "उ"]
+    with pytest.raises(ValueError):
+        hyp_words_for_outcome(al, tok, "other")
+
+
+def test_default_view_is_used_by_phone_outcomes():
+    al = align("किताब", "किता बु")
+    tok = al.tokens[0]
+    assert schwa_final_outcome(al, tok) == 1  # k ɪ t̪ aː b + ʊ: one final vowel
+    assert schwa_final_outcome(al, tok, view="exact") == 0  # किता alone: b deleted
+    exact = token_phone_status(al, tok, view="exact")
+    default = token_phone_status(al, tok)
+    assert exact[-1].y == 1 and default[-1].y == 0  # b kept once बु is reattached
+
+
+def test_single_vowel_filler_does_not_create_epenthesis():
+    al = align("किताब", "किताब उ")
+    assert [t.op for t in al.ops] == ["C", "I"]  # exact: correct word plus filler
+    al = align("किताब", "किता उ")
+    tok = al.tokens[0]
+    assert schwa_final_outcome(al, tok) == 0
+    assert schwa_final_outcome(al, tok, view="fuzzy") is not None
 
 
 # --- token level --------------------------------------------------------------
