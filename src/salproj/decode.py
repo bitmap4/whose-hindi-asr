@@ -36,8 +36,7 @@ MODELS: dict[str, dict] = {
         "hf_id": "facebook/mms-1b-all",
         "revision": "3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
         "params": {"target_lang": "hin", "decoding": "greedy CTC (argmax, collapse, drop blank)",
-                   "dtype": "float32", "lm": None,
-                   "mps_note": "on device=mps the conv feature encoder runs on CPU"},
+                   "dtype": "float32", "lm": None},
     },
     # One run produces both outputs (same encoder, two decoder heads).
     "indicconformer-600m": {
@@ -101,12 +100,6 @@ def _decode_mms(cfg, utts, device, batch_size):
                                            torch_dtype=torch.float32).to(device).eval()
     if proc.tokenizer.target_lang != lang:
         raise RuntimeError(f"tokenizer target_lang={proc.tokenizer.target_lang}, expected {lang}")
-    if device == "mps":
-        # MPS conv1d fails when the output length exceeds 65536 frames (utterances > ~20 s
-        # at the first conv layer). Run the conv feature encoder on CPU, the rest on MPS.
-        fe = model.wav2vec2.feature_extractor.to("cpu")
-        fe_forward = fe.forward
-        fe.forward = lambda x: fe_forward(x.to("cpu")).to(device)
     out = {}
     for batch in _batches(utts, batch_size):
         enc = proc([w for _, w in batch], sampling_rate=data.SAMPLE_RATE, padding=True,
@@ -147,27 +140,13 @@ DECODERS = {"whisper-large-v3": _decode_whisper, "mms-1b-all": _decode_mms,
             "indicconformer-600m": _decode_indicconformer}
 
 
-def _device_name(device: str) -> str:
-    import torch
-
-    if device.startswith("cuda"):
-        return torch.cuda.get_device_name(0)
-    if device == "mps":
-        r = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], check=True,
-                           capture_output=True, text=True)
-        return f"Apple MPS ({r.stdout.strip()})"
-    return f"cpu ({platform.processor()})"
-
-
 def cmd_run(args) -> None:
     import torch
 
     torch.manual_seed(SEED)
     cfg = MODELS[args.model]
-    if args.device.startswith("cuda") and not torch.cuda.is_available():
+    if not torch.cuda.is_available():
         raise RuntimeError("CUDA requested but not available")
-    if args.device == "mps" and not torch.backends.mps.is_available():
-        raise RuntimeError("MPS requested but not available")
     meta = data.load_meta(args.parquet_dir)
     ids = meta["utt_id"].tolist()[args.shard::args.nshards]
     if args.limit:
@@ -193,7 +172,7 @@ def cmd_run(args) -> None:
     import transformers
     data.write_meta(out, model=args.model, hf_id=cfg["hf_id"], revision=cfg["revision"],
                     params=cfg["params"], batch_size=args.batch_size, device=args.device,
-                    gpu=_device_name(args.device), host=platform.node(),
+                    gpu=torch.cuda.get_device_name(0), host=platform.node(),
                     torch=torch.__version__, transformers=transformers.__version__,
                     seed=SEED, shard=args.shard, nshards=args.nshards, limit=args.limit,
                     n_utts=len(ids), audio_seconds=round(sum(len(w) for _, w in utts) / data.SAMPLE_RATE, 1),
@@ -363,7 +342,8 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--shard", type=int, default=0)
     r.add_argument("--nshards", type=int, default=1)
     r.add_argument("--batch-size", type=int, default=8)
-    r.add_argument("--device", default="cuda")
+    r.add_argument("--device", default="cuda", choices=["cuda"],
+                   help="decoding runs on Ada GPUs only (docs/conventions.md)")
     r.add_argument("--limit", type=int, default=0, help="smoke test: first N utts of the shard")
 
     m = sub.add_parser("merge")
