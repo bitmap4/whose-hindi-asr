@@ -126,7 +126,10 @@ def test_orth_equivalent_spellings_have_same_c_w_nasal(variant):
     assert canonical != variant
     a, b = g2p_word(variant), g2p_word(canonical)
     assert a.phones == b.phones
-    assert c_w(a.phones, a.flags, "NASAL") == c_w(b.phones, b.flags, "NASAL")
+    # contrast renamed NASAL -> NASAL_LEX by W2 (prereg 240dd42); it needs the word
+    assert c_w(a.phones, a.flags, "NASAL_LEX", variant) == c_w(
+        b.phones, b.flags, "NASAL_LEX", canonical
+    )
 
 
 # --- B6/B7: phonological tag threshold and cap -----------------------------------
@@ -161,8 +164,10 @@ def test_epenthesis_is_one_phone_edit():
 # --- B9: SCHWA C_w misses exception, numeral and Latin tokens ---------------------
 @pytest.mark.parametrize("word", ["सिंह", "दोपहर", "25"])
 def test_schwa_c_w_for_exception_and_numeral(word):
+    # The old SCHWA C_w was the flag schwa_deleted; W2 replaced SCHWA by
+    # SCHWA_FINAL (token_role, prereg 240dd42). The finding was the missing flag.
     r = g2p_word(word)
-    assert c_w(r.phones, r.flags, "SCHWA") == 1
+    assert "schwa_deleted" in r.flags
 
 
 # --- B10: Latin-script loan words disagree with their Devanagari spelling ---------
@@ -186,7 +191,6 @@ def test_ssa_sha_spelling_is_orthographic():
 # --- B12: two minimal normalisers disagree ------------------------------------------
 def test_minimal_drops_bracket_tags():
     assert normalize_minimal("[uhh] ठीक है").text == "ठीक है"
-
 
 
 @pytest.mark.parametrize(
