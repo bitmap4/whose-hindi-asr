@@ -68,7 +68,7 @@ Metrics (`python -m salproj.decode score`): `jiwer`. WER = Σ(S+D+I)/ΣN over ut
 
 ## Decoding settings (`salproj.decode`, `MODELS`)
 
-All: greedy, fp32 (Ada GPUs are GTX 1080 Ti; fp16 is slow on Pascal; local runs also use fp32), no external LM, no prompt, one utterance per segment (all ≤ 27.8 s, so no long-form chunking), seed 0. Batches sorted by duration.
+All: greedy, fp32 (Ada GPUs are GTX 1080 Ti; fp16 is slow on Pascal), no external LM, no prompt, one utterance per segment (all ≤ 27.8 s, so no long-form chunking), seed 0. Batches sorted by duration.
 
 | Output | Model, revision | Settings |
 |---|---|---|
@@ -76,11 +76,7 @@ All: greedy, fp32 (Ada GPUs are GTX 1080 Ti; fp16 is slow on Pascal; local runs 
 | `mms-1b-all` | `facebook/mms-1b-all` @ `3d33597e` | adapter + tokenizer `target_lang=hin`; CTC argmax over valid frames, collapse repeats, drop blank. |
 | `indicconformer-600m-ctc`, `-rnnt` | `ai4bharat/indic-conformer-600m-multilingual` @ `2a77d305` | model's remote code, `model(wav, "hi", "ctc")` and `model(wav, "hi", "rnnt")`, batch 1; ONNX Runtime. |
 
-Where each output was decoded (also in each `.meta.json`, field `gpu`):
-
-- `mms-1b-all`: local Apple M2 (MPS), 2026-10-18, torch 2.5.1, transformers 4.46.3, batch 4, 8 shards. On MPS the wav2vec2 conv feature encoder runs on CPU because MPS conv1d rejects outputs > 65536 frames (utterances > ~20 s); the transformer and CTC head run on MPS. Speed: 3.2× real time.
-- `whisper-large-v3`: not decoded yet. Local MPS speed is 0.35× real time (about 35 h for LAHAJA), so it needs Ada.
-- `indicconformer-600m-*`: not decoded yet. The HF account has no access (gated, "requires approval").
+All decoding runs on Ada (GTX 1080 Ti, CUDA) via `slurm/decode.sbatch`; `--device` accepts only `cuda` (`docs/conventions.md`: heavy compute on Ada only). Each `.meta.json` records GPU and host.
 
 Output: `results/decodes/<output>.jsonl.gz`, one JSON object per line: `utt_id, speaker_id, duration, scenario, ref_verbatim, ref_normalized, ref_text, hyp`. Sidecar `<file>.meta.json`: decode and merge git SHA, model id and revision, parameters, GPU, library versions, dates. The files are gzipped because plain JSONL is about 4.8 MB, over the 1 MB limit in `docs/conventions.md`. Per-utterance error counts: `results/decodes/<output>.scores.csv`.
 
@@ -107,7 +103,8 @@ Whisper large-v3 32.4%; MMS 34.4%; IndicConformer-family models about 14–19%.
 
 ## Status and blockers (2026-10-18)
 
-- Ada: env `sal` built and GPU-tested (torch CUDA and ONNX Runtime CUDA on GTX 1080 Ti). `hf auth whoami` on Ada: "Not logged in", so no LAHAJA or model download on Ada. From 2026-10-18 `ada-gw1.iiit.ac.in` does not resolve from the current network (NXDOMAIN; campus VPN needed).
+- No decode exists yet. A test MMS run on the local Mac (Apple MPS) was stopped and its output deleted: heavy compute is Ada-only. It is not used anywhere.
+- Ada: env `sal` built and GPU-tested (torch CUDA and ONNX Runtime CUDA on GTX 1080 Ti). `hf auth whoami` on Ada: "Not logged in" (checked 2026-10-17 and 2026-10-18), so LAHAJA (gated) and the models are not downloaded on Ada. Next step: `hf auth login` on the Ada login node, then `bash scripts/ada/fetch.sh` and the `sbatch` commands above.
 - `gnode004`: GPU not visible inside jobs; excluded in `slurm/decode.sbatch`.
-- IndicConformer: HF access request must be approved before any decode.
-- Local runs need packages that are not in `pyproject.toml`: `torch==2.5.1 torchaudio==2.5.1 transformers==4.46.3 soundfile` (used with `uv run --with ...`).
+- IndicConformer: the HF account has no access ("requires approval"); request access on the model page before `fetch.sh`.
+- `ada-gw1.iiit.ac.in` resolves only on the campus network or VPN.
