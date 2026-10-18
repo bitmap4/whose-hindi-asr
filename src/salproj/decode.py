@@ -153,7 +153,8 @@ def _device_name(device: str) -> str:
     if device.startswith("cuda"):
         return torch.cuda.get_device_name(0)
     if device == "mps":
-        r = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True)
+        r = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], check=True,
+                           capture_output=True, text=True)
         return f"Apple MPS ({r.stdout.strip()})"
     return f"cpu ({platform.processor()})"
 
