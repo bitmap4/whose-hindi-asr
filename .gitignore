@@ -25,3 +25,6 @@ paper/*.blg
 paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
+
+# raw power-simulation outputs (summary in prereg/power.csv; raw copies on Ada)
+results/power/
