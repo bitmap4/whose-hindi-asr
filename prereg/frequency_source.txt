@@ -1,0 +1,10 @@
+# Word-frequency source for log f_w (prereg §5.1). Fixed before the tag; not downloaded by W2.
+# Checksum is the one Wikimedia publishes in hiwiki-20261001-sha1sums.txt (read 2026-10-18).
+# W4 downloads the file, checks the sha1, and records the sha256 of the downloaded file here.
+file: hiwiki-20261001-pages-articles.xml.bz2
+url: https://dumps.wikimedia.org/hiwiki/20261001/hiwiki-20261001-pages-articles.xml.bz2
+size_bytes: 241701076
+sha1: eb8929c38f0791f87a93c6d65919226b3068a0da
+licence: CC BY-SA 4.0 (Wikimedia)
+tokenisation: article text, normalize_orthographic(nukta="keep", digits="words"), whitespace split, Devanagari-only tokens
+count: f_w = number of tokens equal to the normalised word; log f_w = log(1 + f_w)

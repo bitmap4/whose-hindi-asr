@@ -84,6 +84,7 @@ def main() -> None:
     power = {}
     if power_csv.exists():
         pw = ph.read_commented_csv(power_csv)
+        pw = pw[pw.odds_ratio.astype(float).round(3) == 2.0]  # rule: power at OR = 2
         power = dict(zip(pw.contrast, pw.power.astype(float)))
     res = [ph.confirmatory_rule(r, power.get(r.contrast)) for _, r in groups.iterrows()]
     groups["power"] = groups.contrast.map(power)
