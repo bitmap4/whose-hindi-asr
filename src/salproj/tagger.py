@@ -167,8 +167,10 @@ CLOSED_CLASS = frozenset(
 
 # ---------------------------------------------------------------------------
 # Predicted transfer substitutions (prereg/predictions.csv, column
-# predicted_substitution). Each distinct text is mapped to the project phone
-# pairs it predicts; a test checks that every text in the CSV is covered.
+# predicted_substitution, as regenerated at 0aafaae). Each distinct text is
+# mapped to the project phone pairs it predicts; tests check that every text
+# in the CSV is covered and that every (target, hyp) pair of
+# prereg/substitutions.csv is in PREDICTED_PAIRS.
 # Pairs are unordered. SCHWA texts map to (ə, V): the underlying final schwa
 # realised as a full vowel.
 # ---------------------------------------------------------------------------
@@ -178,42 +180,38 @@ _NASAL_PAIRS = [
 _BREATHY = [("bʱ", "b"), ("d̪ʱ", "d̪"), ("ɖʱ", "ɖ"), ("dʒʱ", "dʒ"), ("ɡʱ", "ɡ")]
 _BREATHY_DEVOICED = [("bʱ", "p"), ("d̪ʱ", "t̪"), ("ɖʱ", "ʈ"), ("dʒʱ", "tʃ"), ("ɡʱ", "k")]
 _AFFRIC = [("tʃ", "s"), ("tʃʰ", "s"), ("dʒ", "z"), ("dʒʱ", "z")]
+_DENT_RETRO = [("t̪", "ʈ"), ("t̪ʰ", "ʈʰ"), ("d̪", "ɖ"), ("d̪ʱ", "ɖʱ")]
+_SCHWA_ANY = [("ə", "ʊ"), ("ə", "ɪ"), ("ə", "ɔ"), ("ə", "uː"), ("ə", "iː"), ("ə", "oː")]
 PREDICTED_SUBSTITUTIONS: dict[str, tuple[tuple[str, str], ...]] = {
     _nfc(k): tuple((hp.canon(a), hp.canon(b)) for a, b in v)
     for k, v in {
         "none predicted": [],
+        # consonants
+        "dental and retroflex -> one alveolar series; tʃ -> s, dʒ -> z": [*_DENT_RETRO, *_AFFRIC],
+        "both series -> one alveolar series": _DENT_RETRO,
+        "tʃ -> s, dʒ -> z": _AFFRIC,
+        "Cʱ -> plain voiced C (bʱ->b, d̪ʱ->d̪, ɖʱ->ɖ, dʒʱ->dʒ, ɡʱ->ɡ)": _BREATHY,
+        "Cʱ -> C + tone; word-initial Cʱ devoiced (ɡʱ -> k + low tone)": _BREATHY + _BREATHY_DEVOICED,
+        "Cʰ -> C": [("pʰ", "p"), ("t̪ʰ", "t̪"), ("ʈʰ", "ʈ"), ("tʃʰ", "tʃ"), ("kʰ", "k")],
+        "ʃ -> s": [("ʃ", "s"), ("ʂ", "s")],
+        "ʃ -> s or tʃ": [("ʃ", "s"), ("ʂ", "s"), ("ʃ", "tʃ"), ("ʂ", "tʃ")],
+        "s -> ʃ": [("s", "ʃ")],
+        "ɽ -> ɖ": [("ɽ", "ɖ"), ("ɽʱ", "ɖ"), ("ɽʱ", "ɖʱ"), ("ɽʱ", "ɽ")],
+        "ɽ -> r": [("ɽ", "r"), ("ɽʱ", "r")],
+        "z -> dʒ": [("z", "dʒ")],
         "f -> pʰ": [("f", "pʰ")],
         "f -> p": [("f", "p")],
-        "z -> d̠ʒ": [("z", "dʒ")],
-        "ɽ -> ɖ": [("ɽ", "ɖ"), ("ɽʱ", "ɖʱ"), ("ɽʱ", "ɽ")],
-        "ɽ -> r / ɾ": [("ɽ", "r"), ("ɽʱ", "r")],
-        "ʃ -> s": [("ʃ", "s"), ("ʂ", "s")],
-        "s ~ ʃ merged (direction not fixed by inventories)": [("s", "ʃ"), ("s", "ʂ")],
-        "Ṽ -> V (oral) or V + nasal consonant": _NASAL_PAIRS,
-        "ɪ, iː -> i; ʊ, uː -> u": [("ɪ", "iː"), ("ʊ", "uː"), ("ɪ̃", "ĩː"), ("ʊ̃", "ũː")],
-        "Cʱ -> plain voiced C (bʱ->b, d̪ʱ->d̪, ɖʱ->ɖ, dʒʱ->dʒ, ɡʱ->ɡ)": _BREATHY,
-        "Cʱ -> C + tone; word-initial Cʱ devoiced (ɡ̤ -> k + low tone)": _BREATHY + _BREATHY_DEVOICED,
-        "Cʰ -> C (pʰ->p, t̪ʰ->t̪, ʈʰ->ʈ, tʃʰ->tʃ, kʰ->k)": [
-            ("pʰ", "p"), ("t̪ʰ", "t̪"), ("ʈʰ", "ʈ"), ("tʃʰ", "tʃ"), ("kʰ", "k"),
-        ],
         "ʋ -> b": [("ʋ", "b")],
-        "t̪, ʈ -> one L1 coronal stop series (alveolar t, d); aspirated and breathy forms alike": [
-            ("t̪", "ʈ"), ("t̪ʰ", "ʈʰ"), ("d̪", "ɖ"), ("d̪ʱ", "ɖʱ"),
-        ],
-        "t̠ʃ -> s, d̠ʒ -> z": _AFFRIC,
-        "t̠ʃ -> s, d̠ʒ -> d / dz": [*_AFFRIC, ("dʒ", "d̪"), ("dʒ", "ɖ")],
-        "t̠ʃ -> ts, d̠ʒ -> dz": _AFFRIC,  # ts/dz are heard and written as स/च, ज़/ज
-        "voiced -> voiceless word-initially (b->p, d̪->t̪, ɖ->ʈ, ɡ->k, dʒ->tʃ); "
-        "voiceless -> voiced between vowels": [
-            ("b", "p"), ("d̪", "t̪"), ("ɖ", "ʈ"), ("ɡ", "k"), ("dʒ", "tʃ"),
-        ],
+        # vowels
+        "ɪ, iː -> i; ʊ, uː -> u": [("ɪ", "iː"), ("ʊ", "uː"), ("ɪ̃", "ĩː"), ("ʊ̃", "ũː")],
+        "Ṽ -> V or VN": _NASAL_PAIRS,
+        # SCHWA_FINAL: underlying final ə said as a full vowel
+        "final vowel added, or the word is split": _SCHWA_ANY,
         "C# -> Cu (epenthetic final u)": [("ə", "ʊ"), ("ə", "uː")],
-        "C# -> Cu (enunciative vowel) after obstruents": [("ə", "ʊ"), ("ə", "uː")],
-        "C# -> Cɨ (enunciative vowel) after obstruents": [("ə", "ɪ"), ("ə", "iː")],
+        "C# -> Cu (epenthetic vowel)": [("ə", "ʊ"), ("ə", "uː")],
+        "C# -> Cə (enunciative vowel) after obstruents": [],  # underlying ə kept: no change
         "C# -> Cɔ (inherent vowel kept)": [("ə", "ɔ"), ("ə", "oː")],
-        "C# -> C + short final vowel": [
-            ("ə", "ʊ"), ("ə", "ɪ"), ("ə", "ɔ"), ("ə", "uː"), ("ə", "iː"), ("ə", "oː"),
-        ],
+        "C# -> C + short final vowel": _SCHWA_ANY,
     }.items()
 }  # fmt: skip
 PREDICTED_PAIRS: frozenset[frozenset[str]] = frozenset(

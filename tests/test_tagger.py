@@ -238,3 +238,23 @@ def test_delta_admits_every_predicted_pair_with_margin():
     delta = TaggerConfig().delta
     costs = [sub_cost(*sorted(p)) for p in PREDICTED_PAIRS]
     assert max(costs) <= delta - 0.05  # no predicted pair sits at the threshold
+
+
+def test_substitutions_csv_pairs_are_predicted_and_feature_small():
+    import csv
+    from pathlib import Path
+
+    from salproj import hindi_phones as hp
+    from salproj.align import sub_cost
+    from salproj.tagger import PREDICTED_PAIRS
+
+    path = Path(__file__).resolve().parents[1] / "prereg" / "substitutions.csv"
+    with path.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(ln for ln in f if not ln.startswith("#")))
+    delta = TaggerConfig().delta
+    for r in rows:
+        t = hp.canon(r["target"])
+        for h in r["predicted_hyp_phones"].split():
+            pair = frozenset({t, hp.canon(h)})
+            assert pair in PREDICTED_PAIRS, (r["contrast"], t, h)
+            assert sub_cost(t, hp.canon(h)) <= delta - 0.05
