@@ -59,22 +59,28 @@ Utterance key: `utt_id` = audio file name without `.wav`, pattern `<fname>_f<rec
 
 ## WER normalisation (`salproj.data.normalize_min`)
 
-Applied to reference and hypothesis: Unicode NFC; delete `[...]`; zero-width characters (U+200B/C/D, U+2060, U+FEFF) → space; Unicode punctuation and symbol characters (categories P*, S*, includes `।` `॥` `-`) → space; lowercase (Latin only is affected); collapse spaces.
-Not done (W3 owns these): nukta folding, chandrabindu/anusvara folding, spelling variants, number verbalisation, transliteration of Latin-script output.
+Since commit ebfc2fc, `normalize_min(s)` = `salproj.normalize.normalize_minimal(s, digits="ascii").text` (W3 owns it; it is the single minimal normaliser of the project). Applied to reference and hypothesis: Unicode NFC; delete `[...]` tags; delete zero-width characters; Devanagari digits → ASCII; delete commas between digits; Unicode punctuation and symbol characters (P*, S*, includes `।` `॥` `-`) → space, but keep a decimal point between digits; lowercase Latin; collapse spaces.
+Not done: nukta folding, chandrabindu/anusvara folding, spelling variants, number verbalisation, transliteration of Latin-script output (W3 orthographic level).
 
-Relation to W3 `salproj.normalize.normalize_minimal` (default `digits="ascii"`): both do NFC, P*/S* → space (hyphen splits words), Latin lowercase, whitespace collapse. Differences: `normalize_min` also deletes `[...]` tags and zero-width characters; `normalize_minimal` maps Devanagari digits to ASCII and keeps a decimal point between digits. Measured on LAHAJA references: identical output on all 6152 `text` rows; on `verbatim` 1434 rows differ (1433 from tags, which `normalize_minimal` keeps as words such as `uhh`; 1 from a zero-width space). For hypotheses the only extra difference is digit handling. W1 WER uses `normalize_min`; orthography-normalised WER is W3's.
+The earlier W1 version (commits 31f6876–16f3c93) gave the same output on all 6152 `text` and all 6152 `verbatim` references. It differed on hypotheses only in digit handling (decimal points, digit commas, Devanagari digits) and in zero-width characters (replaced by a space, not deleted). All committed WER tables use the new version.
 
 Metrics (`python -m salproj.decode score`): `jiwer`. WER = Σ(S+D+I)/ΣN over utterances (corpus level). CER over Unicode code points after normalisation, spaces included. Primary reference: `text` (the field the LAHAJA README calls the cleaned transcript). Secondary: `verbatim` with tags removed.
 
 ## Decoding settings (`salproj.decode`, `MODELS`)
 
-All: greedy, fp32 (Ada GPUs are GTX 1080 Ti; fp16 is slow on Pascal), no external LM, no prompt, one utterance per segment (all ≤ 27.8 s, so no long-form chunking), seed 0. Batches sorted by duration.
+All: greedy, fp32 (Ada GPUs are GTX 1080 Ti; fp16 is slow on Pascal; local runs also use fp32), no external LM, no prompt, one utterance per segment (all ≤ 27.8 s, so no long-form chunking), seed 0. Batches sorted by duration.
 
 | Output | Model, revision | Settings |
 |---|---|---|
 | `whisper-large-v3` | `openai/whisper-large-v3` @ `06f233fe` | `language=hi, task=transcribe, num_beams=1, do_sample=False, return_timestamps=False, max_new_tokens=440`, no temperature fallback. Weights: `model.safetensors` (fp16 on Hub) loaded as fp32. |
 | `mms-1b-all` | `facebook/mms-1b-all` @ `3d33597e` | adapter + tokenizer `target_lang=hin`; CTC argmax over valid frames, collapse repeats, drop blank. |
 | `indicconformer-600m-ctc`, `-rnnt` | `ai4bharat/indic-conformer-600m-multilingual` @ `2a77d305` | model's remote code, `model(wav, "hi", "ctc")` and `model(wav, "hi", "rnnt")`, batch 1; ONNX Runtime. |
+
+Where each output was decoded (also in each `.meta.json`, field `gpu`):
+
+- `mms-1b-all`: local Apple M2 (MPS), 2026-10-18, torch 2.5.1, transformers 4.46.3, batch 4, 8 shards. On MPS the wav2vec2 conv feature encoder runs on CPU because MPS conv1d rejects outputs > 65536 frames (utterances > ~20 s); the transformer and CTC head run on MPS. Speed: 3.2× real time.
+- `whisper-large-v3`: not decoded yet. Local MPS speed is 0.35× real time (about 35 h for LAHAJA), so it needs Ada.
+- `indicconformer-600m-*`: not decoded yet. The HF account has no access (gated, "requires approval").
 
 Output: `results/decodes/<output>.jsonl.gz`, one JSON object per line: `utt_id, speaker_id, duration, scenario, ref_verbatim, ref_normalized, ref_text, hyp`. Sidecar `<file>.meta.json`: decode and merge git SHA, model id and revision, parameters, GPU, library versions, dates. The files are gzipped because plain JSONL is about 4.8 MB, over the 1 MB limit in `docs/conventions.md`. Per-utterance error counts: `results/decodes/<output>.scores.csv`.
 
@@ -98,3 +104,10 @@ Paths on Ada: code `~/sal-project`, env `~/miniconda3/envs/sal`, data and HF mod
 ## Published reference numbers (LAHAJA paper, overall WER)
 
 Whisper large-v3 32.4%; MMS 34.4%; IndicConformer-family models about 14–19%.
+
+## Status and blockers (2026-10-18)
+
+- Ada: env `sal` built and GPU-tested (torch CUDA and ONNX Runtime CUDA on GTX 1080 Ti). `hf auth whoami` on Ada: "Not logged in", so no LAHAJA or model download on Ada. From 2026-10-18 `ada-gw1.iiit.ac.in` does not resolve from the current network (NXDOMAIN; campus VPN needed).
+- `gnode004`: GPU not visible inside jobs; excluded in `slurm/decode.sbatch`.
+- IndicConformer: HF access request must be approved before any decode.
+- Local runs need packages that are not in `pyproject.toml`: `torch==2.5.1 torchaudio==2.5.1 transformers==4.46.3 soundfile` (used with `uv run --with ...`).
