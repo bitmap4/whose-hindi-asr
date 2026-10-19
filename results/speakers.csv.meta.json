@@ -1,6 +1,6 @@
 {
-  "git_sha": "da53ec6d6d7ff54799039edbb538b566f8cad1c0",
-  "date_utc": "2026-10-17T14:59:10+00:00",
+  "git_sha": "398dc9719c298a726b3cab5d3d45533d07380855",
+  "date_utc": "2026-10-19T14:43:30+00:00",
   "script": "python -m salproj.data speakers",
   "dataset": "ai4bharat/Lahaja",
   "dataset_revision": "d4ffd2ecbdd933e37c917ddcf620eef159ceb3a7",
