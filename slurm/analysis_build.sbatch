@@ -17,7 +17,7 @@ echo "host=$(hostname) date=$(date -Is) run=$RUN_DIR flags=${BUILD_FLAGS:-}"
 python -m salproj.analysis build --run-dir "$RUN_DIR" --decodes-dir "$DECODES_DIR" --lock "$LOCK" \
   ${BUILD_FLAGS:-}
 n=$(wc -l < "$RUN_DIR/jobs.jsonl")
-fit=$(sbatch --parsable --array=0-$((n - 1))%"${MAXPAR:-60}" \
+fit=$(sbatch --parsable --array=0-$((n - 1))%"${MAXPAR:-8}" \
   --export=ALL,RUN_DIR="$RUN_DIR",DECODES_DIR="$DECODES_DIR",LOCK="$LOCK" slurm/analysis_fit.sbatch)
 col=$(sbatch --parsable --dependency=afterany:"$fit" \
   --export=ALL,RUN_DIR="$RUN_DIR",DECODES_DIR="$DECODES_DIR",LOCK="$LOCK",OUT_DIR="$OUT_DIR" \
