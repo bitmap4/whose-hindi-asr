@@ -33,17 +33,27 @@ s1 <- unique(d, by = "token")[, .(y = rbinom(.N, 1, plogis(qlogis(0.1) + log(3) 
                                    nph = sample(2:8, .N, TRUE), logf = rnorm(.N, 8, 2), scen,
                                    word, speaker, L1)]
 fwrite(s1, file.path(run, "rows/s1.csv"))
-o1 <- d[, .(y, X = T * L, phone = paste0(mclass, T), pos, scen, word, token, speaker, L1)]
+d[, phone := paste0(mclass, T)]
+cell <- unique(d[, .(phone, L1)])[, u_c := rnorm(.N, 0, 0.4)]
+d <- merge(d, cell, by = c("phone", "L1"))
+d[, y_o := rbinom(.N, 1, plogis(qlogis(0.3) + w_t + v_w[word] + u_s[speaker] + a_l[L1] + u_c +
+                                  0.7 * T * L))]
+o1 <- d[, .(y = y_o, X = T * L, phone, pos, scen, word, token, speaker, L1)]
 fwrite(o1, file.path(run, "rows/o1.csv"))
-w1 <- unique(d, by = "token")[, .(e = rbinom(.N, 1, plogis(-1.5 + 0.8 * T * L)), C = T, L,
-                                   nph = sample(2:8, .N, TRUE), logf = rnorm(.N, 8, 2),
+tk <- unique(d, by = "token")[, nph := sample(2:8, .N, TRUE)]
+xw <- setNames(rnorm(300, 0, 0.5), words); cs <- setNames(rnorm(96, 0, 0.3), spk$speaker)
+ns <- setNames(rnorm(96, 0, 0.1), spk$speaker); cl <- setNames(rnorm(16, 0, 0.3), l1s)
+tk[, e := rbinom(.N, 1, plogis(-1.5 + u_s[speaker] + a_l[L1] + xw[word] + (cs[speaker] + cl[L1]) * T +
+                               ns[speaker] * (nph - 5) + 0.8 * T * L))]
+w1 <- tk[, .(e, C = T, L, nph, logf = rnorm(.N, 8, 2),
                                    eng = rbinom(.N, 1, 0.1), scen, acc = rnorm(.N),
                                    rate = rnorm(.N, 4, 0.5), age_group = sample(c("18-30", "30-45"), .N, TRUE),
                                    gender = sample(c("Male", "Female"), .N, TRUE), belt = 0L,
                                    word, speaker, L1)]
-w1[, acc := ave(acc, speaker)]
+w1[, acc := rnorm(1), by = speaker]  # acc is a speaker-level covariate
 fwrite(w1, file.path(run, "rows/w1.csv"))
-d1 <- d[T == 1 & y == 1, .(z = rbinom(.N, 1, plogis(-0.5 + 1.5 * L)), L, pos, speaker, L1)]
+d1 <- d[T == 1 & y == 1, .(z = rbinom(.N, 1, plogis(-0.5 + u_s[speaker] + a_l[L1] + 1.5 * L)),
+                           L, pos, speaker, L1)]
 fwrite(d1, file.path(run, "rows/d1.csv"))
 st <- setNames(as.list(ifelse(l1s %in% lack, "lack", "have")), l1s)
 prof <- setNames(lapply(l1s, function(l) list(CORONAL_NE = st[[l]], BREATHY = "have",
