@@ -1,5 +1,5 @@
 # Self-test of fit_job.R on synthetic row tables with known effects (no LAHAJA data).
-# Usage (Ada, inside a Slurm job): Rscript scripts/analysis/selftest_fit.R <tmp_run_dir>
+# Usage (Ada, inside a Slurm job): Rscript scripts/analysis/selftest_fit.R <tmp_run_dir> [job keys]
 # Checks that every model type runs to the end and that a planted T x L effect is recovered.
 suppressPackageStartupMessages({library(data.table); library(jsonlite)})
 run <- commandArgs(trailingOnly = TRUE)[1]
@@ -72,11 +72,13 @@ jobs <- list(
 con <- file(file.path(run, "jobs.jsonl"), "w", encoding = "UTF-8")
 for (i in seq_along(jobs)) writeLines(toJSON(c(list(index = i - 1), jobs[[i]]), auto_unbox = TRUE), con)
 close(con)
+fmt <- function(x) if (is.null(x) || !length(x)) "NA" else paste(signif(unlist(x), 3), collapse = ",")
+only <- if (length(commandArgs(trailingOnly = TRUE)) > 1) commandArgs(trailingOnly = TRUE)[-1] else NULL
 for (i in seq_along(jobs)) {
-  st_ <- system2(file.path(R.home("bin"), "Rscript"), c(file.path(here, "fit_job.R"), run, i - 1))
+  if (!is.null(only) && !jobs[[i]]$key %in% only) next
+  system2(file.path(R.home("bin"), "Rscript"), c(file.path(here, "fit_job.R"), run, i - 1))
   r <- fromJSON(file.path(run, jobs[[i]]$out))
   cat(sprintf("%-7s ok=%s level=%s beta=%s p_one=%s ci=%s perm_p=%s spec=%s\n", jobs[[i]]$model,
-              r$fit_ok, r$level, signif(r$beta, 3), signif(r$p_one, 3),
-              paste(signif(unlist(r$ci), 3), collapse = ","), signif(r$perm$p_perm, 3),
-              paste(names(r$perm$specificity), signif(unlist(r$perm$specificity), 3), collapse = " ")))
+              r$fit_ok, fmt(r$level), fmt(r$beta), fmt(r$p_one), fmt(r$ci), fmt(r$perm$p_perm),
+              fmt(r$perm$specificity)))
 }

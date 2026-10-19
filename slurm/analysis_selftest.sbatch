@@ -14,4 +14,4 @@ export TMPDIR=$(mktemp -d -p "$HOME/sal-project/outputs/tmp")
 trap 'rm -rf "$TMPDIR"' EXIT
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 echo "host=$(hostname) date=$(date -Is) sha=$(cat .git_sha)"
-"$HOME/miniconda3/envs/salan/bin/Rscript" scripts/analysis/selftest_fit.R outputs/analysis/selftest
+"$HOME/miniconda3/envs/salan/bin/Rscript" scripts/analysis/selftest_fit.R outputs/analysis/selftest ${SELFTEST_KEYS:-}
