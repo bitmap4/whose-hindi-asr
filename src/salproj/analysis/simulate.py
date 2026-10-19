@@ -12,8 +12,11 @@ text. Generative model per system:
 * an erroneous token is a deletion (6 %), a fuzzy split (3 %), a Latin word
   (1 %), a malformed word (1 %) or a substitution (89 %);
 * substitution: each consonant / vowel unit changes with logit
-  q = logit(0.25) + w_t + (0.3 + b_l + c_s) * target + beta_c * target_c * lack_c(L1),
-  with token SD 0.5, L1 target-slope SD 0.3, speaker target-slope SD 0.2;
+  q = logit(0.25) + w_t + v_w + d_s + e_l + (0.3 + b_l + c_s) * target
+      + beta_c * target_c * lack_c(L1),
+  with token SD 0.5, word SD 0.3, speaker SD 0.3, L1 SD 0.2 (the phone-level intercepts of
+  the prereg §6.3 power model, so that every fitted variance exists), L1 target-slope SD 0.3,
+  speaker target-slope SD 0.2;
   ``target`` = the unit is a target of CORONAL_NE, BREATHY or VLEN. If no
   unit changed, one random unit gets a background change;
 * a changed target unit takes the predicted substitution (``त↔ट``, ``भ→ब``,
@@ -154,8 +157,11 @@ class Simulator:
         r = self.rng
         self.u_s = dict(zip(sp, r.normal(0, 0.5, len(sp)), strict=True))
         self.c_s = dict(zip(sp, r.normal(0, 0.2, len(sp)), strict=True))
+        self.d_s = dict(zip(sp, r.normal(0, 0.3, len(sp)), strict=True))
+        self.v_w: dict[str, float] = {}
         self.a_l = dict(zip(l1s, r.normal(0, 0.3, len(l1s)), strict=True))
         self.b_l = dict(zip(l1s, r.normal(0, 0.3, len(l1s)), strict=True))
+        self.e_l = dict(zip(l1s, r.normal(0, 0.2, len(l1s)), strict=True))
         self.base = BASE_ERR[system]
 
     def _sub_word(self, word: str, sp: str, l1: str) -> str:
@@ -170,11 +176,14 @@ class Simulator:
             if r.random() < (0.5 if planted else 0.05):
                 return word + "ु"
         w_t = r.normal(0, 0.5)
+        if word not in self.v_w:
+            self.v_w[word] = r.normal(0, 0.3)
+        base = math.log(0.25 / 0.75) + w_t + self.v_w[word] + self.d_s[sp] + self.e_l[l1]
         out = [u[0] for u in us]
         changed = False
         for k in changeable:
             tg = unit_targets(us, k)
-            eta = math.log(0.25 / 0.75) + w_t
+            eta = base
             if tg:
                 eta += 0.3 + self.b_l[l1] + self.c_s[sp]
                 eta += sum(self.beta.get(c, 0.0) for c in tg if self.lack.get((l1, c), False))

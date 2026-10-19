@@ -3,7 +3,7 @@
 #   RUN_DIR DECODES_DIR LOCK PASSES="primary R6_verbatim ..." sbatch --array=0-<n-1> ...
 #SBATCH --account=irel
 #SBATCH --partition=u22
-#SBATCH --cpus-per-task=16
+#SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=12:00:00
 #SBATCH --job-name=w4-extract
