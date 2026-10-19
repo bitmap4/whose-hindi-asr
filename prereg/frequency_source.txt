@@ -1,10 +1,12 @@
-# Word-frequency source for log f_w (prereg §5.1). Fixed before the tag; not downloaded by W2.
+# Word-frequency source for log f_w (prereg §5.1). Fixed before the tag.
 # Checksum is the one Wikimedia publishes in hiwiki-20261001-sha1sums.txt (read 2026-10-18).
-# W4 downloads the file, checks the sha1, and records the sha256 of the downloaded file here.
+# Downloaded by W2 on Ada (2026-10-19); sha1 checked; counts in prereg/word_freq.csv (9,974 LAHAJA types, 897 with count 0).
 file: hiwiki-20261001-pages-articles.xml.bz2
 url: https://dumps.wikimedia.org/hiwiki/20261001/hiwiki-20261001-pages-articles.xml.bz2
 size_bytes: 241701076
 sha1: eb8929c38f0791f87a93c6d65919226b3068a0da
+sha256: ec56cc94fdad94b6d342997b62f18fed56aa35215df2331a2fbf6ab0386d1952
+extractor: scripts/phonology/word_freq.py at d5758ee (pages in namespace 0, not redirects: 175,826; 50,241,736 Devanagari tokens)
 licence: CC BY-SA 4.0 (Wikimedia)
-tokenisation: article text, normalize_orthographic(nukta="keep", digits="words"), whitespace split, Devanagari-only tokens
+tokenisation: cleaned wikitext (see the extractor docstring); runs of Devanagari letters and signs; each raw type normalised with normalize_orthographic(nukta="keep", digits="words")
 count: f_w = number of tokens equal to the normalised word; log f_w = log(1 + f_w)
