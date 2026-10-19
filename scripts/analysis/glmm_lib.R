@@ -24,17 +24,24 @@ max_grad <- function(m) {
   max(pmin(abs(sc), abs(d$gradient)))
 }
 
-fit_proc <- function(formula, data, family = binomial) {
+fit_proc <- function(formula, data) {
   t0 <- Sys.time()
   info <- list(formula = paste(deparse(formula, width.cutoff = 500L), collapse = " "))
-  m <- tryCatch(suppressWarnings(suppressMessages(
-    glmer(formula, data = data, family = family, nAGQ = 1, control = CTRL))),
-    error = function(e) e)
+  # the formula is embedded in the call so that allFit()/update() can refit it
+  cl <- bquote(glmer(.(formula), data = data, family = binomial, nAGQ = 1, control = CTRL))
+  m <- tryCatch(suppressWarnings(suppressMessages(eval(cl))), error = function(e) e)
   if (inherits(m, "error")) {
     return(c(info, list(ok = FALSE, reason = paste("error:", conditionMessage(m)),
                         secs = as.numeric(difftime(Sys.time(), t0, units = "secs")))))
   }
   g <- max_grad(m); opt <- "bobyqa"; allfit <- FALSE
+  if (isSingular(m, tol = SING_TOL)) {
+    # singular: the fit fails whatever the optimizer (lme4 skips the derivatives here)
+    return(c(info, list(ok = FALSE, reason = "singular", singular = TRUE, maxgrad = g,
+                        optimizer = opt, allfit = FALSE, model = m,
+                        loglik = as.numeric(logLik(m)),
+                        secs = as.numeric(difftime(Sys.time(), t0, units = "secs")))))
+  }
   if (!is.finite(g) || g > GRAD_TOL) {
     allfit <- TRUE
     af <- tryCatch(suppressWarnings(suppressMessages(

@@ -191,14 +191,16 @@ if (job$model == "H2") {
     suppressPackageStartupMessages(library(survival))
     form <- as.formula(paste("y ~", add("T", "T:L", "pos", "pos:L", if (has_mclass) "mclass",
                                          "strata(token)")))
-    m <- tryCatch(clogit(form, data = d, cluster = speaker), error = function(e) e)
+    # robust (speaker-clustered) SE need the Efron approximation (not available for "exact")
+    m <- tryCatch(clogit(form, data = d, cluster = speaker, method = "efron"),
+                  error = function(e) e)
     res$formula <- paste(deparse(form, width.cutoff = 500L), collapse = " ")
     if (inherits(m, "error")) { res$fit_ok <- FALSE; res$error <- conditionMessage(m) } else {
       cf <- summary(m)$coefficients
       b <- cf["T:L", "coef"]; se <- cf["T:L", "robust se"]
       res$fit_ok <- TRUE; res$beta <- b; res$se <- se; res$z <- b / se
       res$p_one <- pnorm(b / se, lower.tail = FALSE)
-      res$ci <- c(b - qnorm(0.975) * se, b + qnorm(0.975) * se); res$ci_method <- "robust Wald"
+      res$ci <- c(b - qnorm(0.975) * se, b + qnorm(0.975) * se); res$ci_method <- "robust Wald (Efron)"
       res$level <- NA
     }
   } else stop("unknown model ", job$model)
