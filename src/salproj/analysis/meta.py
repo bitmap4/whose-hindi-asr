@@ -64,7 +64,10 @@ def read_csv(path: Path) -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 def speakers(path: Path = SPEAKERS) -> pd.DataFrame:
     s = pd.read_csv(path, dtype=str, keep_default_na=False)
-    s["belt"] = s.state.isin(BELT_STATES).astype(int)
+    belt = s.state.isin(BELT_STATES).astype(int)
+    if "belt" in s and not (s.belt.astype(int) == belt).all():  # W1 column (salproj.data)
+        raise ValueError("speakers.csv belt differs from the prereg §5.1 state list")
+    s["belt"] = belt
     s["native"] = (s.l1_iso == NATIVE_L1).astype(int)
     missing = sorted(set(s.state) - set(STATE_REGION))
     if missing:
