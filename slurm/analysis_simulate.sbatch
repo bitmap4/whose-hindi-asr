@@ -2,7 +2,7 @@
 # Simulated decodes for validating the analysis (scripts/analysis/run_all.sh --sim). CPU only.
 #   SIM_SCENARIO=null|planted SIM_SEED=<int> SIM_OUT=<dir> sbatch slurm/analysis_simulate.sbatch
 #SBATCH --account=irel
-#SBATCH --partition=u22-cpu
+#SBATCH --partition=u22
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=8G
 #SBATCH --time=06:00:00

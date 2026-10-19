@@ -2,7 +2,7 @@
 # Row tables and the R job list; then submits the fit array and the collect job.
 #   RUN_DIR DECODES_DIR LOCK OUT_DIR [BUILD_FLAGS] [MAXPAR] sbatch slurm/analysis_build.sbatch
 #SBATCH --account=irel
-#SBATCH --partition=u22-cpu
+#SBATCH --partition=u22
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=32G
 #SBATCH --time=04:00:00

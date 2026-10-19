@@ -2,7 +2,7 @@
 # One alignment pass per array task (prereg §5.1, §9). Submitted by scripts/analysis/run_all.sh.
 #   RUN_DIR DECODES_DIR LOCK PASSES="primary R6_verbatim ..." sbatch --array=0-<n-1> ...
 #SBATCH --account=irel
-#SBATCH --partition=u22-cpu
+#SBATCH --partition=u22
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=32G
 #SBATCH --time=12:00:00

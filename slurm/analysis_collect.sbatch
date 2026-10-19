@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Decisions, result tables, descriptives and figures into $OUT_DIR.
 #SBATCH --account=irel
-#SBATCH --partition=u22-cpu
+#SBATCH --partition=u22
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=16G
 #SBATCH --time=02:00:00

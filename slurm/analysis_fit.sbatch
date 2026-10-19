@@ -2,7 +2,7 @@
 # One R model job of $RUN_DIR/jobs.jsonl per array task (prereg §5.5). Env: conda `salan`
 # (R 4.3.3, lme4 1.1-35.5, data.table 1.17.8 + survival, optimx, dfoptim, jsonlite).
 #SBATCH --account=irel
-#SBATCH --partition=u22-cpu
+#SBATCH --partition=u22
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=16G
 #SBATCH --time=3-00:00:00
