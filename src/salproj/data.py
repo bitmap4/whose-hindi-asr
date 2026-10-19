@@ -55,6 +55,12 @@ L1_INFO: dict[str, tuple[str, str, str]] = {
     "Urdu": ("urd", "Indo-European", "Indo-Aryan"),
 }
 
+# Hindi belt (prereg/preregistration.md, covariate `belt`): UP, MP, BR, JH, RJ, HR, DL, CG, UK, HP, CH.
+HINDI_BELT_STATES = frozenset({
+    "Uttar Pradesh", "Madhya Pradesh", "Bihar", "Jharkhand", "Rajasthan", "Haryana", "Delhi",
+    "Chhattisgarh", "Uttarakhand", "Himachal Pradesh", "Chandigarh",
+})
+
 # District label fixes. Only unambiguous ones; raw value is kept in the speaker table.
 DISTRICT_FIXES: dict[tuple[str, str], str] = {("Goa", "North"): "North Goa"}
 
@@ -140,8 +146,9 @@ def speaker_table(meta: pd.DataFrame) -> pd.DataFrame:
     sp["family"] = sp["l1_name"].map(lambda x: L1_INFO[x][1])
     sp["subgroup"] = sp["l1_name"].map(lambda x: L1_INFO[x][2])
     sp["district"] = [DISTRICT_FIXES.get((s, d), d) for s, d in zip(sp["state"], sp["district_raw"])]
+    sp["belt"] = sp["state"].isin(HINDI_BELT_STATES).astype(int)
     cols = ["speaker_id", "l1_iso", "l1_name", "family", "subgroup", "state", "district",
-            "district_raw", "gender", "age_group", "minutes", "n_utts", "n_read", "n_extempore"]
+            "district_raw", "belt", "gender", "age_group", "minutes", "n_utts", "n_read", "n_extempore"]
     return sp[cols].sort_values(["l1_iso", "speaker_id"]).reset_index(drop=True)
 
 
