@@ -90,3 +90,28 @@ def test_simulator_planted_vs_null_rates():
 
     assert share("planted", asm, "asm") > share("null", asm, "asm") + 0.15
     assert abs(share("planted", tel, "tel") - share("null", tel, "tel")) < 0.15
+
+
+def test_h3b_rows_counterpart(tmp_path):
+    import gzip
+    import json
+
+    from salproj.analysis import SYSTEMS
+
+    refs = pd.DataFrame({"row": [0, 1], "sp_id": ["1", "2"], "fname": ["a", "b"],
+                         "duration": [1.0, 1.0], "verbatim": ["मेरा घर [uhh] बड़ा है", "वह गया"]})
+    hyps = {0: "मेरी घर बड़ा है", 1: "वह"}
+    for s in SYSTEMS:
+        with gzip.GzipFile(tmp_path / f"{s}.jsonl.gz", "wb", mtime=0) as gz:
+            for r in refs.itertuples():
+                rec = {"utt_id": f"sim{r.row:05d}", "speaker_id": r.sp_id, "duration": 1.0,
+                       "scenario": "Read", "ref_verbatim": r.verbatim, "ref_normalized": "",
+                       "ref_text": "", "hyp": hyps[r.row]}
+                gz.write((json.dumps(rec, ensure_ascii=False) + "\n").encode())
+    a3 = pd.DataFrame({"item": ["m0", "m1"], "speaker": ["1", "2"], "row": [0, 1],
+                       "word_index": [0, 1], "form": ["मेरा", "गया"], "nonstd": [1, 1],
+                       "L1": ["asm", "tel"], "G": [1, 1]})
+    b3 = h3.h3b_rows(a3, refs, tmp_path).set_index(["item", "system"])
+    assert b3.loc[("m0", "whisper-large-v3"), "r"] == 1
+    assert b3.loc[("m1", "whisper-large-v3"), "op"] == "D"
+    assert pd.isna(b3.loc[("m1", "whisper-large-v3"), "r"])
