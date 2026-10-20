@@ -1,0 +1,5 @@
+file,sha256,model_id,revision,n_utts,created_utc
+results/decodes/whisper-large-v3.jsonl.gz,535c6e46fa0d2506393f82a6d1bb521dc695a14cbe75440955428cafa9a996ef,openai/whisper-large-v3,06f233fe06e710322aca913c1bc4249a0d71fce1,6152,2026-10-20T19:16:52+00:00
+results/decodes/mms-1b-all.jsonl.gz,ab74eaa96634924dec5683b38c2edcb15ec0d6894fc6afcffa5482008826be10,facebook/mms-1b-all,3d33597edbdaaba14a8e858e2c8caa76e3cec0cd,6152,2026-10-20T19:16:56+00:00
+results/decodes/indicconformer-600m-ctc.jsonl.gz,f345af26ab8ebcdc4384c83f6513efc64d3c231c3cf21e44c4096b9b5aa8e59e,ai4bharat/indic-conformer-600m-multilingual,2a77d305038dfc502fd9464e7d028b90381976cb,6152,2026-10-20T19:16:40+00:00
+results/decodes/indicconformer-600m-rnnt.jsonl.gz,54828ecf6cbbe0731f0cb5b1fe1d3a59493e4a95e00489dfb738e2f4c93c974a,ai4bharat/indic-conformer-600m-multilingual,2a77d305038dfc502fd9464e7d028b90381976cb,6152,2026-10-20T19:16:47+00:00
