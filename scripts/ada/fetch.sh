@@ -20,4 +20,16 @@ hf download facebook/mms-1b-all --revision 3d33597edbdaaba14a8e858e2c8caa76e3cec
   --include '*.json' 'model.safetensors' 'adapter.hin.safetensors'
 hf download ai4bharat/indic-conformer-600m-multilingual \
   --revision 2a77d305038dfc502fd9464e7d028b90381976cb
+# Jobs run offline. Some loaders ignore `revision` (MMS load_adapter, the IndicConformer
+# remote code calls snapshot_download without it) and look up `main`. Point refs/main at
+# the pinned revision so every lookup resolves to the pinned snapshot.
+pin_main() {
+  local dir="$HF_HUB_CACHE/models--$1" sha=$2
+  test -d "$dir/snapshots/$sha" || { echo "missing snapshot $1@$sha" >&2; exit 1; }
+  mkdir -p "$dir/refs"
+  printf '%s' "$sha" > "$dir/refs/main"
+}
+pin_main openai--whisper-large-v3 06f233fe06e710322aca913c1bc4249a0d71fce1
+pin_main facebook--mms-1b-all 3d33597edbdaaba14a8e858e2c8caa76e3cec0cd
+pin_main ai4bharat--indic-conformer-600m-multilingual 2a77d305038dfc502fd9464e7d028b90381976cb
 du -sh data/lahaja "$HF_HUB_CACHE"
