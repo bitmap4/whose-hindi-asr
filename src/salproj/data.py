@@ -85,11 +85,11 @@ def load_meta(parquet_dir: str | Path) -> pd.DataFrame:
     """All non-audio columns plus utt_id and parsed file-name fields. Audio bytes are not loaded."""
     frames = []
     for f in parquet_files(parquet_dir):
-        tb = pq.read_table(f, columns=META_COLUMNS + ["audio_filepath"])
-        # Read only the `path` child of the audio struct.
-        paths = tb.column("audio_filepath").combine_chunks().field("path").to_pylist()
-        df = tb.drop(["audio_filepath"]).to_pandas()
-        df["audio_name"] = paths
+        # Read only the `path` child of the audio struct, never the WAV bytes.
+        tb = pq.read_table(f, columns=META_COLUMNS + ["audio_filepath.path"])
+        if tb.column_names[-1] != "path":
+            raise ValueError(f"{f}: nested column read returned {tb.column_names}")
+        df = tb.to_pandas().rename(columns={"path": "audio_name"})
         frames.append(df)
     df = pd.concat(frames, ignore_index=True)
     parsed = pd.DataFrame([parse_audio_name(n) for n in df["audio_name"]])
