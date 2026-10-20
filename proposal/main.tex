@@ -59,7 +59,7 @@ Hindi ASR now fronts payment and e-governance services. The 2011 Census counts 1
   \item[O1] \textbf{Predict.} For each of the 19 L1s, write down which Hindi contrasts the L1 lacks, from phoneme inventories, and commit the predictions with a date before any error analysis.
   \item[O2] \textbf{Test.} Test each prediction against phone-level ASR errors (\S\ref{sec:procedure}).
   \item[O3] \textbf{Decompose.} Tag every error with one of five linguistic levels (Table~\ref{tab:levels}) and report how much of each L1 group's WER gap each level explains.
-  \item[O4] \textbf{Attribute.} For 300 sampled error tokens, decide if the speaker produced an L1-shaped sound or the model failed on a standard one.
+  \item[O4] \textbf{Attribute.} For 300 sampled error tokens, estimate automatically, with a phone recogniser and acoustic measures, if the speaker produced an L1-shaped sound or the model failed on a standard one.
   \item[O5] \textbf{Mitigate.} Reduce worst-L1-group WER by at least 15\% relative, with no increase in average WER on LAHAJA or on native Hindi speech.
   \item[O6] \textbf{Release.} Publish an L1 transfer atlas for Hindi ASR (which contrasts fail for which L1), per-utterance error tags, code and the fine-tuned model.
 \end{description}
@@ -68,7 +68,7 @@ Hindi ASR now fronts payment and e-governance services. The 2011 Census counts 1
 \begin{description}
   \item[H1] The transfer interaction $\beta_3$ in Eq.~\ref{eq:glmm} is positive for at least half of the tested contrasts after Holm correction \citep{holm1979}.
   \item[H2] Phonological distance between L1 and Hindi predicts speaker WER better than language family or region does. This would explain the Kannada and Malayalam result.
-  \item[H3] Speakers whose L1 has no grammatical gender (Bengali, Assamese, Odia) produce more non-standard agreement, and ASR ``repairs'' a measurable share of it towards standard Hindi.
+  \item[H3] (Exploratory.) At gender-agreement sites, ASR systems change the transcribed form to its gender counterpart more often for speakers whose L1 has no grammatical gender (Bengali, Assamese, Odia).
 \end{description}
 
 \section{Datasets: List, Availability and Download Status}
@@ -96,7 +96,9 @@ Table~\ref{tab:data} lists the datasets. All of them are available; LAHAJA and I
 
 \paragraph{Is the data sufficient?} The L1-exposure experiment needs 20\,h per L1; the first IndicVoices release alone has 81--106\,h for each L1 we use. The main analysis needs only LAHAJA and PHOIBLE. The binding constraint is LAHAJA's 3--12 speakers per L1, which we address by pooling L1s that lack the same contrast (\S\ref{sec:procedure}).
 
-\paragraph{Models.} We use only open models: Whisper large-v3 \citep{radford2023whisper}, MMS-1B \citep{pratap2024mms}, IndicConformer-600M,\footnote{\url{https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual} (MIT licence).} a wav2vec2 XLSR phoneme recogniser \citep{xu2022zeroshot}, and Indic Parler-TTS\footnote{\url{https://huggingface.co/ai4bharat/indic-parler-tts} (Apache 2.0).} \citep{lyth2024parler}.
+\paragraph{No manual labelling.} We do not label, annotate or transcribe any data by hand. Every label comes from the public datasets in Table~\ref{tab:data} (LAHAJA transcripts and speaker metadata, PHOIBLE inventories) or from automatic tools (G2P, aligners, phone recognisers, acoustic measures).
+
+\paragraph{Models.} We use only open models: Whisper large-v3 \citep{radford2023whisper}, MMS-1B \citep{pratap2024mms}, IndicConformer-600M,\footnote{\url{https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual} (MIT licence).} a wav2vec2 XLSR phoneme recogniser \citep{xu2022zeroshot}, the Allosaurus phone recogniser \citep{li2020allosaurus}, and Indic Parler-TTS\footnote{\url{https://huggingface.co/ai4bharat/indic-parler-tts} (Apache 2.0).} \citep{lyth2024parler}.
 
 \section{Linguistic Aspects and Their Exploration/Analysis Plan}
 \label{sec:ling}
@@ -167,7 +169,8 @@ Urdu, Sindhi (IA) & Inventory close to Hindi & Few transfer errors & Control gro
   \label{eq:glmm}
   \end{equation}
   where $t$ is a token of word $w$ said by speaker $s$; $e_t = 1$ if the token is misrecognised; $C_w = 1$ if $w$ contains the contrast; $L_s = 1$ if the speaker's L1 lacks it; $f_w$ is word frequency; $r_s$ is speech rate; $u_s$ and $v_w$ are random intercepts. $\beta_3$ is the transfer effect. We pool all speakers whose L1 lacks the same contrast and report effect sizes with confidence intervals.
-  \item \textbf{Speaker or model.} Sample 300 error tokens, stratified by L1. Both team members independently label the produced sound by listening and in Praat (VOT for aspiration, closure for retroflexion); we report Cohen's $\kappa$. The phoneme recogniser gives a third label.
+  \item \textbf{Speaker or model.} Sample 300 error tokens, stratified by contrast and L1. Force-align them, run the phoneme recogniser on each token (Allosaurus as a check), and measure the sound automatically (H1--H2 for breathy voice, F3 lowering for retroflexion, VOT and vowel duration). This is a validation analysis, not a confirmatory test.
+  \item \textbf{Agreement (H3, exploratory).} Find gender-agreement words in the LAHAJA transcripts automatically and compare, per L1 group, how often each ASR system outputs the same form or its gender counterpart. The transcripts may themselves normalise agreement; we report this as a limit.
   \item \textbf{Distance vs.\ family.} Compute L1--Hindi contrast overlap from PHOIBLE and compare models of speaker WER that use distance, family or region (AIC, leave-one-L1-out error) to test H2.
   \item \textbf{Prosody.} Force-align with the MMS aligner, compute rhythm metrics and speech rate per speaker, and relate them to split and merge errors.
 \end{enumerate}
@@ -209,7 +212,7 @@ The base model is Whisper-medium or MMS-1B with LoRA \citep{hu2022lora} or adapt
   \ganttbar{Contrastive predictions; pre-registration (AC)}{1}{2} \\
   \ganttbar{G2P and phone alignment (AS)}{2}{2} \\
   \ganttbar{Five-level error tagging (AS+AC)}{3}{3} \\
-  \ganttbar{Regression; listening study (AS+AC)}{4}{4} \\
+  \ganttbar{Regression; automatic phone check (AS+AC)}{4}{4} \\
   \ganttmilestone{Gate: choose mitigation (8 Nov)}{4} \\
   \ganttbar{Build and train mitigation (AS)}{5}{6} \\
   \ganttbar{Worst-group and entity evaluation (AC)}{6}{6} \\
@@ -221,7 +224,7 @@ The base model is Whisper-medium or MMS-1B with LoRA \citep{hu2022lora} or adapt
 
 Figure~\ref{fig:plan} shows the plan: seven weeks from 12 October to 29 November 2026. We assume a final deadline at the end of November and will shift the dates if the course deadline differs.
 
-\paragraph{Roles.} Abhyudit Singh owns decoding, the G2P and alignment pipeline, fine-tuning and augmentation. Archit Choudhary owns the contrastive predictions, the regression models, the prosody metrics and the evaluation. Both tag errors, label the listening sample independently (for $\kappa$) and write the report.
+\paragraph{Roles.} Abhyudit Singh owns decoding, the G2P and alignment pipeline, fine-tuning and augmentation. Archit Choudhary owns the contrastive predictions, the regression models, the prosody metrics and the evaluation. Both write the report.
 
 \paragraph{Decision gate (8 November).} If at least half of the phonological predictions hold, we build transfer-rule augmentation; if lexical and entity errors dominate, we build entity biasing. The L1-exposure run happens in both cases.
 
@@ -239,7 +242,7 @@ Figure~\ref{fig:plan} shows the plan: seven weeks from 12 October to 29 November
 \midrule
 Gated access is slow & Request on day 1; build the pipeline on other Hindi audio meanwhile \\
 Few tokens per contrast per L1 & Pool L1s that lack the same contrast; report confidence intervals \\
-G2P errors add noise & Check the G2P on a manually transcribed sample \\
+G2P errors add noise & Check the G2P against a public pronunciation lexicon (Wiktionary) \\
 TTS cannot produce L1-shaped sounds & Use L1 exposure and entity biasing, which need no TTS \\
 No 24\,GB GPU & Whisper-small with LoRA \\
 \bottomrule
