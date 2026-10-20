@@ -68,15 +68,15 @@ Metrics (`python -m salproj.decode score`): `jiwer`. WER = Σ(S+D+I)/ΣN over ut
 
 ## Decoding settings (`salproj.decode`, `MODELS`)
 
-All: greedy, fp32 (Ada GPUs are GTX 1080 Ti; fp16 is slow on Pascal), no external LM, no prompt, one utterance per segment (all ≤ 27.8 s, so no long-form chunking), seed 0. Batches sorted by duration.
+All: greedy, fp32, no external LM, no prompt, one utterance per segment (all ≤ 27.8 s, so no long-form chunking), seed 0. Batches sorted by duration.
 
 | Output | Model, revision | Settings |
 |---|---|---|
-| `whisper-large-v3` | `openai/whisper-large-v3` @ `06f233fe` | `language=hi, task=transcribe, num_beams=1, do_sample=False, return_timestamps=False, max_new_tokens=440`, no temperature fallback. Weights: `model.safetensors` (fp16 on Hub) loaded as fp32. |
-| `mms-1b-all` | `facebook/mms-1b-all` @ `3d33597e` | adapter + tokenizer `target_lang=hin`; CTC argmax over valid frames, collapse repeats, drop blank. |
-| `indicconformer-600m-ctc`, `-rnnt` | `ai4bharat/indic-conformer-600m-multilingual` @ `2a77d305` | model's remote code, `model(wav, "hi", "ctc")` and `model(wav, "hi", "rnnt")`, batch 1; ONNX Runtime. |
+| `whisper-large-v3` | `openai/whisper-large-v3` @ `06f233fe` | batch 2 (batch 8 ran out of memory on 11 GB); `language=hi, task=transcribe, num_beams=1, do_sample=False, return_timestamps=False, max_new_tokens=440`, no temperature fallback. Weights: `model.safetensors` (fp16 on Hub) loaded as fp32. |
+| `mms-1b-all` | `facebook/mms-1b-all` @ `3d33597e` | batch 4; adapter + tokenizer `target_lang=hin`; CTC argmax over valid frames, collapse repeats, drop blank. |
+| `indicconformer-600m-ctc`, `-rnnt` | `ai4bharat/indic-conformer-600m-multilingual` @ `2a77d305` | model's remote code, `model(wav, "hi", "ctc")` and `model(wav, "hi", "rnnt")`, batch 1; ONNX Runtime CUDA provider. |
 
-All decoding runs on Ada (GTX 1080 Ti, CUDA) via `slurm/decode.sbatch`; `--device` accepts only `cuda` (`docs/conventions.md`: heavy compute on Ada only). Each `.meta.json` records GPU and host.
+All decoding runs on Ada via Slurm on RTX 2080 Ti nodes only (`--constraint=2080ti`; `gnode004`, `gnode069`, `gnode077` excluded: CUDA faults; `gnode079`: I/O error staging to `/ssd_scratch`; `gnode068` has the `2080ti` feature but has RTX 4070 cards, so shards that ran there were rerun with it excluded); `--device` accepts only `cuda` (`docs/conventions.md`: heavy compute on Ada only). Each `.meta.json` records GPU and host.
 
 Output: `results/decodes/<output>.jsonl.gz`, one JSON object per line: `utt_id, speaker_id, duration, scenario, ref_verbatim, ref_normalized, ref_text, hyp`. Sidecar `<file>.meta.json`: decode and merge git SHA, model id and revision, parameters, GPU, library versions, dates. The files are gzipped because plain JSONL is about 4.8 MB, over the 1 MB limit in `docs/conventions.md`. Per-utterance error counts: `results/decodes/<output>.scores.csv`.
 
@@ -87,24 +87,38 @@ Paths on Ada: code `~/sal-project`, env `~/miniconda3/envs/sal`, data and HF mod
 1. Env (once): `bash scripts/ada/make_env.sh` (conda-forge only; pip part in `envs/ada-pip.txt`; full export in `envs/ada.yml`).
 2. Local: `bash scripts/ada/sync.sh` (needs committed code; writes `.git_sha` on Ada).
 3. Ada login node: `hf auth login` (once, interactive), then `bash scripts/ada/fetch.sh`.
-4. Ada: smoke test `sbatch --array=0 slurm/decode.sbatch whisper-large-v3 8 8 16`, then full runs:
-   `sbatch --array=0-7 slurm/decode.sbatch whisper-large-v3 8 8`,
-   `sbatch --array=0-7 slurm/decode.sbatch mms-1b-all 8 4`,
-   `sbatch --array=0-7 slurm/decode.sbatch indicconformer-600m 8 1`.
-5. Local: `bash scripts/ada/pull.sh`; `uv run python -m salproj.decode merge --output <output> --parquet-dir data/lahaja/data` for each output; `uv run python -m salproj.decode score`.
+   `fetch.sh` also writes `refs/main` = pinned revision in each model's cache folder. Jobs run offline, and two loaders ignore `revision` (MMS `load_adapter`; IndicConformer remote code calls `snapshot_download` without it), so this makes every lookup resolve to the pinned snapshot.
+4. Ada: `bash scripts/ada/submit_decode.sh <model> 8 <batch> [limit] [sbatch args]`. It copies `src/` to `outputs/code/<sha>/` and passes that path and the SHA to every array task, so a later rsync cannot change the code of a running array. Smoke test: limit 16. Full runs used: `whisper-large-v3 8 2 0 --account=research`, `mms-1b-all 8 4 0 --account=research`, `indicconformer-600m 8 1 0 --account=irel`.
+5. Ada: `python -m salproj.decode merge --output <output> --parquet-dir data/lahaja/data` for each of the 4 outputs (the parquet files are only on Ada).
+6. Local: rsync `results/decodes/` back; `uv run python -m salproj.decode score --by-l1 results/wer_by_l1.csv`; `uv run python -m salproj.decode lock`.
 
 ## Pre-registration gate
 
-`score --by-l1 results/wer_by_l1.csv` exits with an error until git tag `prereg-v1` exists (`docs/conventions.md`: no error statistics by L1 before the tag). `score` without `--by-l1` writes only overall and Read/Extempore WER.
+`score --by-l1` exits with an error unless git tag `prereg-v1` exists. The tag exists (the pre-registration is frozen), so WER/CER by L1 is computed. Nothing finer (phone, contrast, character confusion) is computed by W1.
+
+## Results (`results/wer_overall.csv`, reference `text`, all 6152 utterances)
+
+| Output | WER % | CER % | Read WER % | Extempore WER % | Published WER % |
+|---|---|---|---|---|---|
+| `indicconformer-600m-ctc` (primary) | 12.45 | 3.85 | 10.08 | 13.11 | IndicConformer family 14–19 |
+| `indicconformer-600m-rnnt` | 11.74 | 3.74 | 10.08 | 12.20 | same |
+| `mms-1b-all` | 34.41 | 13.97 | 44.47 | 31.61 | 34.4 |
+| `whisper-large-v3` | 32.38 | 17.03 | 45.67 | 28.68 | 32.4 |
+
+- Whisper and MMS match the published LAHAJA numbers within 0.02 points.
+- IndicConformer-600M is 1.5–6.5 points better than the published IndicConformer-family range. The paper's models (M1–M4) are not this checkpoint. This multilingual 600M checkpoint uses the IndicVoices tokenizer, and LAHAJA's read sentences and extempore questions come from IndicVoices (prereg §2). Training-data overlap with LAHAJA content is possible and is not documented.
+- Read speech has higher WER than Extempore for MMS and Whisper (digits, English acronyms and named entities in read prompts; minimal normalisation does not convert numbers to words). IndicConformer writes numbers as words, as the references do.
+- Against `verbatim` (tags removed) WER changes by −0.9 to +0.6 points.
+- Empty hypotheses: MMS 19, IndicConformer RNNT 1, others 0.
+- `results/wer_by_l1.csv`: WER and CER per L1 × output × reference (no S/D/I split). Computed after tag `prereg-v1`.
+- Hardware check: a first MMS/Whisper run had 6 MMS and 2 Whisper shards on RTX 4070 (`gnode068`). Rerunning them on RTX 2080 Ti changed 27 of 6152 MMS and 3 of 6152 Whisper hypotheses. Committed decodes are 2080 Ti only (`shard_gpu_host` in each `.meta.json`).
 
 ## Published reference numbers (LAHAJA paper, overall WER)
 
 Whisper large-v3 32.4%; MMS 34.4%; IndicConformer-family models about 14–19%.
 
-## Status and blockers (2026-10-18)
+## Status (2026-10-21)
 
-- No decode exists yet. A test MMS run on the local Mac (Apple MPS) was stopped and its output deleted: heavy compute is Ada-only. It is not used anywhere.
-- Ada: env `sal` built and GPU-tested (torch CUDA and ONNX Runtime CUDA on GTX 1080 Ti). `hf auth whoami` on Ada: "Not logged in" (checked 2026-10-17 and 2026-10-18), so LAHAJA (gated) and the models are not downloaded on Ada. Next step: `hf auth login` on the Ada login node, then `bash scripts/ada/fetch.sh` and the `sbatch` commands above.
-- `gnode004`: GPU not visible inside jobs; excluded in `slurm/decode.sbatch`.
-- IndicConformer: the HF account has no access ("requires approval"); request access on the model page before `fetch.sh`.
-- `ada-gw1.iiit.ac.in` resolves only on the campus network or VPN.
+- Decoding is complete: 4 outputs × 6152 utterances in `results/decodes/`, all from decode revision a22856e on Ada, merged at 25043d5. `prereg/decode_lock.csv` holds their sha256 values.
+- Ada notes: accounts `research` (QoS limits: CPUs per user, submitted jobs per user) and `irel` (shared with W4 arrays) were both used; job ids 30738, 30742/30851 (MMS), 30743/30759 (IndicConformer), 30850 (Whisper rerun).
+- The local Mac test run of MMS (Apple MPS) was stopped and its output deleted. It is not used.
