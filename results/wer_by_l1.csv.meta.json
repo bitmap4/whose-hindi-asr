@@ -1,0 +1,13 @@
+{
+  "git_sha": "aa2ea5b64a6d7a7a4e37bfc293ecb193c0b86a7a",
+  "date_utc": "2026-10-20T19:17:46+00:00",
+  "script": "python -m salproj.decode score --by-l1",
+  "outputs": [
+    "whisper-large-v3",
+    "mms-1b-all",
+    "indicconformer-600m-ctc",
+    "indicconformer-600m-rnnt"
+  ],
+  "normalisation": "salproj.data.normalize_min",
+  "jiwer": "4.0.0"
+}
