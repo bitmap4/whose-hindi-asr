@@ -108,7 +108,7 @@ Paths on Ada: code `~/sal-project`, env `~/miniconda3/envs/sal`, data and HF mod
 - Whisper and MMS match the published LAHAJA numbers within 0.02 points.
 - IndicConformer-600M is 1.5–6.5 points better than the published IndicConformer-family range. The paper's models (M1–M4) are not this checkpoint. This multilingual 600M checkpoint uses the IndicVoices tokenizer, and LAHAJA's read sentences and extempore questions come from IndicVoices (prereg §2). Training-data overlap with LAHAJA content is possible and is not documented.
 - Read speech has higher WER than Extempore for MMS and Whisper (digits, English acronyms and named entities in read prompts; minimal normalisation does not convert numbers to words). IndicConformer writes numbers as words, as the references do.
-- Against `verbatim` (tags removed) WER changes by −0.9 to +0.6 points.
+- Against `verbatim` (tags removed) WER changes by −0.95 (Whisper) to +0.59 (IndicConformer RNNT) points.
 - Empty hypotheses: MMS 19, IndicConformer RNNT 1, others 0.
 - `results/wer_by_l1.csv`: WER and CER per L1 × output × reference (no S/D/I split). Computed after tag `prereg-v1`.
 - Hardware check: a first MMS/Whisper run had 6 MMS and 2 Whisper shards on RTX 4070 (`gnode068`). Rerunning them on RTX 2080 Ti changed 27 of 6152 MMS and 3 of 6152 Whisper hypotheses. Committed decodes are 2080 Ti only (`shard_gpu_host` in each `.meta.json`).
