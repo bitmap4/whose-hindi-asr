@@ -1,26 +1,26 @@
 #!/usr/bin/env bash
-# One decode shard on one GPU.  Submit from ~/sal-project on Ada:
-#   sbatch --array=0-7 slurm/decode.sbatch whisper-large-v3 8 8
-#   sbatch --array=0-7 slurm/decode.sbatch mms-1b-all 8 4
-#   sbatch --array=0-7 slurm/decode.sbatch indicconformer-600m 8 1
-# Smoke test (first 16 utts of shard 0):  sbatch --array=0 slurm/decode.sbatch <model> 8 <bs> 16
+# One decode shard on one GPU. Do not sbatch directly: use scripts/ada/submit_decode.sh,
+# which pins the code snapshot (SALPROJ_SRC) and its git SHA (SALPROJ_GIT_SHA).
 #SBATCH --account=irel
 #SBATCH --partition=u22
 #SBATCH --gres=gpu:1
-#SBATCH --cpus-per-task=6
+#SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=01:30:00
 #SBATCH --job-name=sal-decode
-# gnode004: GPU not visible inside jobs (nvidia-smi: No devices found), 2026-10-17
-#SBATCH --exclude=gnode004
+# gnode004: GPU not visible inside jobs (2026-10-17); gnode069: torch "CUDA unknown error" (2026-10-19)
+#SBATCH --exclude=gnode004,gnode069
+# one GPU type for all shards
+#SBATCH --constraint=2080ti
 #SBATCH --output=logs/%x-%A_%a.out
 set -euo pipefail
 MODEL=$1; NSHARDS=$2; BS=$3; LIMIT=${4:-0}
 cd "$HOME/sal-project"
 source "$HOME/miniconda3/etc/profile.d/conda.sh"
 conda activate sal
-export SALPROJ_GIT_SHA=$(cat .git_sha)
-export PYTHONPATH="$PWD/src"
+: "${SALPROJ_GIT_SHA:?set by scripts/ada/submit_decode.sh}" "${SALPROJ_SRC:?set by scripts/ada/submit_decode.sh}"
+export PYTHONPATH="$SALPROJ_SRC"
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 
