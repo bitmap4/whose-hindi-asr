@@ -1,0 +1,87 @@
+{
+  "git_sha": "25043d5b7b198e799e9b7edd145b5f58bb460fa8",
+  "date_utc": "2026-10-20T19:16:40+00:00",
+  "output": "indicconformer-600m-ctc",
+  "hyp_field": "hyp_ctc",
+  "decode_git_sha": "a22856efb3ad8330895deeeaa2a42ecb5c103643",
+  "hf_id": "ai4bharat/indic-conformer-600m-multilingual",
+  "revision": "2a77d305038dfc502fd9464e7d028b90381976cb",
+  "params": {
+    "language": "hi",
+    "decoders": [
+      "ctc",
+      "rnnt"
+    ],
+    "decoding": "greedy (model's own remote code; ONNX Runtime)",
+    "lm": null
+  },
+  "batch_size": 1,
+  "gpu": [
+    "NVIDIA GeForce RTX 2080 Ti"
+  ],
+  "shard_gpu_host": [
+    [
+      0,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode072"
+    ],
+    [
+      1,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode072"
+    ],
+    [
+      2,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode072"
+    ],
+    [
+      3,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode072"
+    ],
+    [
+      4,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode085"
+    ],
+    [
+      5,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode081"
+    ],
+    [
+      6,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode085"
+    ],
+    [
+      7,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode081"
+    ]
+  ],
+  "torch": "2.5.1+cu121",
+  "transformers": "4.46.3",
+  "seed": 0,
+  "nshards": 8,
+  "decode_dates_utc": [
+    "2026-10-20T18:00:15+00:00",
+    "2026-10-20T18:00:24+00:00",
+    "2026-10-20T18:00:38+00:00",
+    "2026-10-20T18:00:42+00:00",
+    "2026-10-20T18:09:11+00:00",
+    "2026-10-20T18:09:20+00:00",
+    "2026-10-20T18:09:22+00:00",
+    "2026-10-20T18:09:23+00:00"
+  ],
+  "decode_seconds_total": 1116.3,
+  "n_utts": 6152,
+  "dataset": "ai4bharat/Lahaja",
+  "dataset_revision": "d4ffd2ecbdd933e37c917ddcf620eef159ceb3a7",
+  "fields": {
+    "ref_verbatim": "LAHAJA `verbatim`",
+    "ref_normalized": "LAHAJA `normalized`",
+    "ref_text": "LAHAJA `text` (normalized minus [..] glosses/tags)"
+  }
+}
