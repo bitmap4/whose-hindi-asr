@@ -312,8 +312,12 @@ def cmd_score(args) -> None:
                 sl = s.merge(speakers[["speaker_id", "l1_iso", "l1_name"]], on="speaker_id",
                              validate="m:1")
                 for (iso, name), part in sl.groupby(["l1_iso", "l1_name"]):
+                    agg = _aggregate(part, ref)
+                    # WER/CER only by L1: no S/D/I split (no error-type breakdown by L1).
+                    for k in ("sub", "del", "ins"):
+                        agg.pop(k)
                     by_l1.append({"model": o, "ref": ref, "l1_iso": iso, "l1_name": name,
-                                  "n_speakers": part["speaker_id"].nunique(), **_aggregate(part, ref)})
+                                  "n_speakers": part["speaker_id"].nunique(), **agg})
     pd.DataFrame(overall).to_csv(args.out_overall, index=False)
     data.write_meta(args.out_overall, script="python -m salproj.decode score", outputs=outputs,
                     normalisation="salproj.data.normalize_min", jiwer=_jiwer_version(),
