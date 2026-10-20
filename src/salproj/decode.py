@@ -218,7 +218,9 @@ def cmd_merge(args) -> None:
     m0 = metas[0]
     data.write_meta(out, output=args.output, hyp_field=field, decode_git_sha=m0["git_sha"],
                     hf_id=m0["hf_id"], revision=m0["revision"], params=m0["params"],
-                    batch_size=m0["batch_size"], gpu=m0["gpu"], torch=m0["torch"],
+                    batch_size=m0["batch_size"], gpu=sorted({m["gpu"] for m in metas}),
+                    shard_gpu_host=[[m["shard"], m["gpu"], m.get("host")] for m in metas],
+                    torch=m0["torch"],
                     transformers=m0["transformers"], seed=m0["seed"], nshards=m0["nshards"],
                     decode_dates_utc=sorted(m["date_utc"] for m in metas),
                     decode_seconds_total=round(sum(m["decode_seconds"] for m in metas), 1),
