@@ -325,6 +325,28 @@ def cmd_score(args) -> None:
         print(f"wrote {args.by_l1}")
 
 
+def cmd_lock(args) -> None:
+    """sha256 of every merged decode file -> prereg/decode_lock.csv (prereg section 2, R2-5)."""
+    import datetime
+    import hashlib
+
+    dec_dir = Path(args.decodes_dir)
+    rows = []
+    for o in OUTPUTS:
+        p = dec_dir / f"{o}.jsonl.gz"
+        meta = json.loads(Path(str(p) + ".meta.json").read_text())
+        with gzip.open(p, "rt", encoding="utf-8") as f:
+            n = sum(1 for _ in f)
+        if n != data.N_UTTS or meta["n_utts"] != data.N_UTTS:
+            raise RuntimeError(f"{p}: {n} lines, meta n_utts={meta['n_utts']}, expected {data.N_UTTS}")
+        rows.append({"file": p.as_posix(), "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
+                     "model_id": meta["hf_id"], "revision": meta["revision"], "n_utts": n,
+                     "created_utc": meta["date_utc"]})
+    pd.DataFrame(rows).to_csv(args.out, index=False)
+    print(f"wrote {args.out} ({len(rows)} files) at "
+          f"{datetime.datetime.now(datetime.UTC).isoformat(timespec='seconds')}")
+
+
 def _jiwer_version() -> str:
     from importlib.metadata import version
 
@@ -358,8 +380,12 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--by-l1", default=None, help="path for per-L1 table; needs tag prereg-v1")
     s.add_argument("--speakers", default="results/speakers.csv")
 
+    k = sub.add_parser("lock")
+    k.add_argument("--decodes-dir", default="results/decodes")
+    k.add_argument("--out", default="prereg/decode_lock.csv")
+
     args = ap.parse_args(argv)
-    {"run": cmd_run, "merge": cmd_merge, "score": cmd_score}[args.cmd](args)
+    {"run": cmd_run, "merge": cmd_merge, "score": cmd_score, "lock": cmd_lock}[args.cmd](args)
 
 
 if __name__ == "__main__":
