@@ -1,7 +1,7 @@
-"""Listening study (O4): sampling, blind item files, label sheets, clips, kappa.
+"""Automatic phone check (W5): token sample, word timings, segments, categories.
 
-Protocol: ``docs/listening_protocol.md``. Nothing here is run on real decodes
-before the lead approves that protocol. Steps:
+Protocol: ``docs/acoustic_check.md``. No human listens or labels. Nothing here is
+run on real decodes before the lead approves that protocol. Steps:
 
 1. ``sample``: 300 error tokens from the P1 target rows (T = 1, y = 1) of the
    primary pass, stratified by contrast (equal shares of the confirmatory
@@ -9,18 +9,13 @@ before the lead approves that protocol. Steps:
    the L1s of a group in a seeded order), at most ``max_per_speaker`` items per
    speaker, one item per token; plus ``n_fillers`` filler items (T = 1, y = 0:
    the target phone was recognised correctly) spread over the contrasts.
-   Seed 2026. Writes the key (lead only) and the blind item file.
-2. ``label sheets``: one per listener, item order shuffled per listener; a
-   closed answer set per item: the standard Hindi phone, each predicted L1
-   substitute, ``other``, ``cannot tell``. The substitute options of a target
-   phone are the union over all lacking L1s (``prereg/substitutions.csv``), so
-   the option set does not reveal the speaker's L1.
-3. ``clips``: from word timings (``scripts/analysis/listening_align.py``, CTC
+   Seed 2026.
+2. ``segments``: from word timings (``scripts/analysis/word_align.py``, CTC
    forced alignment): the target word with one word of context on each side,
-   and the full utterance; opaque file names.
-4. ``kappa``: Cohen's kappa between two listeners on the option chosen and on
-   the category (standard / predicted substitute for this speaker / other /
-   cannot tell).
+   and the full utterance, as input to the phone recogniser and the acoustic
+   measures.
+3. ``categorise``: the phone that the recogniser aligns to the target ->
+   standard / predicted substitute for this speaker / other / deleted.
 """
 
 from __future__ import annotations
@@ -39,27 +34,9 @@ from salproj.analysis import meta as M
 from salproj.analysis.build import PassData
 from salproj.analysis.extract import norm_words, read_decodes
 
-OTHER, CANNOT = "other", "cannot tell"
-CATEGORIES = ("standard", "predicted substitute", OTHER, CANNOT)
+OTHER, DELETED = "other", "deleted"
+CATEGORIES = ("standard", "predicted substitute", OTHER, DELETED)
 CONTEXT_PAD_S = 0.05
-
-
-# ---------------------------------------------------------------------------
-# options
-# ---------------------------------------------------------------------------
-def option_sets(contrasts=CONFIRMATORY) -> dict[tuple[str, str], list[str]]:
-    """(contrast, target phone) -> [standard phone, substitutes (union over lacking L1s)]."""
-    subs = M.substitutions()
-    out: dict[tuple[str, str], set[str]] = {}
-    for (l1, c, t), hyp in subs.items():
-        if c in contrasts and M.l_map(c).get(l1) == 1.0:
-            out.setdefault((c, t), set()).update(h for h in hyp if h != t)
-    return {k: [k[1]] + sorted(v) for k, v in out.items()}
-
-
-def phone_label(p: str) -> str:
-    dev = hp.features(p).devanagari if hp.is_phone(p) else ""
-    return f"{p} ({dev})" if dev else p
 
 
 # ---------------------------------------------------------------------------
@@ -102,7 +79,7 @@ def _round_robin(cands: pd.DataFrame, quota: int, rng, per_speaker: dict, max_pe
 
 def sample(run_dir: Path, n: int = 300, n_fillers: int = 30, seed: int = SEED,
            contrasts=CONFIRMATORY, max_per_speaker: int = 3) -> pd.DataFrame:
-    """The key table (one row per item, lead only)."""
+    """The item table (one row per item)."""
     pdx = PassData(Path(run_dir), "primary", M.speakers())
     rng = np.random.default_rng(seed)
     per_speaker: dict[str, int] = {}
@@ -152,37 +129,8 @@ def add_verbatim_index(key: pd.DataFrame, decodes_dir: Path, system: str) -> pd.
     return key.assign(v_index=out, verbatim_norm=sent)
 
 
-def blind_items(key: pd.DataFrame) -> pd.DataFrame:
-    """Blind item file: no L1, speaker, L group, filler flag or ASR output."""
-    opts = option_sets(tuple(key.contrast.unique()))
-    rows = []
-    for r in key.itertuples():
-        from salproj.g2p import safe_g2p
-
-        ph = [hp.canon(p) for p in safe_g2p(r.word).phones]
-        marked = " ".join(f"[{p}]" if k == r.j else p for k, p in enumerate(ph))
-        o = opts.get((r.contrast, r.phone), [r.phone])
-        rows.append({"item": r.item, "word": r.word, "word_ipa_marked": marked,
-                     "options": " | ".join([phone_label(p) for p in o] + [OTHER, CANNOT]),
-                     "clip_context": f"{r.item}_context.wav", "clip_utterance": f"{r.item}_utt.wav"})
-    return pd.DataFrame(rows)
-
-
-def label_sheets(items: pd.DataFrame, out_dir: Path, listeners=("A", "B"),
-                 seed: int = SEED) -> list[Path]:
-    out_dir = Path(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    paths = []
-    for k, a in enumerate(listeners):
-        order = np.random.default_rng(seed + 100 + k).permutation(len(items))
-        p = out_dir / f"listening_labels_{a}.csv"
-        items.iloc[order].assign(answer="", note="").to_csv(p, index=False)
-        paths.append(p)
-    return paths
-
-
 # ---------------------------------------------------------------------------
-# clips
+# segments
 # ---------------------------------------------------------------------------
 def _write_wav(path: Path, x: np.ndarray, sr: int) -> None:
     pcm = (np.clip(x, -1, 1) * 32767).astype("<i2")
@@ -203,9 +151,9 @@ def context_window(timings: pd.DataFrame, v_index: int, dur: float) -> tuple[flo
     return max(0.0, lo - CONTEXT_PAD_S), min(dur, hi + CONTEXT_PAD_S)
 
 
-def export_clips(key: pd.DataFrame, timings: pd.DataFrame, audio: dict[str, tuple[np.ndarray, int]],
-                 out_dir: Path) -> pd.DataFrame:
-    """``audio``: utt_id -> (waveform, sample rate). Returns the clip log."""
+def export_segments(key: pd.DataFrame, timings: pd.DataFrame,
+                    audio: dict[str, tuple[np.ndarray, int]], out_dir: Path) -> pd.DataFrame:
+    """``audio``: utt_id -> (waveform, sample rate). Returns the segment log."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     log = []
@@ -218,7 +166,7 @@ def export_clips(key: pd.DataFrame, timings: pd.DataFrame, audio: dict[str, tupl
             _write_wav(out_dir / f"{r.item}_context.wav", x[a:b], sr)
         log.append({"item": r.item, "context_start": None if win is None else win[0],
                     "context_end": None if win is None else win[1],
-                    "context_clip": win is not None})
+                    "context_segment": win is not None})
     return pd.DataFrame(log)
 
 
@@ -230,32 +178,22 @@ def read_wav_bytes(b: bytes) -> tuple[np.ndarray, int]:
 
 
 # ---------------------------------------------------------------------------
-# labels and kappa
+# categories
 # ---------------------------------------------------------------------------
-def read_answers(path: Path, items: pd.DataFrame) -> pd.Series:
-    df = pd.read_csv(path, dtype=str, keep_default_na=False)
-    opts = items.set_index("item").options.map(lambda s: [o.strip() for o in s.split("|")])
-    bad = [(r.item, r.answer) for r in df.itertuples()
-           if r.item not in opts.index or r.answer.strip() not in opts[r.item]]
-    if bad:
-        raise ValueError(f"{path}: {len(bad)} answers outside the item's closed set, e.g. {bad[:5]}")
-    if set(df.item) != set(items.item):
-        raise ValueError(f"{path}: item set differs from the item file")
-    return pd.Series(df.answer.str.strip().to_numpy(), index=df.item)
-
-
-def categorise(answers: pd.Series, key: pd.DataFrame) -> pd.Series:
-    """Option chosen -> category for the item's speaker (D1 rule: L = 0 speakers use the union
-    of the lacking L1s' predicted sets)."""
+def categorise(phones: pd.Series, key: pd.DataFrame) -> pd.Series:
+    """Recognised phone per item (empty: none aligned) -> category for the item's speaker
+    (D1 rule: L = 0 speakers use the union of the lacking L1s' predicted sets)."""
     subs = M.substitutions()
     k = key.set_index("item")
     out = {}
-    for item, a in answers.items():
+    for item, p in phones.items():
         r = k.loc[item]
-        if a in (OTHER, CANNOT):
-            out[item] = a
+        p = "" if pd.isna(p) else str(p).strip()
+        if p and hp.is_phone(p):
+            p = hp.canon(p)
+        if not p:
+            out[item] = DELETED
             continue
-        p = a.split(" (")[0]
         if p == r.phone:
             out[item] = "standard"
             continue
@@ -267,23 +205,3 @@ def categorise(answers: pd.Series, key: pd.DataFrame) -> pd.Series:
                                        for x, v in lm.items() if v == 1.0])
         out[item] = "predicted substitute" if p in pred else OTHER
     return pd.Series(out)
-
-
-def kappa(a: pd.Series, b: pd.Series, labels=None) -> float:
-    a, b = a.align(b, join="inner")
-    labels = sorted(set(a) | set(b)) if labels is None else labels
-    po = float((a == b).mean())
-    pe = sum(float((a == x).mean()) * float((b == x).mean()) for x in labels)
-    return (po - pe) / (1 - pe) if pe < 1 else float("nan")
-
-
-def kappa_report(a: pd.Series, b: pd.Series, key: pd.DataFrame) -> dict:
-    ca, cb = categorise(a, key), categorise(b, key)
-    real = key.set_index("item").filler == 0
-    a2, b2 = a.align(b, join="inner")
-    out = {"n_items": len(a2), "agreement_option": float((a2 == b2).mean()),
-           "kappa_option": kappa(a, b), "kappa_category": kappa(ca, cb, list(CATEGORIES)),
-           "kappa_category_error_items": kappa(ca[real[ca.index]], cb[real[cb.index]],
-                                               list(CATEGORIES))}
-    out["confusion_category"] = pd.crosstab(ca.rename("A"), cb.rename("B")).to_dict()
-    return out

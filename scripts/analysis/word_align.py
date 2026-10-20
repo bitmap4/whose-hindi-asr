@@ -1,4 +1,4 @@
-"""Word timings for the listening clips (O4) by CTC forced alignment. Ada GPU (or CPU) job.
+"""Word timings for the automatic phone check (W5) by CTC forced alignment. Ada GPU (or CPU) job.
 
 Model: facebook/mms-1b-all @ 3d33597e with the Hindi adapter (the decoding config of
 salproj.decode); its Hindi vocabulary is Devanagari characters with "|" as word delimiter.
@@ -8,7 +8,7 @@ gets no timing). Alignment: torchaudio.functional.forced_align on the log-softma
 frame = 20 ms. Fillers that the transcript does not contain are absorbed by blank frames, so
 the edges of words next to a filler are approximate.
 
-Usage: python scripts/analysis/listening_align.py --utts <csv with utt_id> --parquet-dir
+Usage: python scripts/analysis/word_align.py --utts <csv with utt_id> --parquet-dir
        data/lahaja/data --out <timings.csv> [--device cuda]
 Output: utt_id, word_index (index in the normalised verbatim word list), word, start, end (s).
 """
@@ -84,7 +84,7 @@ def main() -> None:
                   "end": round(v[1], 3)} for k, v in sorted(bounds.items())]
     a.out.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(a.out, index=False)
-    data.write_meta(a.out, script="scripts/analysis/listening_align.py", model=cfg["hf_id"],
+    data.write_meta(a.out, script="scripts/analysis/word_align.py", model=cfg["hf_id"],
                     revision=cfg["revision"], target_lang=lang, frame_s=FRAME_S,
                     n_utts=len(want), n_words=len(rows))
     print(f"wrote {a.out}: {len(rows)} word timings")

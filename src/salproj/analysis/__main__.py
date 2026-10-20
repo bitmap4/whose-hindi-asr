@@ -15,7 +15,7 @@ build        row tables, jobs.jsonl, rows_summary.csv, exclusions.csv, H2 tables
 collect      decisions and result tables -> --out (default results/analysis)
 descriptives O3 shares, confusions, s -> x, nukta check
 h3-tables    automatic H3 site tables (prereg §8, prereg/amendment-01.md)
-listen-sample | listen-clips | listen-kappa      (O4 listening study, docs/listening_protocol.md)
+check-sample | check-segments   automatic phone check (W5, docs/acoustic_check.md)
 """
 
 from __future__ import annotations
@@ -100,27 +100,19 @@ def main(argv=None) -> None:
     a.add_argument("--refs", type=Path, default=P.ROOT / "data/derived/lahaja_refs.parquet")
     a.add_argument("--out", type=Path, required=True)
 
-    a = sub.add_parser("listen-sample")
+    a = sub.add_parser("check-sample")
     _lock_args(a)
     a.add_argument("--run-dir", type=Path, required=True)
     a.add_argument("--out", type=Path, required=True)
     a.add_argument("--n", type=int, default=300)
     a.add_argument("--n-fillers", type=int, default=30)
-    a.add_argument("--listeners", nargs="+", default=["A", "B"])
     a.add_argument("--protocol-approved", action="store_true",
                    help="required with the registered decodes: the lead approved the protocol")
 
-    a = sub.add_parser("listen-clips")
+    a = sub.add_parser("check-segments")
     a.add_argument("--key", type=Path, required=True)
     a.add_argument("--timings", type=Path, required=True)
     a.add_argument("--parquet-dir", type=Path, required=True)
-    a.add_argument("--out", type=Path, required=True)
-
-    a = sub.add_parser("listen-kappa")
-    a.add_argument("--key", type=Path, required=True)
-    a.add_argument("--items", type=Path, required=True)
-    a.add_argument("--a", type=Path, required=True)
-    a.add_argument("--b", type=Path, required=True)
     a.add_argument("--out", type=Path, required=True)
 
     args = ap.parse_args(argv)
@@ -177,48 +169,34 @@ def main(argv=None) -> None:
         P.write_json(args.out / "h3_tables.json",
                      {"n_sites": len(st), "n_rows": len(rows)}, **prov)
 
-    elif args.cmd == "listen-sample":
+    elif args.cmd == "check-sample":
         prov = check(args)
         if not prov["simulated"] and not args.protocol_approved:
-            raise SystemExit("listening sample on the registered decodes needs "
-                             "--protocol-approved (lead approval of docs/listening_protocol.md)")
+            raise SystemExit("phone-check sample on the registered decodes needs "
+                             "--protocol-approved (lead approval of docs/acoustic_check.md)")
         from salproj.analysis import PRIMARY_SYSTEM
-        from salproj.analysis import listening as Ls
+        from salproj.analysis import phonecheck as Pc
 
-        key = Ls.sample(args.run_dir, args.n, args.n_fillers)
-        key = Ls.add_verbatim_index(key, args.decodes_dir, PRIMARY_SYSTEM)
-        items = Ls.blind_items(key)
+        key = Pc.sample(args.run_dir, args.n, args.n_fillers)
+        key = Pc.add_verbatim_index(key, args.decodes_dir, PRIMARY_SYSTEM)
         args.out.mkdir(parents=True, exist_ok=True)
-        P.write_csv(key, args.out / "listening_key.csv", **prov)
-        items.to_csv(args.out / "listening_items.csv", index=False)
-        key[["utt_id"]].drop_duplicates().to_csv(args.out / "listening_utts.csv", index=False)
-        Ls.label_sheets(items, args.out / "sheets", tuple(args.listeners))
+        P.write_csv(key, args.out / "check_key.csv", **prov)
+        key[["utt_id"]].drop_duplicates().to_csv(args.out / "check_utts.csv", index=False)
         summ = key.groupby(["stratum"]).agg(n=("item", "size"), quota=("quota", "first"),
                                             n_l1=("l1", "nunique")).reset_index()
-        P.write_csv(summ, args.out / "listening_strata.csv", **prov)
+        P.write_csv(summ, args.out / "check_strata.csv", **prov)
         print(summ.to_string())
-    elif args.cmd == "listen-clips":
+    elif args.cmd == "check-segments":
         from salproj import data
-        from salproj.analysis import listening as Ls
+        from salproj.analysis import phonecheck as Pc
 
         key = pd.read_csv(args.key, dtype={"speaker": str})
         tim = pd.read_csv(args.timings)
         audio = {u: (w, data.SAMPLE_RATE) for u, w in
                  data.iter_audio(args.parquet_dir, set(key.utt_id))}
-        log = Ls.export_clips(key, tim, audio, args.out)
-        log.to_csv(Path(args.out) / "clips_log.csv", index=False)
-        print(f"{len(log)} items, {int(log.context_clip.sum())} context clips")
-    elif args.cmd == "listen-kappa":
-        from salproj.analysis import listening as Ls
-
-        key = pd.read_csv(args.key, dtype={"speaker": str})
-        items = pd.read_csv(args.items, dtype=str, keep_default_na=False)
-        ra, rb = Ls.read_answers(args.a, items), Ls.read_answers(args.b, items)
-        rep = Ls.kappa_report(ra, rb, key)
-        P.write_json(args.out, rep)
-        print(json.dumps({k: v for k, v in rep.items() if not k.startswith("confusion")},
-                         indent=2))
-
+        log = Pc.export_segments(key, tim, audio, args.out)
+        log.to_csv(Path(args.out) / "segments_log.csv", index=False)
+        print(f"{len(log)} items, {int(log.context_segment.sum())} context segments")
 
 if __name__ == "__main__":
     main()
