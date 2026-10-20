@@ -13,7 +13,7 @@ Modules
                 H2 tables, the R job list and the row-count summary
 ``collect``     Holm, gate, robustness, specificity; result tables
 ``simulate``    fake decodes from the LAHAJA reference (validation only)
-``h3``          H3 site tables, annotation export/import, Cohen's kappa
+``h3``          H3 site tables and aligned words (automatic, exploratory)
 ``descriptives`` O3 tag shares, confusions, nukta check (exploratory)
 """
 

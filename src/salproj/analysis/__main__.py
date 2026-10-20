@@ -14,7 +14,7 @@ extract      one alignment pass -> <run>/passes/<pass>/
 build        row tables, jobs.jsonl, rows_summary.csv, exclusions.csv, H2 tables
 collect      decisions and result tables -> --out (default results/analysis)
 descriptives O3 shares, confusions, s -> x, nukta check
-h3-export | h3-kappa | h3-resolve | h3-tables   (prereg §8, up to the annotation)
+h3-tables    automatic H3 site tables (prereg §8, prereg/amendment-01.md)
 listen-sample | listen-clips | listen-kappa      (O4 listening study, docs/listening_protocol.md)
 """
 
@@ -95,30 +95,8 @@ def main(argv=None) -> None:
     a.add_argument("--run-dir", type=Path, required=True)
     a.add_argument("--out", type=Path, default=P.ROOT / "results" / "analysis")
 
-    a = sub.add_parser("h3-export")
-    a.add_argument("--items", type=Path, required=True)
-    a.add_argument("--out", type=Path, required=True)
-    a.add_argument("--annotators", nargs="+", default=["A", "B"])
-
-    a = sub.add_parser("h3-kappa")
-    a.add_argument("--items", type=Path, required=True)
-    a.add_argument("--a", type=Path, required=True)
-    a.add_argument("--b", type=Path, required=True)
-    a.add_argument("--out", type=Path, required=True)
-
-    a = sub.add_parser("h3-resolve")
-    a.add_argument("--items", type=Path, required=True)
-    a.add_argument("--a", type=Path, required=True)
-    a.add_argument("--b", type=Path, required=True)
-    a.add_argument("--resolved", type=Path, default=None)
-    a.add_argument("--out", type=Path, required=True)
-    a.add_argument("--pilot", action="store_true", help="also write the form-drop list")
-
     a = sub.add_parser("h3-tables")
     _lock_args(a)
-    a.add_argument("--labels", type=Path, required=True, help="final labels (h3-resolve)")
-    a.add_argument("--key", type=Path, required=True)
-    a.add_argument("--drop-forms", type=Path, default=None)
     a.add_argument("--refs", type=Path, default=P.ROOT / "data/derived/lahaja_refs.parquet")
     a.add_argument("--out", type=Path, required=True)
 
@@ -183,46 +161,21 @@ def main(argv=None) -> None:
         from salproj.analysis.descriptives import write_descriptives
 
         write_descriptives(args.run_dir, args.out, prov)
-    elif args.cmd == "h3-export":
-        from salproj.analysis.h3 import export
-
-        for p in export(args.items, args.out, tuple(args.annotators)):
-            print(p)
-    elif args.cmd in ("h3-kappa", "h3-resolve"):
-        from salproj.analysis import h3
-
-        items = pd.read_csv(args.items, dtype=str).item
-        la, lb = h3.read_labels(args.a, items), h3.read_labels(args.b, items)
-        args.out.mkdir(parents=True, exist_ok=True)
-        if args.cmd == "h3-kappa":
-            rep = h3.kappa_report(la, lb)
-            P.write_json(args.out / "kappa.json", rep)
-            h3.disagreements(la, lb, args.items).to_csv(args.out / "disagreements.csv",
-                                                       index=False)
-            print(json.dumps({k: v for k, v in rep.items() if k != "confusion"}, indent=2))
-        else:
-            final = h3.resolve(la, lb, args.resolved)
-            final.to_csv(args.out / "final_labels.csv", index_label="item")
-            if args.pilot:
-                h3.pilot_drop_forms(final, args.items).to_csv(args.out / "pilot_form_drop.csv",
-                                                             index=False)
-            print(final.value_counts().to_string())
     elif args.cmd == "h3-tables":
         prov = check(args)
         from salproj.analysis import h3
 
-        final = pd.read_csv(args.labels, dtype=str).set_index("item").label
-        drop = ()
-        if args.drop_forms:
-            d = pd.read_csv(args.drop_forms)
-            drop = tuple(d.loc[d["drop"].astype(bool), "form"])
-        a3 = h3.h3a_rows(final, args.key, drop)
-        b3 = h3.h3b_rows(a3, pd.read_parquet(args.refs), args.decodes_dir)
+        refs = pd.read_parquet(args.refs)
+        st = h3.sites(refs)
+        rows = h3.aligned_rows(st, refs, args.decodes_dir)
         args.out.mkdir(parents=True, exist_ok=True)
-        a3.to_parquet(args.out / "h3a_rows.parquet", index=False)
-        b3.to_parquet(args.out / "h3b_rows.parquet", index=False)
+        st.to_parquet(args.out / "h3_sites.parquet", index=False)
+        rows.to_parquet(args.out / "h3_rows.parquet", index=False)
+        P.write_csv(h3.summary(rows, ("source", "typology")), args.out / "h3_by_typology.csv",
+                    **prov)
+        P.write_csv(h3.summary(rows, ("source", "L1")), args.out / "h3_by_l1.csv", **prov)
         P.write_json(args.out / "h3_tables.json",
-                     {"n_h3a": len(a3), "n_h3b": len(b3), "dropped_forms": list(drop)}, **prov)
+                     {"n_sites": len(st), "n_rows": len(rows)}, **prov)
 
     elif args.cmd == "listen-sample":
         prov = check(args)

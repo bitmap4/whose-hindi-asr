@@ -1,8 +1,7 @@
-"""H3 annotation tooling and the decode simulator. Synthetic inputs only."""
+"""H3 site tables and the decode simulator. Synthetic inputs only."""
 
 import numpy as np
 import pandas as pd
-import pytest
 
 from salproj.analysis import h3
 from salproj.analysis import meta as M
@@ -15,50 +14,6 @@ def test_counterparts():
     assert cp[M.nfc("मेरा")] == {M.nfc("मेरी")}
     assert cp[M.nfc("की")] == {M.nfc("का"), M.nfc("के")}
     assert M.nfc("गई") in cp[M.nfc("गया")]  # गयी normalises to गई
-
-
-def test_kappa_values():
-    a = pd.Series(["standard", "non-standard", "standard", "cannot judge"], index=list("wxyz"))
-    assert h3.cohen_kappa(a, a) == pytest.approx(1.0)
-    b = pd.Series(["non-standard", "standard", "non-standard", "standard"], index=list("wxyz"))
-    assert h3.cohen_kappa(a, b) < 0
-    rep = h3.kappa_report(a, a)
-    assert rep["agreement"] == 1.0 and rep["n_items_2"] == 3
-
-
-def test_export_import_resolve(tmp_path):
-    items = pd.DataFrame({"item": ["m0", "m1", "m2"], "sentence": ["मेरा घर", "मेरी घर", "का"],
-                          "word_index": ["0", "0", "0"], "form": ["मेरा", "मेरी", "का"]})
-    ip = tmp_path / "items.csv"
-    items.to_csv(ip, index=False)
-    pa, pb = h3.export(ip, tmp_path / "ann")
-    da = pd.read_csv(pa, dtype=str, keep_default_na=False)
-    assert set(da.columns) == {"item", "sentence_marked", "form", "label", "note"}
-    assert "⟦मेरा⟧" in " ".join(da.sentence_marked)
-    da["label"] = da.item.map({"m0": "s", "m1": "n", "m2": "c"})
-    da.to_csv(pa, index=False)
-    db = da.copy()
-    db.loc[db.item == "m1", "label"] = "standard"
-    db.to_csv(pb, index=False)
-    la, lb = h3.read_labels(pa, items.item), h3.read_labels(pb, items.item)
-    dis = h3.disagreements(la, lb, ip)
-    assert list(dis.item) == ["m1"]
-    with pytest.raises(ValueError, match="resolution"):
-        h3.resolve(la, lb, None)
-    dis["resolved"] = "non-standard"
-    rp = tmp_path / "res.csv"
-    dis.to_csv(rp, index=False)
-    final = h3.resolve(la, lb, rp)
-    assert final["m1"] == "non-standard" and final["m2"] == "cannot judge"
-    drop = h3.pilot_drop_forms(final, ip).set_index("form")
-    assert bool(drop.at["का", "drop"]) and not bool(drop.at["मेरा", "drop"])
-
-
-def test_invalid_label_rejected(tmp_path):
-    p = tmp_path / "a.csv"
-    pd.DataFrame({"item": ["m0"], "label": ["maybe"]}).to_csv(p, index=False)
-    with pytest.raises(ValueError, match="invalid"):
-        h3.read_labels(p)
 
 
 def test_gender_typology():
@@ -92,7 +47,7 @@ def test_simulator_planted_vs_null_rates():
     assert abs(share("planted", tel, "tel") - share("null", tel, "tel")) < 0.15
 
 
-def test_h3b_rows_counterpart(tmp_path):
+def test_sites_and_aligned_rows(tmp_path):
     import gzip
     import json
 
@@ -100,18 +55,24 @@ def test_h3b_rows_counterpart(tmp_path):
 
     refs = pd.DataFrame({"row": [0, 1], "sp_id": ["1", "2"], "fname": ["a", "b"],
                          "duration": [1.0, 1.0], "verbatim": ["मेरा घर [uhh] बड़ा है", "वह गया"]})
+    spk = pd.DataFrame({"speaker_id": ["1", "2"], "l1_iso": ["asm", "hin"]})
+    st = h3.sites(refs, spk)
+    assert list(st.form) == [M.nfc("मेरा"), M.nfc("गया")]
+    assert list(st.typology) == ["none", "native"] and list(st.G) == [1, 0]
+    texts = {0: "मेरा घर बड़ा है", 1: "वह गई"}
     hyps = {0: "मेरी घर बड़ा है", 1: "वह"}
     for s in SYSTEMS:
         with gzip.GzipFile(tmp_path / f"{s}.jsonl.gz", "wb", mtime=0) as gz:
             for r in refs.itertuples():
                 rec = {"utt_id": f"sim{r.row:05d}", "speaker_id": r.sp_id, "duration": 1.0,
                        "scenario": "Read", "ref_verbatim": r.verbatim, "ref_normalized": "",
-                       "ref_text": "", "hyp": hyps[r.row]}
+                       "ref_text": texts[r.row], "hyp": hyps[r.row]}
                 gz.write((json.dumps(rec, ensure_ascii=False) + "\n").encode())
-    a3 = pd.DataFrame({"item": ["m0", "m1"], "speaker": ["1", "2"], "row": [0, 1],
-                       "word_index": [0, 1], "form": ["मेरा", "गया"], "nonstd": [1, 1],
-                       "L1": ["asm", "tel"], "G": [1, 1]})
-    b3 = h3.h3b_rows(a3, refs, tmp_path).set_index(["item", "system"])
-    assert b3.loc[("m0", "whisper-large-v3"), "r"] == 1
-    assert b3.loc[("m1", "whisper-large-v3"), "op"] == "D"
-    assert pd.isna(b3.loc[("m1", "whisper-large-v3"), "r"])
+    rows = h3.aligned_rows(st, refs, tmp_path).set_index(["site", "source"])
+    assert len(rows) == 2 * (len(SYSTEMS) + 1)
+    assert rows.loc[("s00000", "whisper-large-v3"), "cls"] == "counterpart"
+    assert rows.loc[("s00001", "whisper-large-v3"), "cls"] == "deleted"
+    assert rows.loc[("s00000", h3.TEXT_SOURCE), "cls"] == "same"
+    assert rows.loc[("s00001", h3.TEXT_SOURCE), "cls"] == "counterpart"
+    summ = h3.summary(rows.reset_index()).set_index(["source", "typology"])
+    assert summ.loc[("whisper-large-v3", "none"), "share_counterpart"] == 1.0

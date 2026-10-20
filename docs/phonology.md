@@ -185,7 +185,7 @@ Notes: Sindhi is coded from the transcribed passage (native words vowel-final; f
 - `scripts/phonology/power_p1.R` (Ada, `ada_power.sbatch`, R env `scripts/phonology/ada_salr.yml`): simulation of the P1 test; `power_summary.py` writes `prereg/power.csv`. Spec and results: prereg §6.3.
 - Power at OR = 2 (α = 0.05/6, 200 simulations each): VLEN 0.92, CORONAL_NE 0.64, BREATHY 0.56, SIB_SH 0.495, SCHWA_FINAL 0.475 (rerun after the Odia tie; 0.56 before), FLAP 0.285. Null rejection (100 each): 0–2 % at α/6, 2–8 % at 0.05. Raw per-simulation files are on Ada (`~/sal-project/w2/results/power/`; round-1 SCHWA_FINAL files in `results/power_r1_superseded/`); `results/power/` is git-ignored.
 - `scripts/phonology/word_freq.py` (Ada, `ada_word_freq.sbatch`): counts every normalised LAHAJA `text` type in hiwiki-20261001 → `prereg/word_freq.csv`.
-- `scripts/phonology/h3_sample_sites.py`: H3 site sample (reference-only; prereg §8).
+- H3 sites: every closed-list site, found by `salproj.analysis.h3.sites` (reference-only; prereg §8 and `prereg/amendment-01.md`). There is no sample and no annotation; the former sampler `scripts/phonology/h3_sample_sites.py` was removed.
 
 ## 11. Exploratory (literature) predictions, not confirmatory
 
