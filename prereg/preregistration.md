@@ -1,5 +1,7 @@
 # Pre-registration: L1 phonological transfer in Hindi ASR errors (LAHAJA)
 
+> **Amended 2026-10-20: `prereg/amendment-01.md` (zero-labelling design).** No human labels anything. H3 (§2, §8) is now exploratory and automatic; the listening check is an automatic phone check (§12). This file is the current text; the original is at the tag `prereg-v1`.
+
 - Status: revised draft after two adversarial reviews (`reviews/prereg_review.md` and `reviews/prereg_proposed_changes.md`, commit `24c0cd3`; `reviews/prereg_review_round2.md`, commit `117d550`) and the lead's decisions. Frozen by the git tag `prereg-v1` (set by the lead). Changes after the tag go to §14 with date and reason.
 - Written: 2026-10-17; revised 2026-10-18 and 2026-10-19, by W2. Code and data: `src/salproj/phonology.py`, `scripts/phonology/`, `prereg/*`, `docs/phonology.md`. Outcome code (W3): `src/salproj/{align,outcomes}.py` at `ee528a6`, `e538e57`, `6cca540` (`docs/pipeline.md` §4a).
 - Blindness: predictions come only from phoneme inventories (PHOIBLE 2.0; Ghai 1980 for Dogri) and primary descriptions read by W2 (pages in `prereg/overrides.csv`, `prereg/schwa_coding.csv`). W2 did not open any decode, score or error statistic. Other inputs: `results/speakers.csv` (metadata), the LAHAJA reference columns `text`, `normalized`, `verbatim` (pooled `text`/`verbatim` table; reference-only power simulation; H3 site sample), and the Hindi Wikipedia dump (word frequencies).
@@ -18,7 +20,7 @@
 - **H1 (transfer, omnibus).** Inside misrecognised words, errors fall on Hindi target phones of the K confirmatory contrasts that the speaker's L1 lacks (as coded in §4) more often than expected from the phone, its position and the speaker's L1. Test: model O1 (§5.3). H1 is supported iff β_X > 0 with one-sided LRT p < 0.05 **and** L1-profile permutation p < 0.05.
 - **H1 per contrast (atlas and decision gate).** For each confirmatory contrast c (§3), model P1 (§5.2). Contrast c is supported iff β3 > 0 with Holm-adjusted one-sided p < 0.05 over the K confirmatory contrasts (LRT p; p_perm when the model reaches level 5, §5.2). **Gate: transfer-rule augmentation iff at least 2 of the K = 3 contrasts count as supported, where CORONAL_NE counts only if it is supported and also "specific" (§5.6)** (justification in §6.3; R2-6).
 - **H2 (distance).** Across the 18 non-native L1s, L1–Hindi phonological distance d predicts the L1's error rate better than language family or region (§7).
-- **H3 (gender agreement).** Speakers whose L1 has no arbitrary grammatical gender on inanimate nouns produce more non-standard Hindi agreement (H3a); an ASR system with a stronger language model changes a larger share of non-standard forms to their standard counterpart (H3b) (§8).
+- **H3 (gender agreement; exploratory since amendment 01).** At automatically found agreement sites, compare per L1 group how often each ASR system, and the `text` reference, gives the `verbatim` form or its gender counterpart (§8). No confirmatory claim.
 
 ## 3. Contrasts
 
@@ -256,15 +258,16 @@ Levels: "level 4" = no T slope by speaker; "level 5" = no T slope by L1 (§5.5 s
 - Robustness: without Bodo (d = 1.00, far from the next L1); Spearman ρ between d and the L1 error rate; speaker-level LMM `lmer(y_s ~ d + read_share + age_group + gender + (1 | L1), REML = FALSE)` with LRT for d; without Urdu; `d_contrast_graded_tested` (K = 3 contrasts); `d_jaccard_inventory` and `d_feature_hindi_to_l1`; mechanical d; Hindi-L1 speakers added with a `native` indicator in every model.
 - Directional predictions (d, highest first): Bodo 1.00 > Assamese 0.61 > Tamil, Konkani 0.50 > Odia 0.42 > Maithili 0.40 > Kashmiri, Marathi 0.33 > Gujarati 0.30 > Nepali 0.29 > Kannada 0.25 > Bengali 0.23 > Malayalam 0.21 > Telugu 0.20 > Punjabi, Sindhi, Dogri 0.17 > Urdu 0.00. Directional claims: the d slope is positive; Tamil is predicted above Kannada, Malayalam and Telugu. The proposal's "explains the Kannada and Malayalam result" is not a test (F-m5).
 
-## 8. H3: gender agreement
+## 8. H3: gender agreement (exploratory, automatic; amendment 01)
 
 - Groups: G′ = L1s without arbitrary grammatical gender on inanimate nouns: Assamese, Bengali, Odia, Bodo (no gender) and Tamil, Telugu, Kannada, Malayalam (semantic gender only). Nepali and Maithili join G′ only if a cited grammar (page) shows no agreement for inanimate nouns; W2 read none before the tag, so they stay in the comparison group. Comparison: the other non-native L1s. Secondary: three levels (none / semantic / grammatical), ordinal (F-M10).
 - Sites: words of the `verbatim` reference (tags removed, then `normalize_orthographic(·, nukta="keep", digits="words")`) in this closed list (masc. -ā / masc. obl. or pl. -e / fem. -ī): मेरा मेरे मेरी, तेरा तेरे तेरी, हमारा हमारे हमारी, तुम्हारा तुम्हारे तुम्हारी, अपना अपने अपनी, उसका उसके उसकी, इसका इसके इसकी, उनका उनके उनकी, इनका इनके इनकी, किसका किसके किसकी, का के की, था थे थी, रहा रहे रही, गया गए गई (गये गयी), हुआ हुए हुई, सकता सकते सकती, वाला वाले वाली, लगा लगे लगी. The gender counterpart of an -ā/-e form is the -ī form; of an -ī form, the -ā and -e forms.
-- Sampling: `scripts/phonology/h3_sample_sites.py` (committed before annotation, seed 2026): speakers in sorted id order; per speaker the sites are shuffled with a generator seeded 2026 + the speaker's position; at most 5 के are taken in shuffled order, then the sample is filled to at most 25 sites in shuffled order. Pilot: 100 sites drawn uniformly (seed 2026) from all non-native sites; a form with > 50 % "cannot judge" in the pilot is dropped from the list before the main annotation. At `50cf5ff`: 9,665 non-native sites; main sample 2,917 (602 के).
-- Annotation: two annotators label each site standard / non-standard / cannot judge from the `verbatim` sentence only, blind to L1, speaker and ASR output (the item files carry only an item id, the sentence, the word index and the form); Cohen's κ reported; disagreements resolved by discussion; "cannot judge" dropped.
-- **H3a:** `glmer(nonstd ~ G + (1 | speaker) + (1 | L1) + (1 | form), family = binomial)`, non-native speakers. Supported iff the G coefficient > 0, one-sided LRT p < 0.05.
-- **H3b:** non-standard sites with an aligned hypothesis word: `verbatim` (tags removed) and hypothesis, both `normalize_orthographic(·, nukta="keep", digits="words")`, aligned with `align` defaults. r = 1 iff the hypothesis word is the gender counterpart. `glmer(r ~ system + (1 | site) + (1 | speaker), family = binomial)` with system = `whisper-large-v3` vs `indicconformer-600m-ctc`. Supported iff the Whisper coefficient > 0, one-sided LRT p < 0.05 (a decoder with a stronger language model repairs more). It fails if the two systems repair equally often or the CTC system repairs more. Reported, not tested: repair share per system with 95 % CI; the counterpart rate at standard sites; the counterpart rate at non-agreement word-final aː/iː sites (acoustic baseline).
-- **H3 supported** iff H3a and H3b are both supported. H3 is not in the Holm family of H1.
+- Sites (amendment 01): every site of every speaker; no sample and no pilot. Hindi-L1 speakers are a baseline group. Code: `salproj.analysis.h3` (`python -m salproj.analysis h3-tables`).
+- No human judgement (amendment 01). Nobody labels a site as standard or non-standard.
+- Sources: the `text` reference and the hypotheses of the four ASR systems. Each is normalised with `normalize_orthographic(·, nukta="keep", digits="words")` and aligned to the normalised `verbatim` words (tags removed) with `align` defaults. The word aligned to the site (op C or S) is classed as `same` (the site form), `counterpart` (its gender counterpart), `other` (another word) or `deleted` (op D or no aligned word).
+- Reported (exploratory, no success criterion): the share of each class with a 95 % CI (Wilson) per source × L1 group (G′ none, G′ semantic, grammatical, Hindi-L1) and per source × L1. Exploratory model: `glmer(counterpart ~ G * system + (1 | speaker) + (1 | form), family = binomial)` with system = `whisper-large-v3` vs `indicconformer-600m-ctc`, non-native speakers; estimates with 95 % CI, no test decides anything. Also reported: the counterpart rate at non-agreement word-final aː/iː sites (acoustic baseline).
+- Limitation: whether a site form is standard Hindi is not judged. The `verbatim` form is taken as what the speaker said, but LAHAJA's transcribers may have normalised non-standard agreement in `verbatim`, and more so in `text`. A counterpart in an ASR output is a change of form, not proven repair. The `text` counterpart rate measures transcriber normalisation, not speaker production.
+- H3 is not in the Holm family of H1.
 
 ## 9. Exclusions (fixed now; counts reported)
 
@@ -305,6 +308,8 @@ Levels: "level 4" = no T slope by speaker; "level 5" = no T slope by L1 (§5.5 s
 - SCHWA_FINAL (s1, §5.2.1), SIB_SH and FLAP (P1), with the same reporting as the confirmatory contrasts.
 - Loan contrasts Z and F (English-glossed tokens excluded; targets from the un-stripped reference; scored only for systems whose pooled hypothesis nukta count is ≥ 0.5 × the pooled reference count, computed once); NASAL_LEX; SIB_S (Bengali s → ʃ); ASP (Tamil); VOICING; V_B; Assamese s → x.
 - Per-L1 β3 estimates (atlas), including DENT_RETRO and AFFRIC separately.
+- H3 (§8), exploratory since amendment 01.
+- Automatic phone check (amendment 01; protocol `docs/acoustic_check.md`): on 300 stratified error tokens of the confirmatory contrasts plus 30 fillers, a pretrained phone recogniser (`facebook/wav2vec2-xlsr-53-espeak-cv-ft`; Allosaurus as sensitivity) with forced alignment, and automatic acoustic measures (BREATHY: release interval and H1–H2; CORONAL_NE: F3 lowering, VOT, affricate closure; VLEN: vowel duration and F1/F2). Category shares and measure distributions per contrast and L group. Validation and robustness only; no human labels and no κ.
 - O3 decomposition from `salproj.tagger` with `predicted_pairs=frozenset()` (primary for every statement about level shares and how much of an L1 group's WER gap each level explains). The default run (predicted pairs exempt from the edit cap) is sensitivity: with it, the predicted error types become "phonological" more easily, and L_s = 1 speakers are expected to make them, so a larger phonological share would partly restate H1.
 
 ## 13. Review findings → resolution
@@ -343,7 +348,9 @@ Round 2 (`reviews/prereg_review_round2.md`):
 
 ## 14. Deviations
 
-None yet. Any change after `prereg-v1` is listed here with date, reason and effect.
+Any change after `prereg-v1` is listed here with date, reason and effect.
+
+- 2026-10-20, amendment 01 (`prereg/amendment-01.md`): zero-labelling design. Reason: no human annotation resources. Effect: H3 sites are all sites, unlabelled, and H3 is exploratory (§2, §8); the listening check becomes an automatic phone check (§12). H1, H2, the gate and the Holm family do not change. No decode or error statistic existed when it was made.
 
 ## References
 
