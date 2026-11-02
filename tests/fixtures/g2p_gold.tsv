@@ -1,0 +1,429 @@
+# G2P gold set. Source: English Wiktionary (Hindi section, phonemic IPA),
+# fetched 2026-10-17; revision id in each URL. Built by build_g2p_gold.py.
+word	category	split	phones	wiktionary_ipa	source
+कमला	schwa	test	k ə m l aː	/kəm.lɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%AE%E0%A4%B2%E0%A4%BE&oldid=91312962
+समझना	schwa	dev	s ə m ə dʒʱ n aː	/sə.məd͡ʒʱ.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%AE%E0%A4%9D%E0%A4%A8%E0%A4%BE&oldid=83382732
+बचपन	schwa	dev	b ə tʃ p ə n	/bət͡ʃ.pən/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%9A%E0%A4%AA%E0%A4%A8&oldid=87512729
+अदरक	schwa	test	ə d̪ r ə k	/əd̪.ɾək/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%A6%E0%A4%B0%E0%A4%95&oldid=92922095
+सड़क	schwa	test	s ə ɽ ə k	/sə.ɽək/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%A1%E0%A4%BC%E0%A4%95&oldid=91604352
+जनता	schwa	dev	dʒ ə n t̪ aː	/d͡ʒən.t̪ɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%A8%E0%A4%A4%E0%A4%BE&oldid=91921439
+करना	schwa	dev	k ə r n aː	/kəɾ.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE&oldid=91712806
+पढ़ना	schwa	test	p ə ɽʱ n aː	/pəɽʱ.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%A2%E0%A4%BC%E0%A4%A8%E0%A4%BE&oldid=87169037
+लड़का	schwa	test	l ə ɽ k aː	/ləɽ.kɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B2%E0%A4%A1%E0%A4%BC%E0%A4%95%E0%A4%BE&oldid=92286180
+लड़की	schwa	dev	l ə ɽ k iː	/ləɽ.kiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B2%E0%A4%A1%E0%A4%BC%E0%A4%95%E0%A5%80&oldid=91374433
+बहन	schwa	test	b ə ɦ ə n	/bə.ɦən/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%B9%E0%A4%A8&oldid=91375126
+कलम	schwa	test	k ə l ə m	/kə.ləm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%B2%E0%A4%AE&oldid=91920427
+गरम	schwa	test	ɡ ə r ə m	/ɡə.ɾəm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%B0%E0%A4%AE&oldid=90341718
+सरकार	schwa	test	s ə r k aː r	/səɾ.kɑːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0&oldid=92463590
+अमरूद	schwa	test	ə m r uː d̪	/əm.ɾuːd̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%AE%E0%A4%B0%E0%A5%82%E0%A4%A6&oldid=87516711
+मटर	schwa	dev	m ə ʈ ə r	/mə.ʈəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%9F%E0%A4%B0&oldid=92278368
+दरवाज़ा	schwa	dev	d̪ ə r ʋ aː z aː | d̪ ə r ʋ aː dʒ aː	/d̪əɾ.ʋɑː.zɑː/ /d̪əɾ.ʋɑː.d͡ʒɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A4%B0%E0%A4%B5%E0%A4%BE%E0%A4%9C%E0%A4%BC%E0%A4%BE&oldid=89761505
+तरह	schwa	dev	t̪ ə r ə ɦ	/t̪ə.ɾəɦ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A4%E0%A4%B0%E0%A4%B9&oldid=87511808
+बरतन	schwa	dev	b ə r t̪ ə n	/bəɾ.t̪ən/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%B0%E0%A4%A4%E0%A4%A8&oldid=87520748
+पहनना	schwa	test	p ə ɦ ə n n aː	/pə.ɦən.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%B9%E0%A4%A8%E0%A4%A8%E0%A4%BE&oldid=89395575
+सुनता	schwa	dev	s ʊ n t̪ aː	/sʊn.t̪ɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%81%E0%A4%A8%E0%A4%A4%E0%A4%BE&oldid=87526162
+सपना	schwa	test	s ə p n aː	/səp.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%AA%E0%A4%A8%E0%A4%BE&oldid=91727650
+अपना	schwa	test	ə p n aː	/əp.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A4%BE&oldid=90457232
+उतरना	schwa	test	ʊ t̪ ə r n aː	/ʊ.t̪əɾ.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%89%E0%A4%A4%E0%A4%B0%E0%A4%A8%E0%A4%BE&oldid=88264679
+निकलना	schwa	test	n ɪ k ə l n aː	/nɪ.kəl.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A8%E0%A4%BF%E0%A4%95%E0%A4%B2%E0%A4%A8%E0%A4%BE&oldid=92957797
+चमकना	schwa	dev	tʃ ə m ə k n aː	/t͡ʃə.mək.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%AE%E0%A4%95%E0%A4%A8%E0%A4%BE&oldid=92159239
+बदलना	schwa	test	b ə d̪ ə l n aː	/bə.d̪əl.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%A6%E0%A4%B2%E0%A4%A8%E0%A4%BE&oldid=92957802
+पलटना	schwa	dev	p ə l ə ʈ n aː	/pə.ləʈ.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%B2%E0%A4%9F%E0%A4%A8%E0%A4%BE&oldid=89396348
+समझदार	schwa	dev	s ə m ə dʒʱ d̪ aː r	/sə.məd͡ʒʱ.d̪ɑːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%AE%E0%A4%9D%E0%A4%A6%E0%A4%BE%E0%A4%B0&oldid=72863006
+हरकत	schwa	dev	ɦ ə r k ə t̪	/ɦəɾ.kət̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%B0%E0%A4%95%E0%A4%A4&oldid=92178706
+बरसात	schwa	dev	b ə r s aː t̪	/bəɾ.sɑːt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%B0%E0%A4%B8%E0%A4%BE%E0%A4%A4&oldid=91371056
+किसान	schwa	test	k ɪ s aː n	/kɪ.sɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%BF%E0%A4%B8%E0%A4%BE%E0%A4%A8&oldid=89579635
+मज़दूर	schwa	dev	m ə z d̪ uː r | m ə dʒ d̪ uː r	/məz.d̪uːɾ/ /məd͡ʒ.d̪uːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%9C%E0%A4%BC%E0%A4%A6%E0%A5%82%E0%A4%B0&oldid=93594713
+कमरा	schwa	test	k ə m r aː	/kəm.ɾɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%AE%E0%A4%B0%E0%A4%BE&oldid=89133245
+बकरी	schwa	dev	b ə k r iː	/bək.ɾiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%95%E0%A4%B0%E0%A5%80&oldid=87513090
+गलती	schwa	test	ɡ ə l t̪ iː	/ɡəl.t̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%B2%E0%A4%A4%E0%A5%80&oldid=87511512
+मछली	schwa	test	m ə tʃʰ l iː	/mət͡ʃʰ.liː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%9B%E0%A4%B2%E0%A5%80&oldid=92286264
+समय	schwa	test	s ə m ə j | s ə m ɛː | s ə m eː	/sə.məj/ /sə.mɛː/ /sə.meː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%AE%E0%A4%AF&oldid=91926029
+नमक	schwa	dev	n ə m ə k	/nə.mək/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A8%E0%A4%AE%E0%A4%95&oldid=90049056
+घर	schwa	test	ɡʱ ə r	/ɡʱəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%98%E0%A4%B0&oldid=90910492
+दिन	schwa	test	d̪ ɪ n	/d̪ɪn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A4%BF%E0%A4%A8&oldid=92038535
+रात	schwa	test	r aː t̪	/ɾɑːt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%BE%E0%A4%A4&oldid=91483650
+कल	schwa	test	k ə l	/kəl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%B2&oldid=93573539
+आज	schwa	test	aː dʒ	/ɑːd͡ʒ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%86%E0%A4%9C&oldid=91919610
+जब	schwa	dev	dʒ ə b	/d͡ʒəb/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%AC&oldid=80188980
+सब	schwa	test	s ə b	/səb/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%AC&oldid=92778026
+मन	schwa	dev	m ə n	/mən/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%A8&oldid=92463408
+वचन	schwa	test	ʋ ə tʃ ə n	/ʋə.t͡ʃən/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A4%9A%E0%A4%A8&oldid=92051464
+नज़र	schwa	dev	n ə z ə r | n ə dʒ ə r	/nə.zəɾ/ /nə.d͡ʒəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A8%E0%A4%9C%E0%A4%BC%E0%A4%B0&oldid=90314669
+असर	schwa	dev	ə s ə r	/ə.səɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%B8%E0%A4%B0&oldid=93600287
+अगर	schwa	test	ə ɡ ə r	/ə.ɡəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%97%E0%A4%B0&oldid=93481807
+मगर	schwa	dev	m ə ɡ ə r	/mə.ɡəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%97%E0%A4%B0&oldid=89884598
+डर	schwa	dev	ɖ ə r	/ɖəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A1%E0%A4%B0&oldid=91735440
+पल	schwa	test	p ə l	/pəl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%B2&oldid=91922800
+फल	schwa	test	pʰ ə l	/pʰəl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AB%E0%A4%B2&oldid=92361862
+जल	schwa	test	dʒ ə l	/d͡ʒəl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%B2&oldid=92462796
+हल	schwa	test	ɦ ə l	/ɦəl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%B2&oldid=93318112
+चलना	schwa	test	tʃ ə l n aː	/t͡ʃəl.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%B2%E0%A4%A8%E0%A4%BE&oldid=92957826
+पकड़ना	schwa	dev	p ə k ə ɽ n aː	/pə.kəɽ.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A4%A8%E0%A4%BE&oldid=92196606
+झगड़ा	schwa	dev	dʒʱ ə ɡ ɽ aː	/d͡ʒʱəɡ.ɽɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9D%E0%A4%97%E0%A4%A1%E0%A4%BC%E0%A4%BE&oldid=91445280
+रगड़ना	schwa	test	r ə ɡ ə ɽ n aː	/ɾə.ɡəɽ.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%97%E0%A4%A1%E0%A4%BC%E0%A4%A8%E0%A4%BE&oldid=91404361
+बिजली	schwa	test	b ɪ dʒ l iː	/bɪd͡ʒ.liː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%BF%E0%A4%9C%E0%A4%B2%E0%A5%80&oldid=92962304
+कटहल	schwa	dev	k ə ʈʰ ə l | k ə ʈ ɦ ə l	/kə.ʈʰəl/ /kəʈ.ɦəl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%9F%E0%A4%B9%E0%A4%B2&oldid=88198306
+महल	schwa	dev	m ə ɦ ə l	/mə.ɦəl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%B9%E0%A4%B2&oldid=87510019
+पलक	schwa	test	p ə l ə k	/pə.lək/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%B2%E0%A4%95&oldid=87507861
+झलक	schwa	dev	dʒʱ ə l ə k	/d͡ʒʱə.lək/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9D%E0%A4%B2%E0%A4%95&oldid=89007692
+चमक	schwa	dev	tʃ ə m ə k	/t͡ʃə.mək/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%AE%E0%A4%95&oldid=87511661
+हलचल	schwa	test	ɦ ə l tʃ ə l	/ɦəl.t͡ʃəl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%B2%E0%A4%9A%E0%A4%B2&oldid=87517668
+सरल	schwa	test	s ə r ə l	/sə.ɾəl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%B0%E0%A4%B2&oldid=91926089
+कठिन	schwa	test	k ə ʈʰ ɪ n	/kə.ʈʰɪn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%A0%E0%A4%BF%E0%A4%A8&oldid=91768698
+अचानक	schwa	dev	ə tʃ aː n ə k	/ə.t͡ʃɑː.nək/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%9A%E0%A4%BE%E0%A4%A8%E0%A4%95&oldid=89280113
+लगभग	schwa	test	l ə ɡ bʱ ə ɡ	/ləɡ.bʱəɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B2%E0%A4%97%E0%A4%AD%E0%A4%97&oldid=88540979
+तरबूज़	schwa	test	t̪ ə r b uː z | t̪ ə r b uː dʒ	/t̪əɾ.buːz/ /t̪əɾ.buːd͡ʒ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A4%E0%A4%B0%E0%A4%AC%E0%A5%82%E0%A4%9C%E0%A4%BC&oldid=89109199
+सरसों	schwa	dev	s ə r s õː	/səɾ.sõː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%B0%E0%A4%B8%E0%A5%8B%E0%A4%82&oldid=87516769
+बरगद	schwa	test	b ə r ɡ ə d̪	/bəɾ.ɡəd̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%B0%E0%A4%97%E0%A4%A6&oldid=87854367
+अजगर	schwa	dev	ə dʒ ɡ ə r	/əd͡ʒ.ɡəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%9C%E0%A4%97%E0%A4%B0&oldid=92443145
+बादल	schwa	dev	b aː d̪ ə l	/bɑː.d̪əl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%BE%E0%A4%A6%E0%A4%B2&oldid=92457100
+पागल	schwa	test	p aː ɡ ə l	/pɑː.ɡəl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%BE%E0%A4%97%E0%A4%B2&oldid=91922836
+जंगल	schwa	test	dʒ ə ŋ ɡ ə l	/d͡ʒəŋ.ɡəl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%82%E0%A4%97%E0%A4%B2&oldid=92464255
+मंगल	schwa	test	m ə ŋ ɡ ə l	/məŋ.ɡəl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%82%E0%A4%97%E0%A4%B2&oldid=92127366
+सत्य	cluster_final	test	s ə t̪ j ə | s ə t̪ j	/sət̪.jᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%A4%E0%A5%8D%E0%A4%AF&oldid=92462918
+मित्र	cluster_final	dev	m ɪ t̪ r ə | m ɪ t̪ r | m ɪ t̪ ə r	/mɪt̪.ɾᵊ/ /mɪ.t̪əɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=93480571
+शुक्र	cluster_final	test	ʃ ʊ k r ə | ʃ ʊ k r	/ʃʊk.ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B6%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%B0&oldid=93600240
+धर्म	cluster_final	dev	d̪ʱ ə r m	/d̪ʱəɾm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A7%E0%A4%B0%E0%A5%8D%E0%A4%AE&oldid=92541948
+कर्म	cluster_final	test	k ə r m	/kəɾm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%AE&oldid=91927378
+पत्र	cluster_final	dev	p ə t̪ r ə | p ə t̪ r	/pət̪.ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=91922698
+मंत्र	cluster_final	test	m ə n t̪ r ə | m ə n t̪ r | m ə n t̪ ə r	/mən.t̪ɾᵊ/ /mən.t̪əɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=92948551
+यंत्र	cluster_final	test	j ə n t̪ r ə | j ə n t̪ r	/jən.t̪ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AF%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=92127150
+शब्द	cluster_final	dev	ʃ ə b d̪	/ʃəbd̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B6%E0%A4%AC%E0%A5%8D%E0%A4%A6&oldid=92811052
+स्वप्न	cluster_final	test	s ʋ ə p ə n | s ʋ ə p n ə | s ʋ ə p n	/sʋə.pən/ /sʋəp.nᵊ/ /sʋəpn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%AA%E0%A5%8D%E0%A4%A8&oldid=91926491
+वस्त्र	cluster_final	dev	ʋ ə s t̪ r ə | ʋ ə s t̪ r	/ʋəs.t̪ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=91925043
+शस्त्र	cluster_final	test	ʃ ə s t̪ r ə | ʃ ə s t̪ r	/ʃəs.t̪ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=92462941
+अस्त्र	cluster_final	dev	ə s t̪ r ə | ə s t̪ r	/əs.t̪ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=91919537
+चित्र	cluster_final	dev	tʃ ɪ t̪ r ə | tʃ ɪ t̪ r	/t͡ʃɪt̪.ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=93378681
+पुत्र	cluster_final	test	p ʊ t̪ r ə | p ʊ t̪ r	/pʊt̪.ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%81%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=91932923
+क्षेत्र	cluster_final	dev	k ʃ eː t̪ r ə | k ʃ eː t̪ r	/kʂeːt̪.ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A5%87%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=91920873
+राष्ट्र	cluster_final	test	r aː ʃ ʈ r ə | r aː ʃ ʈ r	/ɾɑːʂ.ʈɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0&oldid=92381437
+अर्थ	cluster_final	test	ə r t̪ʰ	/əɾt̪ʰ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%A5&oldid=92377101
+स्वर्ग	cluster_final	test	s ʋ ə r ɡ	/sʋəɾɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%97&oldid=92292868
+मार्ग	cluster_final	test	m aː r ɡ	/mɑːɾɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97&oldid=92295930
+वर्ष	cluster_final	dev	ʋ ə r ʃ	/ʋəɾʂ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7&oldid=92159320
+हर्ष	cluster_final	test	ɦ ə r ʃ	/ɦəɾʂ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%B0%E0%A5%8D%E0%A4%B7&oldid=91926584
+दुर्ग	cluster_final	test	d̪ ʊ r ɡ	/d̪ʊɾɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%81%E0%A4%B0%E0%A5%8D%E0%A4%97&oldid=91922096
+गर्व	cluster_final	dev	ɡ ə r ʋ	/ɡəɾʋ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%B0%E0%A5%8D%E0%A4%B5&oldid=91921008
+पर्व	cluster_final	dev	p ə r ʋ	/pəɾʋ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%B5&oldid=87515379
+सर्व	cluster_final	dev	s ə r ʋ	/səɾʋ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%B5&oldid=93453317
+पूर्व	cluster_final	test	p uː r ʋ	/puːɾʋ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%B5&oldid=93162918
+अंत	cluster_final	dev	ə n t̪	/ənt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%82%E0%A4%A4&oldid=91751410
+संत	cluster_final	dev	s ə n t̪	/sənt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%82%E0%A4%A4&oldid=93604476
+पंथ	cluster_final	test	p ə n t̪ʰ	/pənt̪ʰ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%82%E0%A4%A5&oldid=92702723
+ग्रंथ	cluster_final	dev	ɡ r ə n t̪ʰ	/ɡɾənt̪ʰ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%82%E0%A4%A5&oldid=88531498
+बंद	cluster_final	test	b ə n d̪	/bənd̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%82%E0%A4%A6&oldid=87512922
+रंग	cluster_final	dev	r ə ŋ ɡ	/ɾəŋɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%82%E0%A4%97&oldid=89385198
+अंग	cluster_final	test	ə ŋ ɡ	/əŋɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%82%E0%A4%97&oldid=88531612
+क्या	conjunct	dev	k j aː	/kjɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE&oldid=90750133
+प्यार	conjunct	dev	p j aː r	/pjɑːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B0&oldid=91482212
+स्कूल	conjunct	test	s k uː l	/skuːl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%82%E0%A4%B2&oldid=90069699
+स्त्री	conjunct	dev	s t̪ r iː	/st̪ɾiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80&oldid=92761317
+प्रकाश	conjunct	test	p r ə k aː ʃ	/pɾə.kɑːʃ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B6&oldid=91923131
+क्षमा	conjunct	test	k ʃ ə m aː	/kʂə.mɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%AE%E0%A4%BE&oldid=92196514
+ज्ञान	conjunct	dev	ɡ j aː n	/d͡ʒɲɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8&oldid=92462914
+द्वार	conjunct	test	d̪ ʋ aː r	/d̪ʋɑːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B0&oldid=91922240
+त्याग	conjunct	test	t̪ j aː ɡ	/t̪jɑːɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%97&oldid=91921872
+उद्योग	conjunct	test	ʊ d̪ j oː ɡ	/ʊd̪.joːɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%89%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%97&oldid=91920010
+विद्यालय	conjunct	dev	ʋ ɪ d̪ j aː l ə j	/ʋɪd̪.jɑː.ləj/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B2%E0%A4%AF&oldid=92465399
+शिक्षा	conjunct	test	ʃ ɪ k ʃ aː	/ʃɪk.ʂɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE&oldid=91932767
+परीक्षा	conjunct	test	p ə r iː k ʃ aː	/pə.ɾiːk.ʂɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE&oldid=93504667
+मुख्य	conjunct	test	m ʊ kʰ j ə	/mʊkʰ.jə/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A5%8D%E0%A4%AF&oldid=91924178
+संस्कृत	conjunct	dev	s ə n s k r ɪ t̪	/sən.skɾɪt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%83%E0%A4%A4&oldid=92130010
+अक्षर	conjunct	test	ə k ʃ ə r	/ək.ʂəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%B0&oldid=93357190
+प्रेम	conjunct	test	p r eː m	/pɾeːm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%AE&oldid=92463343
+प्रश्न	conjunct	test	p r ə ʃ n ə | p r ə ʃ n | p r ə ʃ ə n	/pɾəʃ.nᵊ/ /pɾəʃ.nə/ /pɾə.ʃən/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B6%E0%A5%8D%E0%A4%A8&oldid=92196636
+उत्तर	conjunct	test	ʊ t̪ t̪ ə r | uː t̪ t̪ ə r	/ʊt̪.t̪əɾ/ /uːt̪.t̪əɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0&oldid=93157318
+दक्षिण	conjunct	test	d̪ ə k ʃ ɪ ɳ	/d̪ək.ʂɪɳ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%A3&oldid=92196571
+पश्चिम	conjunct	test	p ə ʃ tʃ ɪ m	/pəʃ.t͡ʃɪm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%B6%E0%A5%8D%E0%A4%9A%E0%A4%BF%E0%A4%AE&oldid=90896639
+स्वागत	conjunct	dev	s ʋ aː ɡ ə t̪	/sʋɑː.ɡət̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%97%E0%A4%A4&oldid=91926514
+स्वास्थ्य	conjunct	dev	s ʋ aː s t̪ʰ j ə	/sʋɑːs.t̪ʰjə/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A5%8D%E0%A4%AF&oldid=91926528
+व्यक्ति	conjunct	test	ʋ j ə k t̪ iː	/ʋjək.t̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF&oldid=92292795
+व्यापार	conjunct	dev	ʋ j aː p aː r	/ʋjɑː.pɑːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AA%E0%A4%BE%E0%A4%B0&oldid=91925451
+ध्यान	conjunct	test	d̪ʱ j aː n	/d̪ʱjɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8&oldid=92717985
+न्याय	conjunct	test	n j aː j	/njɑːj/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF&oldid=91922630
+ग्राम	conjunct	dev	ɡ r aː m	/ɡɾɑːm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%AE&oldid=91921162
+ग्राहक	conjunct	test	ɡ r aː ɦ ə k	/ɡɾɑː.ɦək/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B9%E0%A4%95&oldid=87514805
+क्रम	conjunct	test	k r ə m	/kɾəm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE&oldid=91920775
+क्रोध	conjunct	test	k r oː d̪ʱ	/kɾoːd̪ʱ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A5%8B%E0%A4%A7&oldid=91920801
+प्रभाव	conjunct	dev	p r ə bʱ aː ʋ	/pɾə.bʱɑːʋ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AD%E0%A4%BE%E0%A4%B5&oldid=92465348
+प्रयोग	conjunct	test	p r ə j oː ɡ	/pɾə.joːɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AF%E0%A5%8B%E0%A4%97&oldid=91931884
+प्रदेश	conjunct	dev	p r ə d̪ eː ʃ	/pɾə.d̪eːʃ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A5%87%E0%A4%B6&oldid=91923219
+प्रत्येक	conjunct	dev	p r ə t̪ j eː k	/pɾət̪.jeːk/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A5%87%E0%A4%95&oldid=91978001
+स्थान	conjunct	dev	s t̪ʰ aː n	/st̪ʰɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8&oldid=92459471
+स्थिति	conjunct	test	s t̪ʰ ɪ t̪ iː	/st̪ʰɪ.t̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BF%E0%A4%A4%E0%A4%BF&oldid=92292860
+स्मरण	conjunct	dev	s m ə r ə ɳ	/smə.ɾəɳ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%AE%E0%A4%B0%E0%A4%A3&oldid=91926458
+स्नान	conjunct	test	s n aː n	/snɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%A8%E0%A4%BE%E0%A4%A8&oldid=91926425
+स्पष्ट	conjunct	dev	s p ə ʃ ʈ	/spəʂʈ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%AA%E0%A4%B7%E0%A5%8D%E0%A4%9F&oldid=83391666
+स्वतंत्र	conjunct	test	s ʋ ə t̪ ə n t̪ r ə | s ʋ ə t̪ ə n t̪ r	/sʋə.t̪ən.t̪ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%A4%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0&oldid=88289911
+विश्वास	conjunct	dev	ʋ ɪ ʃ ʋ aː s	/ʋɪʃ.ʋɑːs/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A4%BF%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B8&oldid=91925288
+विज्ञान	conjunct	test	ʋ ɪ ɡ j aː n	/ʋɪd͡ʒ.ɲɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8&oldid=92749252
+आत्मा	conjunct	dev	aː t̪ m aː	/ɑːt̪.mɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%86%E0%A4%A4%E0%A5%8D%E0%A4%AE%E0%A4%BE&oldid=91927264
+महत्व	conjunct	dev	m ə ɦ ə t̪ ʋ ə | m ə ɦ ə t̪ ʋ	/mə.ɦət̪.ʋᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%B9%E0%A4%A4%E0%A5%8D%E0%A4%B5&oldid=72675068
+पद्म	conjunct	test	p ə d̪ m ə | p ə d̪ m	/pəd̪.mᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%A6%E0%A5%8D%E0%A4%AE&oldid=92196615
+बच्चा	conjunct	dev	b ə tʃ tʃ aː	/bət̪.t͡ʃɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%9A%E0%A5%8D%E0%A4%9A%E0%A4%BE&oldid=87508628
+कच्चा	conjunct	dev	k ə tʃ tʃ aː	/kət̪.t͡ʃɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%9A%E0%A5%8D%E0%A4%9A%E0%A4%BE&oldid=92261274
+पक्का	conjunct	dev	p ə k k aː	/pək.kɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%95%E0%A5%8D%E0%A4%95%E0%A4%BE&oldid=91461721
+पत्ता	conjunct	dev	p ə t̪ t̪ aː	/pət̪.t̪ɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%BE&oldid=92733625
+बत्ती	conjunct	dev	b ə t̪ t̪ iː	/bət̪.t̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A5%80&oldid=91522052
+चिट्ठी	conjunct	test	tʃ ɪ ʈ ʈʰ iː	/t͡ʃɪʈ.ʈʰiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%BF%E0%A4%9F%E0%A5%8D%E0%A4%A0%E0%A5%80&oldid=92252544
+गड्ढा	conjunct	test	ɡ ə ɖ ɖʱ aː	/ɡəɖ.ɖʱɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%A1%E0%A5%8D%E0%A4%A2%E0%A4%BE&oldid=87513126
+मिट्टी	conjunct	test	m ɪ ʈ ʈ iː	/mɪʈ.ʈiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%BF%E0%A4%9F%E0%A5%8D%E0%A4%9F%E0%A5%80&oldid=87512370
+पत्थर	conjunct	dev	p ə t̪ t̪ʰ ə r	/pət̪.t̪ʰəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%A5%E0%A4%B0&oldid=92513111
+अच्छा	conjunct	dev	ə tʃ tʃʰ aː	/ət̪.t͡ʃʰɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%9A%E0%A5%8D%E0%A4%9B%E0%A4%BE&oldid=92159188
+सच्चा	conjunct	test	s ə tʃ tʃ aː	/sət̪.t͡ʃɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%9A%E0%A5%8D%E0%A4%9A%E0%A4%BE&oldid=85403364
+इच्छा	conjunct	test	ɪ tʃ tʃʰ aː	/ɪt̪.t͡ʃʰɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%87%E0%A4%9A%E0%A5%8D%E0%A4%9B%E0%A4%BE&oldid=92479471
+उम्मीद	conjunct	dev	ʊ m m iː d̪ | ʊ m m eː d̪ | ʊ m iː d̪ | ʊ m eː d̪	/ʊm.miːd̪/ /ʊm.meːd̪/ /ʊ.miːd̪/ /ʊ.meːd̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%89%E0%A4%AE%E0%A5%8D%E0%A4%AE%E0%A5%80%E0%A4%A6&oldid=88558450
+सम्मान	conjunct	dev	s ə m m aː n	/səm.mɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AE%E0%A4%BE%E0%A4%A8&oldid=91926078
+अन्न	conjunct	dev	ə n n	/ənn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%A8%E0%A5%8D%E0%A4%A8&oldid=92463497
+दिल्ली	conjunct	test	d̪ ɪ l l iː	/d̪ɪl.liː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80&oldid=91290113
+बिल्ली	conjunct	dev	b ɪ l l iː	/bɪl.liː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80&oldid=87998708
+कुत्ता	conjunct	test	k ʊ t̪ t̪ aː	/kʊt̪.t̪ɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%81%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%BE&oldid=91380908
+रस्सी	conjunct	dev	r ə s s iː	/ɾəs.siː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%B8%E0%A5%8D%E0%A4%B8%E0%A5%80&oldid=91955561
+चक्कर	conjunct	test	tʃ ə k k ə r	/t͡ʃək.kəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%95%E0%A5%8D%E0%A4%95%E0%A4%B0&oldid=92442974
+मुश्किल	conjunct	dev	m ʊ ʃ k ɪ l	/mʊʃ.kɪl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A5%81%E0%A4%B6%E0%A5%8D%E0%A4%95%E0%A4%BF%E0%A4%B2&oldid=87512218
+शुक्रिया	conjunct	test	ʃ ʊ k r ɪ j aː	/ʃʊk.ɾɪ.jɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B6%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE&oldid=92027637
+तस्वीर	conjunct	dev	t̪ ə s ʋ iː r	/t̪əs.ʋiːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A4%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A5%80%E0%A4%B0&oldid=93600283
+दफ़्तर	conjunct	test	d̪ ə f t̪ ə r | d̪ ə pʰ t̪ ə r	/d̪əf.t̪əɾ/ /d̪əpʰ.t̪əɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A4%AB%E0%A4%BC%E0%A5%8D%E0%A4%A4%E0%A4%B0&oldid=87513604
+इस्तेमाल	conjunct	dev	ɪ s t̪ eː m aː l	/ɪs.t̪eː.mɑːl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%87%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%E0%A4%AE%E0%A4%BE%E0%A4%B2&oldid=91931885
+ज़मीन	nukta	test	z ə m iː n | dʒ ə m iː n	/zə.miːn/ /d͡ʒə.miːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%BC%E0%A4%AE%E0%A5%80%E0%A4%A8&oldid=90781317
+ज़रूर	nukta	dev	z ə r uː r | dʒ ə r uː r	/zə.ɾuːɾ/ /d͡ʒə.ɾuːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%BC%E0%A4%B0%E0%A5%82%E0%A4%B0&oldid=87509239
+फ़ायदा	nukta	test	f aː j d̪ aː | pʰ aː j d̪ aː	/fɑːj.d̪ɑː/ /pʰɑːj.d̪ɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AB%E0%A4%BC%E0%A4%BE%E0%A4%AF%E0%A4%A6%E0%A4%BE&oldid=93600280
+ख़ुश	nukta	dev	x ʊ ʃ | kʰ ʊ ʃ	/xʊʃ/ /kʰʊʃ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%96%E0%A4%BC%E0%A5%81%E0%A4%B6&oldid=91586773
+ख़बर	nukta	dev	x ə b ə r | kʰ ə b ə r	/xə.bəɾ/ /kʰə.bəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%96%E0%A4%BC%E0%A4%AC%E0%A4%B0&oldid=93585967
+ग़लत	nukta	test	ɣ ə l ə t̪ | ɡ ə l ə t̪	/ɣə.lət̪/ /ɡə.lət̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%BC%E0%A4%B2%E0%A4%A4&oldid=87509319
+ग़रीब	nukta	dev	ɣ ə r iː b | ɡ ə r iː b	/ɣə.ɾiːb/ /ɡə.ɾiːb/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%BC%E0%A4%B0%E0%A5%80%E0%A4%AC&oldid=93585990
+क़ानून	nukta	test	q aː n uː n | k aː n uː n	/qɑː.nuːn/ /kɑː.nuːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%BC%E0%A4%BE%E0%A4%A8%E0%A5%82%E0%A4%A8&oldid=93591857
+क़िला	nukta	test	q ɪ l aː | k ɪ l aː	/qɪ.lɑː/ /kɪ.lɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%BC%E0%A4%BF%E0%A4%B2%E0%A4%BE&oldid=93591930
+पढ़ाई	nukta	dev	p ə ɽʱ aː iː	/pə.ɽʱɑː.iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%A2%E0%A4%BC%E0%A4%BE%E0%A4%88&oldid=91701973
+बड़ा	nukta	dev	b ə ɽ aː	/bə.ɽɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%A1%E0%A4%BC%E0%A4%BE&oldid=91035559
+लड़ाई	nukta	test	l ə ɽ aː iː	/lə.ɽɑː.iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B2%E0%A4%A1%E0%A4%BC%E0%A4%BE%E0%A4%88&oldid=87512564
+चढ़ना	nukta	dev	tʃ ə ɽʱ n aː	/t͡ʃəɽʱ.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%A2%E0%A4%BC%E0%A4%A8%E0%A4%BE&oldid=93634156
+गाड़ी	nukta	test	ɡ aː ɽ iː	/ɡɑː.ɽiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%BE%E0%A4%A1%E0%A4%BC%E0%A5%80&oldid=92468603
+पेड़	nukta	dev	p eː ɽ	/peːɽ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%87%E0%A4%A1%E0%A4%BC&oldid=92048521
+घोड़ा	nukta	test	ɡʱ oː ɽ aː	/ɡʱoː.ɽɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%98%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A4%BE&oldid=91380778
+थोड़ा	nukta	test	t̪ʰ oː ɽ aː	/t̪ʰoː.ɽɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A5%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A4%BE&oldid=92196567
+ज़िंदगी	nukta	dev	z ɪ n d̪ ə ɡ iː | dʒ ɪ n d̪ ə ɡ iː	/zɪn.d̪ə.ɡiː/ /d͡ʒɪn.d̪ə.ɡiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%BC%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A4%97%E0%A5%80&oldid=87510987
+आज़ादी	nukta	dev	aː z aː d̪ iː | aː dʒ aː d̪ iː	/ɑː.zɑː.d̪iː/ /ɑː.d͡ʒɑː.d̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%86%E0%A4%9C%E0%A4%BC%E0%A4%BE%E0%A4%A6%E0%A5%80&oldid=87508754
+फ़ैसला	nukta	dev	f ɛː s l aː | pʰ ɛː s l aː	/fɛːs.lɑː/ /pʰɛːs.lɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AB%E0%A4%BC%E0%A5%88%E0%A4%B8%E0%A4%B2%E0%A4%BE&oldid=89692509
+ख़त्म	nukta	test	x ə t̪ m | kʰ ə t̪ m | x ə t̪ ə m | kʰ ə t̪ ə m	/xət̪m/ /kʰət̪m/ /xə.t̪əm/ /kʰə.t̪əm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%96%E0%A4%BC%E0%A4%A4%E0%A5%8D%E0%A4%AE&oldid=83644128
+ख़ून	nukta	dev	x uː n | kʰ uː n	/xuːn/ /kʰuːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%96%E0%A4%BC%E0%A5%82%E0%A4%A8&oldid=90519419
+ग़ुस्सा	nukta	test	ɣ ʊ s s aː | ɡ ʊ s s aː	/ɣʊs.sɑː/ /ɡʊs.sɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%BC%E0%A5%81%E0%A4%B8%E0%A5%8D%E0%A4%B8%E0%A4%BE&oldid=87509324
+बाज़ार	nukta	dev	b aː z aː r | b aː dʒ aː r	/bɑː.zɑːɾ/ /bɑː.d͡ʒɑːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%BE%E0%A4%9C%E0%A4%BC%E0%A4%BE%E0%A4%B0&oldid=87509779
+इज़्ज़त	nukta	dev	ɪ z z ə t̪ | ɪ dʒ dʒ ə t̪	/ɪz.zət̪/ /ɪd̪.d͡ʒət̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%87%E0%A4%9C%E0%A4%BC%E0%A5%8D%E0%A4%9C%E0%A4%BC%E0%A4%A4&oldid=93592868
+सफ़ेद	nukta	dev	s ə f eː d̪ | s ə pʰ eː d̪	/sə.feːd̪/ /sə.pʰeːd̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%AB%E0%A4%BC%E0%A5%87%E0%A4%A6&oldid=90966351
+तक़रीबन	nukta	test	t̪ ə q r iː b ə n | t̪ ə k r iː b ə n	/t̪əq.ɾiː.bən/ /t̪ək.ɾiː.bən/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A4%E0%A4%95%E0%A4%BC%E0%A4%B0%E0%A5%80%E0%A4%AC%E0%A4%A8&oldid=88547618
+ज़रूरत	nukta	test	z ə r uː r ə t̪ | dʒ ə r uː r ə t̪	/zə.ɾuː.ɾət̪/ /d͡ʒə.ɾuː.ɾət̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%BC%E0%A4%B0%E0%A5%82%E0%A4%B0%E0%A4%A4&oldid=87511452
+मज़बूत	nukta	test	m ə z b uː t̪ | m ə dʒ b uː t̪	/məz.buːt̪/ /məd͡ʒ.buːt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%9C%E0%A4%BC%E0%A4%AC%E0%A5%82%E0%A4%A4&oldid=91187313
+अख़बार	nukta	test	ə x b aː r | ə kʰ b aː r	/əx.bɑːɾ/ /əkʰ.bɑːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%96%E0%A4%BC%E0%A4%AC%E0%A4%BE%E0%A4%B0&oldid=89994777
+ग़ज़ल	nukta	dev	ɣ ə z ə l | ɡ ə z ə l | ɡ ə dʒ ə l	/ɣə.zəl/ /ɡə.zəl/ /ɡə.d͡ʒəl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%BC%E0%A4%9C%E0%A4%BC%E0%A4%B2&oldid=93600193
+सुबह	nukta	dev	s ʊ b ə ɦ | s ʊ bʱ ə | s ʊ b ɦ ə | s ʊ b ɦ	/sʊ.bəɦ/ /sʊ.bʱə/ /sʊb.ɦᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%81%E0%A4%AC%E0%A4%B9&oldid=93591854
+बढ़ना	nukta	dev	b ə ɽʱ n aː	/bəɽʱ.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%A2%E0%A4%BC%E0%A4%A8%E0%A4%BE&oldid=93475065
+पहाड़	nukta	test	p ə ɦ aː ɽ	/pə.ɦɑːɽ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%B9%E0%A4%BE%E0%A4%A1%E0%A4%BC&oldid=91777599
+कपड़ा	nukta	dev	k ə p ɽ aː	/kəp.ɽɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%AA%E0%A4%A1%E0%A4%BC%E0%A4%BE&oldid=91389552
+हिंदी	nasal	test	ɦ ɪ n d̪ iː	/ɦɪn.d̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80&oldid=92707502
+संबंध	nasal	test	s ə m b ə n d̪ʱ	/səm.bənd̪ʱ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%82%E0%A4%A7&oldid=91743899
+गंगा	nasal	test	ɡ ə ŋ ɡ aː	/ɡəŋ.ɡɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%82%E0%A4%97%E0%A4%BE&oldid=89783452
+पंजाब	nasal	test	p ə n dʒ aː b	/pən.d͡ʒɑːb/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%82%E0%A4%9C%E0%A4%BE%E0%A4%AC&oldid=88012027
+ठंडा	nasal	dev	ʈʰ ə ɳ ɖ aː	/ʈʰəɳ.ɖɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A0%E0%A4%82%E0%A4%A1%E0%A4%BE&oldid=91379054
+माँ	nasal	test	m ãː	/mɑ̃ː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%BE%E0%A4%81&oldid=91956627
+हाँ	nasal	dev	ɦ ãː	/ɦɑ̃ː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%BE%E0%A4%81&oldid=87508430
+नहीं	nasal	test	n ə ɦ ĩː	/nə.ɦĩː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A8%E0%A4%B9%E0%A5%80%E0%A4%82&oldid=87508406
+में	nasal	test	m ẽː	/mẽː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A5%87%E0%A4%82&oldid=93398518
+मैं	nasal	test	m ɛ̃ː	/mɛ̃ː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A5%88%E0%A4%82&oldid=92159303
+हैं	nasal	test	ɦ ɛ̃ː	/ɦɛ̃ː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A5%88%E0%A4%82&oldid=87510554
+आँख	nasal	dev	ãː kʰ	/ɑ̃ːkʰ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%86%E0%A4%81%E0%A4%96&oldid=87971517
+गाँव	nasal	dev	ɡ ãː ʋ | ɡ ãː oː	/ɡɑ̃ːʋ/ /ɡɑ̃ː.oː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%BE%E0%A4%81%E0%A4%B5&oldid=91039714
+चाँद	nasal	test	tʃ aː n d̪	/t͡ʃɑːnd̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%BE%E0%A4%81%E0%A4%A6&oldid=91483453
+ऊँचा	nasal	test	ũː tʃ aː	/ũː.t͡ʃɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%8A%E0%A4%81%E0%A4%9A%E0%A4%BE&oldid=91614344
+सिंह	nasal	dev	s ɪ ŋ ɡʱ	/sɪŋɡʱ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%BF%E0%A4%82%E0%A4%B9&oldid=93355471
+संसार	nasal	dev	s ə n s aː r | s ə ŋ s aː r	/sən.sɑːɾ/ /səŋ.sɑːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A4%BE%E0%A4%B0&oldid=91979434
+हंस	nasal	test	ɦ ə n s	/ɦəns/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%82%E0%A4%B8&oldid=91926538
+अंगूर	nasal	dev	ə ŋ ɡ uː r	/əŋ.ɡuːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%82%E0%A4%97%E0%A5%82%E0%A4%B0&oldid=87793000
+अंडा	nasal	dev	ə ɳ ɖ aː	/əɳ.ɖɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%82%E0%A4%A1%E0%A4%BE&oldid=88004390
+अंधेरा	nasal	dev	ə n d̪ʱ eː r aː	/ən.d̪ʱeː.ɾɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%82%E0%A4%A7%E0%A5%87%E0%A4%B0%E0%A4%BE&oldid=87509187
+संगीत	nasal	dev	s ə ŋ ɡ iː t̪	/səŋ.ɡiːt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%A4&oldid=92463621
+संदेश	nasal	test	s ə n d̪ eː ʃ	/sən.d̪eːʃ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%82%E0%A4%A6%E0%A5%87%E0%A4%B6&oldid=92051134
+पंखा	nasal	dev	p ə ŋ kʰ aː	/pəŋ.kʰɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%82%E0%A4%96%E0%A4%BE&oldid=88531380
+कंधा	nasal	dev	k ə n d̪ʱ aː	/kən.d̪ʱɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%82%E0%A4%A7%E0%A4%BE&oldid=87512465
+हंसी	nasal	test	ɦ ə̃ s iː	/ɦə̃.siː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%82%E0%A4%B8%E0%A5%80&oldid=87537765
+सांस	nasal	test	s aː n s	/sɑːns/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%BE%E0%A4%82%E0%A4%B8&oldid=87511298
+मुँह	nasal	test	m ũː ɦ | m uː ɦ | m ũː | m uː	/mũːɦ/ /muːɦ/ /mũː/ /muː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A5%81%E0%A4%81%E0%A4%B9&oldid=91052804
+पाँच	nasal	test	p ãː tʃ	/pɑ̃ːt͡ʃ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%BE%E0%A4%81%E0%A4%9A&oldid=92500375
+गेंद	nasal	dev	ɡ ẽː d̪	/ɡẽːd̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A5%87%E0%A4%82%E0%A4%A6&oldid=87509344
+बंदर	nasal	dev	b ə n d̪ ə r	/bən.d̪əɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%82%E0%A4%A6%E0%A4%B0&oldid=93577094
+चंदन	nasal	dev	tʃ ə n d̪ ə n	/t͡ʃən.d̪ən/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A4%A8&oldid=90160123
+सुंदर	nasal	dev	s ʊ n d̪ ə r	/sʊn.d̪əɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%81%E0%A4%82%E0%A4%A6%E0%A4%B0&oldid=88696049
+दांत	nasal	dev	d̪ aː n t̪	/d̪ɑːnt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A4%BE%E0%A4%82%E0%A4%A4&oldid=90276867
+कहाँ	nasal	dev	k ə ɦ ãː	/kə.ɦɑ̃ː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%B9%E0%A4%BE%E0%A4%81&oldid=88228137
+यहाँ	nasal	dev	j ə ɦ ãː	/jə.ɦɑ̃ː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AF%E0%A4%B9%E0%A4%BE%E0%A4%81&oldid=85888600
+वहाँ	nasal	test	ʋ ə ɦ ãː	/ʋə.ɦɑ̃ː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A4%B9%E0%A4%BE%E0%A4%81&oldid=86910050
+जहाँ	nasal	test	dʒ ə ɦ ãː	/d͡ʒə.ɦɑ̃ː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%B9%E0%A4%BE%E0%A4%81&oldid=90028219
+दुःख	visarga	test	d̪ ʊ kʰ | d̪ ʊ ɦ kʰ	/d̪ʊkʰ/ /d̪ʊ(ɦ)kʰ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%81%E0%A4%83%E0%A4%96&oldid=92524858
+अतः	visarga	dev	ə t̪ ə ɦ | ə t̪ ə	/ə.t̪ə(ɦ)/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%A4%E0%A4%83&oldid=92742568
+प्रातः	visarga	test	p r aː t̪ ə ɦ | p r aː t̪ ə	/pɾɑː.t̪ə(ɦ)/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%A4%E0%A4%83&oldid=87515253
+कृपा	rvowel	dev	k r ɪ p aː	/kɾɪ.pɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%BE&oldid=91920699
+ऋषि	rvowel	test	r ɪ ʃ iː	/ɾɪ.ʂiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%8B%E0%A4%B7%E0%A4%BF&oldid=93412169
+गृह	rvowel	dev	ɡ r iː ɦ | ɡ r ɪ ɦ ə | ɡ r ɪ ɦ	/ɡɾiːɦ/ /ɡɾɪ.ɦᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A5%83%E0%A4%B9&oldid=92954118
+अमृत	rvowel	test	ə m r ɪ t̪	/əm.ɾɪt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%AE%E0%A5%83%E0%A4%A4&oldid=93624841
+पृथ्वी	rvowel	dev	p r ɪ t̪ʰ ʋ iː	/pɾɪt̪ʰ.ʋiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%83%E0%A4%A5%E0%A5%8D%E0%A4%B5%E0%A5%80&oldid=91923098
+हृदय	rvowel	dev	ɦ r ɪ d̪ ə j	/ɦɾɪ.d̪əj/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A5%83%E0%A4%A6%E0%A4%AF&oldid=92462908
+कृषि	rvowel	test	k r ɪ ʃ iː	/kɾɪ.ʂiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%BF&oldid=91920705
+मृत्यु	rvowel	test	m r ɪ t̪ j uː	/mɾɪt̪.juː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A5%83%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A5%81&oldid=91924243
+कंप्यूटर	loan	dev	k ə m p j uː ʈ ə r	/kəm.pjuː.ʈəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%82%E0%A4%AA%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%9F%E0%A4%B0&oldid=93626417
+मोबाइल	loan	dev	m oː b aː ɪ l	/moː.bɑː.ɪl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%87%E0%A4%B2&oldid=87515324
+डॉक्टर	loan	dev	ɖ ɔ k ʈ ə r	/ɖɔk.ʈəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A1%E0%A5%89%E0%A4%95%E0%A5%8D%E0%A4%9F%E0%A4%B0&oldid=89798564
+बस	loan	test	b ə s	/bəs/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%B8&oldid=88531482
+ट्रेन	loan	test	ʈ r eː n	/ʈɾeːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%A8&oldid=92307704
+स्टेशन	loan	test	s ʈ eː ʃ ə n	/sʈeː.ʃən/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A4%A8&oldid=87510999
+टिकट	loan	dev	ʈ ɪ k ə ʈ	/ʈɪ.kəʈ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9F%E0%A4%BF%E0%A4%95%E0%A4%9F&oldid=87511502
+बैंक	loan	dev	b ɛː ŋ k	/bæŋk/ /bɛːŋk/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%95&oldid=90779092
+ऑफ़िस	loan	dev	ɔ f ɪ s | ɔ pʰ ɪ s | aː f ɪ s | aː pʰ ɪ s	/ɔ.fɪs/ /ɔ.pʰɪs/ /ɑː.fɪs/ /ɑː.pʰɪs/	https://en.wiktionary.org/w/index.php?title=%E0%A4%91%E0%A4%AB%E0%A4%BC%E0%A4%BF%E0%A4%B8&oldid=93626341
+फ़ोन	loan	test	f oː n | pʰ oː n	/foːn/ /pʰoːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AB%E0%A4%BC%E0%A5%8B%E0%A4%A8&oldid=93591962
+होटल	loan	dev	ɦ oː ʈ ə l	/ɦoː.ʈəl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A5%8B%E0%A4%9F%E0%A4%B2&oldid=90110224
+पुलिस	loan	test	p ʊ l ɪ s	/pʊ.lɪs/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%81%E0%A4%B2%E0%A4%BF%E0%A4%B8&oldid=92748166
+कार	loan	dev	k aː r	/kɑːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%BE%E0%A4%B0&oldid=92816104
+रेडियो	loan	test	r eː ɖ ɪ j oː	/ɾeː.ɖɪ.joː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A5%87%E0%A4%A1%E0%A4%BF%E0%A4%AF%E0%A5%8B&oldid=92750255
+टेलीविज़न	loan	dev	ʈ eː l iː ʋ ɪ z ə n | ʈ eː l iː ʋ ɪ dʒ ə n	/ʈeː.liː.ʋɪ.zən/ /ʈeː.liː.ʋɪ.d͡ʒən/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9F%E0%A5%87%E0%A4%B2%E0%A5%80%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A4%BC%E0%A4%A8&oldid=87512552
+इंटरनेट	loan	test	ɪ ɳ ʈ ə r n eː ʈ	/ɪɳ.ʈəɾ.neːʈ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%87%E0%A4%82%E0%A4%9F%E0%A4%B0%E0%A4%A8%E0%A5%87%E0%A4%9F&oldid=93626517
+कैमरा	loan	dev	k ɛː m r aː	/kɛːm.ɾɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%88%E0%A4%AE%E0%A4%B0%E0%A4%BE&oldid=87819582
+मशीन	loan	test	m ə ʃ iː n	/mə.ʃiːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%B6%E0%A5%80%E0%A4%A8&oldid=89954642
+फ़िल्म	loan	test	f ɪ l m | pʰ ɪ l m	/fɪlm/ /pʰɪlm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AB%E0%A4%BC%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%AE&oldid=90062990
+पेन	loan	dev	p eː n	/peːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%87%E0%A4%A8&oldid=90051810
+कॉफ़ी	loan	dev	k ɔ f iː | k ɔ pʰ iː	/kɔ.fiː/ /kɔ.pʰiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%89%E0%A4%AB%E0%A4%BC%E0%A5%80&oldid=90956585
+चाय	loan	dev	tʃ aː j | tʃ aː eː	/t͡ʃɑːj/ /t͡ʃɑː.eː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%BE%E0%A4%AF&oldid=91474297
+बोतल	loan	test	b oː t̪ ə l	/boː.t̪əl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A5%8B%E0%A4%A4%E0%A4%B2&oldid=88456340
+अस्पताल	loan	dev	ə s p ə t̪ aː l	/əs.pə.t̪ɑːl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%B8%E0%A5%8D%E0%A4%AA%E0%A4%A4%E0%A4%BE%E0%A4%B2&oldid=91969766
+कप्तान	loan	test	k ə p t̪ aː n	/kəp.t̪ɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%AA%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%A8&oldid=91915788
+ट्रक	loan	test	ʈ r ə k	/ʈɾək/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%95&oldid=87515596
+साइकिल	loan	test	s aː ɪ k ɪ l	/sɑː.ɪ.kɪl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%95%E0%A4%BF%E0%A4%B2&oldid=87510856
+रसोईघर	compound	test	r ə s oː iː ɡʱ ə r	/ɾə.soː.iː.ɡʱəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%B8%E0%A5%8B%E0%A4%88%E0%A4%98%E0%A4%B0&oldid=91625568
+राष्ट्रपति	compound	test	r aː ʃ ʈ r ə p ə t̪ iː	/ɾɑːʂ.ʈɾə.pə.t̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%AA%E0%A4%A4%E0%A4%BF&oldid=91924654
+महात्मा	compound	dev	m ə ɦ aː t̪ m aː	/mə.ɦɑːt̪.mɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%AE%E0%A4%BE&oldid=91928043
+देशभक्त	compound	test	d̪ eː ʃ bʱ ə k t̪	/d̪eːʃ.bʱəkt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%87%E0%A4%B6%E0%A4%AD%E0%A4%95%E0%A5%8D%E0%A4%A4&oldid=87545150
+जन्मदिन	compound	test	dʒ ə n m d̪ ɪ n | dʒ ə n ə m d̪ ɪ n	/d͡ʒənm.d̪ɪn/ /d͡ʒə.nəm.d̪ɪn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%A8%E0%A5%8D%E0%A4%AE%E0%A4%A6%E0%A4%BF%E0%A4%A8&oldid=91616898
+हिंदुस्तान	compound	test	ɦ ɪ n d̪ ʊ s t̪ aː n	/ɦɪn.d̪ʊs.t̪ɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%81%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%A8&oldid=91560142
+पाठशाला	compound	dev	p aː ʈʰ ʃ aː l aː	/pɑːʈʰ.ʃɑː.lɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A4%B6%E0%A4%BE%E0%A4%B2%E0%A4%BE&oldid=91726946
+पुस्तकालय	compound	dev	p ʊ s t̪ ə k aː l ə j	/pʊs.t̪ə.kɑː.ləj/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%81%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A4%AF&oldid=92463043
+रेलगाड़ी	compound	test	r eː l ɡ aː ɽ iː	/ɾeːl.ɡɑː.ɽiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A5%87%E0%A4%B2%E0%A4%97%E0%A4%BE%E0%A4%A1%E0%A4%BC%E0%A5%80&oldid=92488693
+भारतीय	compound	dev	bʱ aː r t̪ iː j ə | bʱ aː r t̪ iː j	/bʱɑːɾ.t̪iː.jᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%E0%A5%80%E0%A4%AF&oldid=92707512
+राजधानी	compound	test	r aː dʒ d̪ʱ aː n iː	/ɾɑːd͡ʒ.d̪ʱɑː.niː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%A7%E0%A4%BE%E0%A4%A8%E0%A5%80&oldid=91924586
+महाराज	compound	dev	m ə ɦ aː r aː dʒ	/mə.ɦɑː.ɾɑːd͡ʒ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%9C&oldid=89998365
+करता	inflection	test	k ə r t̪ aː	/kəɾ.t̪ɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%B0%E0%A4%A4%E0%A4%BE&oldid=87510595
+करती	inflection	test	k ə r t̪ iː	/kəɾ.t̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%B0%E0%A4%A4%E0%A5%80&oldid=87510597
+करते	inflection	test	k ə r t̪ eː	/kəɾ.t̪eː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%B0%E0%A4%A4%E0%A5%87&oldid=87510596
+गया	inflection	test	ɡ ə j aː	/ɡə.jɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%AF%E0%A4%BE&oldid=88566838
+गई	inflection	test	ɡ ə iː	/ɡə.iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%88&oldid=87517475
+गए	inflection	test	ɡ ə eː	/ɡə.eː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%8F&oldid=87513087
+लड़कों	inflection	dev	l ə ɽ k õː	/ləɽ.kõː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B2%E0%A4%A1%E0%A4%BC%E0%A4%95%E0%A5%8B%E0%A4%82&oldid=87510275
+बातें	inflection	dev	b aː t̪ ẽː	/bɑː.t̪ẽː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%BE%E0%A4%A4%E0%A5%87%E0%A4%82&oldid=87522611
+किताबें	inflection	dev	k ɪ t̪ aː b ẽː	/kɪ.t̪ɑː.bẽː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%BF%E0%A4%A4%E0%A4%BE%E0%A4%AC%E0%A5%87%E0%A4%82&oldid=87510285
+खाना	inflection	test	kʰ aː n aː	/kʰɑː.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%96%E0%A4%BE%E0%A4%A8%E0%A4%BE&oldid=92486201
+खाती	inflection	test	kʰ aː t̪ iː	/kʰɑː.t̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%96%E0%A4%BE%E0%A4%A4%E0%A5%80&oldid=87524912
+देखा	inflection	test	d̪ eː kʰ aː	/d̪eː.kʰɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%87%E0%A4%96%E0%A4%BE&oldid=87524190
+देखी	inflection	dev	d̪ eː kʰ iː	/d̪eː.kʰiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%87%E0%A4%96%E0%A5%80&oldid=87524192
+देखे	inflection	test	d̪ eː kʰ eː	/d̪eː.kʰeː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%87%E0%A4%96%E0%A5%87&oldid=87524191
+चलेगा	inflection	dev	tʃ ə l eː ɡ aː	/t͡ʃə.leː.ɡɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%B2%E0%A5%87%E0%A4%97%E0%A4%BE&oldid=87525011
+चलेगी	inflection	test	tʃ ə l eː ɡ iː	/t͡ʃə.leː.ɡiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%B2%E0%A5%87%E0%A4%97%E0%A5%80&oldid=87525012
+चलेंगे	inflection	test	tʃ ə l eː ŋ ɡ eː	/t͡ʃə.leːŋ.ɡeː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%B2%E0%A5%87%E0%A4%82%E0%A4%97%E0%A5%87&oldid=87525013
+जाऊँगा	inflection	test	dʒ aː uː ŋ ɡ aː	/d͡ʒɑː.uːŋ.ɡɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%BE%E0%A4%8A%E0%A4%81%E0%A4%97%E0%A4%BE&oldid=87523605
+बोलना	inflection	dev	b oː l n aː	/boːl.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A5%8B%E0%A4%B2%E0%A4%A8%E0%A4%BE&oldid=89761553
+बोलती	inflection	dev	b oː l t̪ iː	/boːl.t̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A5%8B%E0%A4%B2%E0%A4%A4%E0%A5%80&oldid=87510483
+बोलते	inflection	test	b oː l t̪ eː	/boːl.t̪eː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A5%8B%E0%A4%B2%E0%A4%A4%E0%A5%87&oldid=87510480
+समझता	inflection	test	s ə m ə dʒʱ t̪ aː	/sə.məd͡ʒʱ.t̪ɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%AE%E0%A4%9D%E0%A4%A4%E0%A4%BE&oldid=87510486
+समझती	inflection	dev	s ə m ə dʒʱ t̪ iː	/sə.məd͡ʒʱ.t̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%AE%E0%A4%9D%E0%A4%A4%E0%A5%80&oldid=87510489
+पहुँचना	inflection	test	p ə ɦ ʊ̃ tʃ n aː	/pə.ɦʊ̃t͡ʃ.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%B9%E0%A5%81%E0%A4%81%E0%A4%9A%E0%A4%A8%E0%A4%BE&oldid=87167604
+निकला	inflection	test	n ɪ k l aː	/nɪk.lɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A8%E0%A4%BF%E0%A4%95%E0%A4%B2%E0%A4%BE&oldid=87525192
+निकली	inflection	dev	n ɪ k l iː	/nɪk.liː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A8%E0%A4%BF%E0%A4%95%E0%A4%B2%E0%A5%80&oldid=87525197
+निकले	inflection	dev	n ɪ k l eː	/nɪk.leː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A8%E0%A4%BF%E0%A4%95%E0%A4%B2%E0%A5%87&oldid=87525196
+उसका	inflection	dev	ʊ s k aː	/ʊs.kɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%89%E0%A4%B8%E0%A4%95%E0%A4%BE&oldid=87510706
+हमारा	inflection	dev	ɦ ə m aː r aː	/ɦə.mɑː.ɾɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A4%BE&oldid=92242105
+हमारी	inflection	test	ɦ ə m aː r iː	/ɦə.mɑː.ɾiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%80&oldid=87539069
+हमारे	inflection	test	ɦ ə m aː r eː	/ɦə.mɑː.ɾeː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%87&oldid=87539070
+तुम्हारा	inflection	test	t̪ ʊ m ɦ aː r aː	/t̪ʊm.ɦɑː.ɾɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A4%E0%A5%81%E0%A4%AE%E0%A5%8D%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE&oldid=92242106
+भारत	place	test	bʱ aː r ə t̪	/bʱɑː.ɾət̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4&oldid=91923641
+असम	place	test	ə s ə m	/ə.səm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%B8%E0%A4%AE&oldid=88663794
+मेघालय	place	test	m eː ɡʱ aː l ə j	/meː.ɡʱɑː.ləj/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A5%87%E0%A4%98%E0%A4%BE%E0%A4%B2%E0%A4%AF&oldid=87949732
+बिहार	place	dev	b ɪ ɦ aː r	/bɪ.ɦɑːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%BF%E0%A4%B9%E0%A4%BE%E0%A4%B0&oldid=88012039
+गुजरात	place	dev	ɡ ʊ dʒ r aː t̪	/ɡʊd͡ʒ.ɾɑːt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A5%81%E0%A4%9C%E0%A4%B0%E0%A4%BE%E0%A4%A4&oldid=92941839
+राजस्थान	place	test	r aː dʒ ə s t̪ʰ aː n	/ɾɑː.d͡ʒəs.t̪ʰɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8&oldid=88026403
+केरल	place	dev	k eː r ə l | k eː r ə l ə	/keː.ɾəl/ /keː.ɾə.lᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%87%E0%A4%B0%E0%A4%B2&oldid=92532235
+उत्तराखंड	place	dev	ʊ t̪ t̪ ə r aː kʰ ə ɳ ɖ	/ʊt̪.t̪ə.ɾɑː.kʰəɳɖ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%BE%E0%A4%96%E0%A4%82%E0%A4%A1&oldid=92643492
+हिमालय	place	dev	ɦ ɪ m aː l ə j | ɦ ɪ m aː l ɛ	/ɦɪ.mɑː.ləj/ /ɦɪ.mɑː.lɛ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%BF%E0%A4%AE%E0%A4%BE%E0%A4%B2%E0%A4%AF&oldid=91926643
+पटना	place	dev	p ə ʈ n aː	/pəʈ.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%9F%E0%A4%A8%E0%A4%BE&oldid=90757019
+लखनऊ	place	test	l ə kʰ n ə uː	/ləkʰ.nə.uː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B2%E0%A4%96%E0%A4%A8%E0%A4%8A&oldid=91548291
+कानपुर	place	test	k aː n p ʊ r	/kɑːn.pʊɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%BE%E0%A4%A8%E0%A4%AA%E0%A5%81%E0%A4%B0&oldid=90012891
+नागपुर	place	test	n aː ɡ p ʊ r	/nɑːɡ.pʊɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A8%E0%A4%BE%E0%A4%97%E0%A4%AA%E0%A5%81%E0%A4%B0&oldid=87930743
+हैदराबाद	place	test	ɦ ɛː d̪ r aː b aː d̪	/ɦɛːd̪.ɾɑː.bɑːd̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A5%88%E0%A4%A6%E0%A4%B0%E0%A4%BE%E0%A4%AC%E0%A4%BE%E0%A4%A6&oldid=90825740
+अहमदाबाद	place	dev	ə ɦ m ə d̪ aː b aː d̪	/əɦ.mə.d̪ɑː.bɑːd̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%B9%E0%A4%AE%E0%A4%A6%E0%A4%BE%E0%A4%AC%E0%A4%BE%E0%A4%A6&oldid=87922341
+आदमी	common	test	aː d̪ m iː	/ɑːd̪.miː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%86%E0%A4%A6%E0%A4%AE%E0%A5%80&oldid=91374231
+औरत	common	test	ɔː r ə t̪	/ɔː.ɾət̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%94%E0%A4%B0%E0%A4%A4&oldid=93593418
+पानी	common	test	p aː n iː	/pɑː.niː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%BE%E0%A4%A8%E0%A5%80&oldid=92486221
+किताब	common	test	k ɪ t̪ aː b	/kɪ.t̪ɑːb/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%BF%E0%A4%A4%E0%A4%BE%E0%A4%AC&oldid=93586021
+काम	common	test	k aː m	/kɑːm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%BE%E0%A4%AE&oldid=92698932
+बात	common	dev	b aː t̪	/bɑːt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%BE%E0%A4%A4&oldid=92051373
+लोग	common	test	l oː ɡ	/loːɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B2%E0%A5%8B%E0%A4%97&oldid=91686896
+हाथ	common	test	ɦ aː t̪ʰ	/ɦɑːt̪ʰ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%BE%E0%A4%A5&oldid=91340531
+पैर	common	test	p ɛː r	/pɛːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A5%88%E0%A4%B0&oldid=89090444
+आवाज़	common	test	aː ʋ aː z | aː ʋ aː dʒ	/ɑː.ʋɑːz/ /ɑː.ʋɑːd͡ʒ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%86%E0%A4%B5%E0%A4%BE%E0%A4%9C%E0%A4%BC&oldid=87508158
+दुनिया	common	dev	d̪ ʊ n ɪ j aː | d̪ ʊ n j aː	/d̪ʊ.nɪ.jɑː/ /d̪ʊn.jɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%81%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%BE&oldid=93592711
+देश	common	dev	d̪ eː ʃ	/d̪eːʃ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%87%E0%A4%B6&oldid=92298236
+शहर	common	dev	ʃ ə ɦ ə r	/ʃə.ɦəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B6%E0%A4%B9%E0%A4%B0&oldid=92463367
+गली	common	test	ɡ ə l iː	/ɡə.liː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%97%E0%A4%B2%E0%A5%80&oldid=89383501
+मकान	common	test	m ə k aː n	/mə.kɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%95%E0%A4%BE%E0%A4%A8&oldid=93600309
+दुकान	common	test	d̪ ʊ k aː n	/d̪ʊ.kɑːn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8&oldid=93593407
+रोटी	common	dev	r oː ʈ iː	/ɾoː.ʈiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A5%8B%E0%A4%9F%E0%A5%80&oldid=92120623
+दूध	common	test	d̪ uː d̪ʱ	/d̪uːd̪ʱ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%82%E0%A4%A7&oldid=93006522
+दवा	common	dev	d̪ ə ʋ aː	/d̪ə.ʋɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A4%B5%E0%A4%BE&oldid=89929830
+दवाई	common	test	d̪ ə ʋ aː iː	/d̪ə.ʋɑː.iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A4%B5%E0%A4%BE%E0%A4%88&oldid=89929704
+सवाल	common	dev	s ə ʋ aː l	/sə.ʋɑːl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%B5%E0%A4%BE%E0%A4%B2&oldid=89891990
+जवाब	common	test	dʒ ə ʋ aː b	/d͡ʒə.ʋɑːb/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%B5%E0%A4%BE%E0%A4%AC&oldid=93600249
+मौसम	common	test	m ɔː s ə m	/mɔː.səm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A5%8C%E0%A4%B8%E0%A4%AE&oldid=91051263
+बारिश	common	test	b aː r ɪ ʃ	/bɑː.ɾɪʃ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%BF%E0%A4%B6&oldid=92955575
+सूरज	common	test	s uː r ə dʒ	/suː.ɾəd͡ʒ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%82%E0%A4%B0%E0%A4%9C&oldid=90908195
+चंदा	common	dev	tʃ ə n d̪ aː	/t͡ʃən.d̪ɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A4%BE&oldid=91483450
+तारा	common	test	t̪ aː r aː	/t̪ɑː.ɾɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A4%E0%A4%BE%E0%A4%B0%E0%A4%BE&oldid=93594342
+फूल	common	dev	pʰ uː l	/pʰuːl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AB%E0%A5%82%E0%A4%B2&oldid=92463384
+पत्ती	common	dev	p ə t̪ t̪ iː	/pət̪.t̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A5%80&oldid=91333271
+नदी	common	dev	n ə d̪ iː	/nə.d̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A8%E0%A4%A6%E0%A5%80&oldid=91922404
+समुद्र	common	dev	s ə m ʊ d̪ r ə | s ə m ʊ d̪ r	/sə.mʊd̪.ɾᵊ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%AE%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%B0&oldid=92458733
+हवा	common	test	ɦ ə ʋ aː	/ɦə.ʋɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%B5%E0%A4%BE&oldid=93593955
+आग	common	dev	aː ɡ	/ɑːɡ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%86%E0%A4%97&oldid=87509227
+धूप	common	dev	d̪ʱ uː p	/d̪ʱuːp/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A7%E0%A5%82%E0%A4%AA&oldid=92292607
+छाया	common	dev	tʃʰ aː j aː	/t͡ʃʰɑː.jɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9B%E0%A4%BE%E0%A4%AF%E0%A4%BE&oldid=92292541
+ठीक	common	test	ʈʰ iː k	/ʈʰiːk/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A0%E0%A5%80%E0%A4%95&oldid=91412031
+बहुत	common	dev	b ə ɦ ʊ t̪	/bə.ɦʊt̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%B9%E0%A5%81%E0%A4%A4&oldid=90794592
+कुछ	common	test	k ʊ tʃʰ	/kʊt͡ʃʰ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%81%E0%A4%9B&oldid=91502582
+कोई	common	dev	k oː iː	/koː.iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%8B%E0%A4%88&oldid=91502813
+सबसे	common	test	s ə b s eː	/səb.seː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%AC%E0%A4%B8%E0%A5%87&oldid=91946188
+अपने	common	dev	ə p n eː	/əp.neː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A5%87&oldid=87512389
+साथ	common	test	s aː t̪ʰ	/sɑːt̪ʰ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%BE%E0%A4%A5&oldid=87512282
+बाद	common	test	b aː d̪	/bɑːd̪/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%BE%E0%A4%A6&oldid=84673282
+पहले	common	dev	p ə ɦ l eː	/pəɦ.leː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%B9%E0%A4%B2%E0%A5%87&oldid=62334387
+फिर	common	dev	pʰ ɪ r	/pʰɪɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AB%E0%A4%BF%E0%A4%B0&oldid=88314693
+लेकिन	common	test	l eː k ɪ n	/leː.kɪn/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B2%E0%A5%87%E0%A4%95%E0%A4%BF%E0%A4%A8&oldid=87510459
+क्योंकि	common	test	k j õː k iː | k j õː k eː	/kjõː.kiː/ /kjõː.keː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%82%E0%A4%95%E0%A4%BF&oldid=88314791
+इसलिए	common	test	ɪ s l ɪ eː	/ɪs.lɪ.eː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%87%E0%A4%B8%E0%A4%B2%E0%A4%BF%E0%A4%8F&oldid=50686753
+कभी	common	dev	k ə bʱ iː	/kə.bʱiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%95%E0%A4%AD%E0%A5%80&oldid=83548033
+हमेशा	common	test	ɦ ə m eː ʃ aː	/ɦə.meː.ʃɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%AE%E0%A5%87%E0%A4%B6%E0%A4%BE&oldid=76485006
+जल्दी	common	test	dʒ ə l d̪ iː	/d͡ʒəl.d̪iː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%B2%E0%A5%8D%E0%A4%A6%E0%A5%80&oldid=87509148
+धीरे	common	test	d̪ʱ iː r eː	/d̪ʱiː.ɾeː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A7%E0%A5%80%E0%A4%B0%E0%A5%87&oldid=91927762
+ज़रा	common	dev	z ə r aː | dʒ ə r aː	/zə.ɾɑː/ /d͡ʒə.ɾɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%9C%E0%A4%BC%E0%A4%B0%E0%A4%BE&oldid=90992187
+अभी	common	dev	ə bʱ iː	/ə.bʱiː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%AD%E0%A5%80&oldid=92450487
+यहीं	common	dev	j ə ɦ ĩː	/jə.ɦĩː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AF%E0%A4%B9%E0%A5%80%E0%A4%82&oldid=77674355
+वहीं	common	test	ʋ ə ɦ ĩː	/ʋə.ɦĩː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B5%E0%A4%B9%E0%A5%80%E0%A4%82&oldid=77674356
+ऊपर	common	dev	uː p ə r	/uː.pəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%8A%E0%A4%AA%E0%A4%B0&oldid=88286640
+अंदर	common	test	ə n d̪ ə r	/ən.d̪əɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%85%E0%A4%82%E0%A4%A6%E0%A4%B0&oldid=85888884
+बाहर	common	test	b aː ɦ ə r	/bɑː.ɦəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AC%E0%A4%BE%E0%A4%B9%E0%A4%B0&oldid=89805673
+पास	common	dev	p aː s	/pɑːs/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AA%E0%A4%BE%E0%A4%B8&oldid=87512803
+दूर	common	dev	d̪ uː r	/d̪uːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%82%E0%A4%B0&oldid=93123983
+सामने	common	test	s aː m n eː	/sɑːm.neː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%A8%E0%A5%87&oldid=88046360
+शाम	common	dev	ʃ aː m	/ʃɑːm/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B6%E0%A4%BE%E0%A4%AE&oldid=91358041
+दोपहर	common	dev	d̪ oː p ə ɦ ə r	/d̪oː.pə.ɦəɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%A6%E0%A5%8B%E0%A4%AA%E0%A4%B9%E0%A4%B0&oldid=91013838
+रविवार	common	dev	r ə ʋ ɪ ʋ aː r	/ɾə.ʋɪ.ʋɑːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B0%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0&oldid=91924551
+सोमवार	common	dev	s oː m ʋ aː r	/soːm.ʋɑːɾ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%8B%E0%A4%AE%E0%A4%B5%E0%A4%BE%E0%A4%B0&oldid=93355598
+महीना	common	test	m ə ɦ iː n aː	/mə.ɦiː.nɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%B9%E0%A5%80%E0%A4%A8%E0%A4%BE&oldid=91918634
+साल	common	dev	s aː l	/sɑːl/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%BE%E0%A4%B2&oldid=93600302
+हफ़्ता	common	dev	ɦ ə f t̪ aː | ɦ ə pʰ t̪ aː	/ɦəf.t̪ɑː/ /ɦəpʰ.t̪ɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%B9%E0%A4%AB%E0%A4%BC%E0%A5%8D%E0%A4%A4%E0%A4%BE&oldid=93600310
+घंटा	common	dev	ɡʱ ə ɳ ʈ aː	/ɡʱəɳ.ʈɑː/	https://en.wiktionary.org/w/index.php?title=%E0%A4%98%E0%A4%82%E0%A4%9F%E0%A4%BE&oldid=91042662
+मिनट	common	dev	m ɪ n ə ʈ	/mɪ.nəʈ/	https://en.wiktionary.org/w/index.php?title=%E0%A4%AE%E0%A4%BF%E0%A4%A8%E0%A4%9F&oldid=93573847

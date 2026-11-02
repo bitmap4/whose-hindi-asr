@@ -1,0 +1,62 @@
+# R1 hand check: G2P vs McGregor, The Oxford Hindi-English Dictionary (1993), DSAL web edition, accessed 2026-10-18.
+# agree = 1 if the G2P phones agree with the source on the contrast in column 1 (judged by hand by W3).
+contrast	word	g2p	wiktionary_gold	mcgregor	agree	note
+DENT_RETRO	हृदय	ɦ r ɪ d̪ ə j	ɦ r ɪ d̪ ə j	hr̥day (p. 1078)	1	
+DENT_RETRO	व्यक्ति	ʋ j ə k t̪ iː	ʋ j ə k t̪ iː	vy-akti (p. 937)	1	t dental agrees; final i short in McGregor vs G2P iː (rule 6), not the tested contrast
+DENT_RETRO	अर्थ	ə r t̪ʰ	ə r t̪ʰ	arth (p. 57)	1	
+DENT_RETRO	गुजरात	ɡ ʊ dʒ r aː t̪	ɡ ʊ dʒ r aː t̪	gujarāt (p. 267)	1	
+DENT_RETRO	इज़्ज़त	ɪ z z ə t̪	ɪ z z ə t̪ | ɪ dʒ dʒ ə t̪	izzat (p. 104)	1	
+DENT_RETRO	बरसात	b ə r s aː t̪	b ə r s aː t̪	barsāt (p. 709)	1	
+BREATHY	झगड़ा	dʒʱ ə ɡ ɽ aː	dʒʱ ə ɡ ɽ aː	jhagṛā (p. 388)	1	
+BREATHY	धर्म	d̪ʱ ə r m	d̪ʱ ə r m	dharm (p. 526)	1	
+BREATHY	धूप	d̪ʱ uː p	d̪ʱ uː p	dhūp (p. 532)	1	
+BREATHY	संबंध	s ə m b ə n d̪ʱ	s ə m b ə n d̪ʱ	sam-bandh (p. 967)	1	
+BREATHY	घर	ɡʱ ə r	ɡʱ ə r	ghar (p. 286)	1	
+BREATHY	लगभग	l ə ɡ bʱ ə ɡ	l ə ɡ bʱ ə ɡ	lagbhag (p. 879)	1	
+SIB	स्वागत	s ʋ aː ɡ ə t̪	s ʋ aː ɡ ə t̪	svâgat (p. 1051)	1	
+SIB	सड़क	s ə ɽ ə k	s ə ɽ ə k	saṛak (p. 975)	1	
+SIB	शिक्षा	ʃ ɪ k ʃ aː	ʃ ɪ k ʃ aː	śikṣā (p. 950)	1	ṣ counted as ʃ (project convention; contrasts.csv)
+SIB	स्वर्ग	s ʋ ə r ɡ	s ʋ ə r ɡ	svarg (p. 1050)	1	
+SIB	स्थिति	s t̪ʰ ɪ t̪ iː	s t̪ʰ ɪ t̪ iː	sthiti (p. 1046)	1	s agrees; final i short in McGregor vs G2P iː (rule 6), not the tested contrast
+SIB	स्थान	s t̪ʰ aː n	s t̪ʰ aː n	sthān (p. 1045)	1	
+AFFRIC	चलना	tʃ ə l n aː	tʃ ə l n aː	calnā (p. 307)	1	
+AFFRIC	पंजाब	p ə ɲ dʒ aː b	p ə n dʒ aː b	pañāb (p. 587)	1	ñ = palatal nasal before j (G2P ɲ; Wiktionary n); j lost in the scraped text
+AFFRIC	चढ़ना	tʃ ə ɽʱ n aː	tʃ ə ɽʱ n aː	caṛhnā (p. 300)	1	
+AFFRIC	बचपन	b ə tʃ p ə n	b ə tʃ p ə n	bacpan (p. 697)	1	
+AFFRIC	बिजली	b ɪ dʒ l iː	b ɪ dʒ l iː	bijlī (p. 731)	1	
+AFFRIC	जवाब	dʒ ə ʋ aː b	dʒ ə ʋ aː b	javāb (p. 364)	1	
+Z	मज़बूत	m ə z b uː t̪	m ə z b uː t̪ | m ə dʒ b uː t̪	mazbūt (p. 783)	1	
+Z	ज़रा	z ə r aː	z ə r aː | dʒ ə r aː	zarā (p. 360)	1	
+Z	ग़ज़ल	ɣ ə z ə l	ɣ ə z ə l | ɡ ə z ə l | ɡ ə dʒ ə l	Gazal (p. 250)	1	z agrees (McGregor ġazal)
+Z	ज़रूरत	z ə r uː r ə t̪	z ə r uː r ə t̪ | dʒ ə r uː r ə t̪	zarūrat (p. 361)	1	
+Z	बाज़ार	b aː z aː r	b aː z aː r | b aː dʒ aː r	bāzār (p. 721)	1	
+Z	मज़दूर	m ə z d̪ uː r	m ə z d̪ uː r | m ə dʒ d̪ uː r	mazdūr (p. 783)	1	
+F	सफ़ेद	s ə f eː d̪	s ə f eː d̪ | s ə pʰ eː d̪	safed (p. 982)	1	
+F	फ़ैसला	f ɛː s l aː	f ɛː s l aː | pʰ ɛː s l aː	faislā (p. 689)	1	
+F	हफ़्ता	ɦ ə f t̪ aː	ɦ ə f t̪ aː | ɦ ə pʰ t̪ aː	haftā (p. 1058)	1	
+F	फ़ायदा	f aː j d̪ aː	f aː j d̪ aː | pʰ aː j d̪ aː	fāydā (p. 681)	1	
+F	दफ़्तर	d̪ ə f t̪ ə r	d̪ ə f t̪ ə r | d̪ ə pʰ t̪ ə r	daftar (p. 476)	1	
+FLAP	पहाड़	p ə ɦ aː ɽ	p ə ɦ aː ɽ	pahāṛ (p. 616)	1	
+FLAP	गाड़ी	ɡ aː ɽ iː	ɡ aː ɽ iː	gāṛī (p. 263)	1	
+FLAP	पढ़ाई	p ə ɽʱ aː iː	p ə ɽʱ aː iː	paṛhāī (p. 595)	1	
+FLAP	लड़की	l ə ɽ k iː	l ə ɽ k iː	laṛkī (p. 883)	1	
+FLAP	रगड़ना	r ə ɡ ə ɽ n aː	r ə ɡ ə ɽ n aː	ragaṛnā (p. 850)	1	
+FLAP	पेड़	p eː ɽ	p eː ɽ	peṛ (p. 644)	1	
+VLEN	पहुँचना	p ə ɦ ʊ ɲ tʃ ə n aː	p ə ɦ ʊ̃ tʃ n aː	pahuṁcnā (p. 617)	1	u short agrees; SCHWA disagrees: McGregor deletes the schwa after c, G2P keeps ə; ṁ vs G2P ɲ is the nasal convention
+VLEN	ख़ुश	x ʊ ʃ	x ʊ ʃ | kʰ ʊ ʃ	ḵẖuś (p. 242)	1	
+VLEN	हिंदुस्तान	ɦ ɪ n d̪ ʊ s t̪ aː n	ɦ ɪ n d̪ ʊ s t̪ aː n	hindustān (p. 1071)	1	
+VLEN	कोई	k oː iː	k oː iː	koī (p. 215)	1	
+VLEN	भारतीय	bʱ aː r t̪ iː j	bʱ aː r t̪ iː j ə | bʱ aː r t̪ iː j	bhārătīyă (p. 765)	1	ī long agrees; McGregor ă/ă mark optional vowels
+VLEN	मृत्यु	m r ɪ t̪ j uː	m r ɪ t̪ j uː	mr̥tyu (p. 831)	0	final u short in McGregor; G2P lengthens word-final ʊ (rule 6, follows Wiktionary)
+NASAL	हंस	ɦ ə̃ s	ɦ ə n s	haṃs (p. 1053)	1	ṃ marks nasalisation; McGregor does not separate nasal vowel from nasal consonant
+NASAL	जहाँ	dʒ ə ɦ ãː	dʒ ə ɦ ãː	jahāṁ (p. 365)	1	
+NASAL	वहीं	ʋ ə ɦ ĩː	ʋ ə ɦ ĩː	vahīṁ (p. 912)	1	
+NASAL	यहाँ	j ə ɦ ãː	j ə ɦ ãː	yahāṁ (p. 842)	1	
+NASAL	वहाँ	ʋ ə ɦ ãː	ʋ ə ɦ ãː	vahāṁ (p. 912)	1	
+NASAL	हंसी	ɦ ə̃ s iː	ɦ ə̃ s iː	haṃsī (p. 1054)	1	ṃ marks nasalisation; Ṽ vs VN not separable in the source
+SCHWA	प्रकाश	p r ə k aː ʃ	p r ə k aː ʃ	pra-kāś (p. 652)	1	
+SCHWA	फल	pʰ ə l	pʰ ə l	phal (p. 678)	1	
+SCHWA	पलक	p ə l ə k	p ə l ə k	palak (p. 612)	1	
+SCHWA	दुर्ग	d̪ ʊ r ɡ	d̪ ʊ r ɡ	dur-g (p. 505)	1	
+SCHWA	बहन	b ə ɦ ə n	b ə ɦ ə n	bahn (p. 715)	0	McGregor bahn (schwa deleted); G2P and Wiktionary bəɦən
+SCHWA	प्रदेश	p r ə d̪ eː ʃ	p r ə d̪ eː ʃ	pra-deś (p. 660)	1	

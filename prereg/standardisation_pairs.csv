@@ -1,0 +1,50 @@
+# Standardisation pairs excluded from H1/H2 (prereg §9; review F-M11). Built by W2 by hand on 2026-10-18
+# from prereg/text_verbatim_pairs.csv (pooled over all speakers, no L1 information), nukta-stripped forms.
+# Included: colloquial or lexical variants and spelling variants. Not included (tokens stay): any pair of a
+# predicted type: nasal loss (हैं/है, दिखाएं/दिखाए), added final vowel (कर्नाटक/कर्नाटका), sibilant (भाशा/भासा),
+# affricate (चार/सार, अच्छा/अस्सा), aspiration or breathy loss (खाते/काते, भी/बी), retroflex or flap (बोडो/बोरो,
+# थोडा/थोरा, जाति/जाटि), vowel length (रास्ते/रस्ते, अठारह/अठरह, असम/आसाम), cluster epenthesis (गर्म/गरम,
+# खत्म/खतम, उम्र/उमर), and different words (कई/कोई, मैं/में). MERGE/SPLIT/D rows are not listed (err_phone
+# ignores boundary-only differences).
+text_word,verbatim_word,count_pooled,kind
+वह,वो,1106,colloquial pronoun
+यह,ये,594,colloquial pronoun
+वह,वे,12,pronoun form
+पर,पे,426,colloquial postposition
+कर,के,189,colloquial conjunctive participle
+लेकर,लेके,19,colloquial conjunctive participle
+जाकर,जाके,8,colloquial conjunctive participle
+आकर,आके,4,colloquial conjunctive participle
+लाकर,लाके,3,colloquial conjunctive participle
+होकर,होके,2,colloquial conjunctive participle
+बहुत,बहोत,103,colloquial form
+छः,छे,102,numeral spelling/colloquial
+छः,छह,12,numeral spelling
+छह,छे,12,numeral colloquial
+छ,छे,2,numeral colloquial
+न,ना,89,colloquial particle
+क्योंकि,क्युंकी,27,colloquial spelling
+क्योंकि,क्युंकि,22,colloquial spelling
+क्योंकि,क्यूंकि,12,colloquial spelling
+क्योंकि,क्यूकि,4,colloquial spelling
+क्योंकि,क्यूंकी,4,colloquial spelling
+वही,वोही,2,colloquial form
+इसलिए,इसीलिए,2,lexical variant
+समुद्र,समुंदर,3,lexical variant (tadbhava)
+इलाके,अलाके,3,colloquial form of a loanword
+इलाकों,अलाकों,2,colloquial form of a loanword
+इलाका,अलाका,2,colloquial form of a loanword
+कैसे,कइसे,2,colloquial form
+वगैरह,वगैरा,4,colloquial spelling
+वगैरह,वगेरा,2,colloquial spelling
+वगैरह,वगैर,2,colloquial form
+तेरह,तेरा,3,numeral colloquial
+खरीददारी,खरीदारी,14,spelling variant
+निःशुल्क,निशुल्क,9,visarga spelling
+पेंटिंग,पेन्टिंग,4,English loan spelling
+सिलेंडर,सिलिंडर,4,English loan spelling
+रौशनी,रोशनी,3,spelling variant
+मेलडी,मेलोडी,2,English loan spelling
+बिजनेस,बिजनस,2,English loan spelling
+नॉर्थ,नार्थ,2,English loan spelling
+ऐट,एट,2,English loan spelling

@@ -1,0 +1,24 @@
+# SCHWA_FINAL: L1 lack score coded from primary sources read by W2 (not derivable from inventories).
+# Criterion: lack iff native words of the L1 cannot end in an obstruent.
+# Graded: 1 = no word-final consonants (phonetically); 0.75 = final sonorants only;
+# 0 = word-final obstruents occur; 0.5 = tie = no primary page read or sources disagree (excluded).
+lang,graded,substitution,citation,note
+hin,0,,Ohala 1994 (JIPA 24(1)): 37,"stops in final position are not released"
+asm,0,,Mahanta 2012 (JIPA 42(2)): 222,"word-final obstruents in the examples (gɑt 'body', mɑzɔt)"
+ben,0,,Khan 2010 (JIPA 40(2)): 224,"passage has word-final obstruents (ɛk din); Grierson 1903 (LSI V(2)): 379: Bengali ghar"
+brx,0.5,,none read,"no primary page read for Bodo word-final consonants"
+dgo,0,,Ghai 1980 (ARIPUC 14): 65,"all consonants except j w occur word-finally; final [ə] is non-phonemic"
+guj,0.5,,none read,"no primary page read for Gujarati word-final consonants"
+kan,0.5,,Grierson 1906 (LSI IV): 286,"tie: in Kanarese every word must end in a vowel, but the added short u is often dropped"
+kas,0.5,,none read,"no primary page read for Kashmiri"
+gom,0.5,,none read,"no primary page read for Goan Konkani"
+mai,0.5,,none read,"no primary page read for Maithili"
+mal,0.75,C# -> Cə (enunciative vowel) after obstruents,Namboodiripad & Garellek 2017 (JIPA 47(1)): 112,"words end in a short vowel or a sonorant (p. 112); word-final [ə] is an enunciative vowel after some consonants (p. 115)"
+mar,0,,Grierson 1905 (LSI VII): 21,"in everyday speech the final short a of a polysyllabic word is not pronounced (ghar)"
+npi,0,,Khatiwada 2009 (JIPA 39(3)): 379,"passage has word-final obstruents (bʌtʌs, ek)"
+ory,0.5,,"Guru, Nayak & Sanyal 2025 (Proc. FASAL-15): 185-187; Grierson 1903 (LSI V(2)): 378-379","tie: standard (Katki) Odia adds a final vowel to C-final words (p. 186), but Sambalpuri has C-final words (cor, ɡoɽ, kol; pp. 185, 187); 5 of the 8 LAHAJA Odia speakers live in Bargarh and Sundergarh (western Odisha)"
+pan,0,,Hussain et al. 2020 (JIPA 50(2)): 295,"passage has word-final obstruents (Lyallpuri variety, Pakistan)"
+snd,1,C# -> C + short final vowel,Nihalani 1995 (JIPA 25(2)): 97,"in the transcribed passage native words end in vowels; final consonants only in Perso-Arabic loans (axɪr, kəbul)"
+tam,1,C# -> Cu (epenthetic vowel),Keane 2004 (JIPA 34(1)): 114,"final V+nasal becomes a nasal vowel and liquids take an epenthetic vowel, eliminating consonant-final words in colloquial speech"
+tel,1,C# -> Cu (epenthetic final u),Bhaskararao & Ray 2017 (JIPA 47(2)): 234,"native words end in vowels except /m j/; final /m/ is [ʋ̃], so all native words end in vocoids"
+urd,0.5,,none read,"no primary page read for Urdu"

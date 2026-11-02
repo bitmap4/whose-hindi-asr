@@ -1,0 +1,261 @@
+% Project proposal, typeset with the official ACL style (acl.sty from github.com/acl-org/acl-style-files).
+% Sections follow the five items the course asks for.
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[safe]{tipa}
+\usepackage{pgfgantt}
+\usepackage{placeins}
+\usepackage{capt-of}
+
+\setlist{nosep,leftmargin=*}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\ipa}[1]{[#1]}                 % phonetic realisation
+\newcommand{\phon}[1]{/#1/}                % phoneme
+\newcommand{\tr}[1]{\textit{#1}}           % ISO 15919 transliteration
+
+\title{Project Proposal\\[4pt]Whose Hindi Does ASR Hear? Testing and Mitigating\\First-Language Transfer Errors in Hindi Speech Recognition}
+
+\author{Abhyudit Singh \quad Archit Choudhary \\
+  IIIT Hyderabad \\
+  \texttt{\{abhyudit.singh, archit.choudhary\}@research.iiit.ac.in}}
+
+\begin{document}
+\maketitle
+
+\section{Title, Conference/Journal Name and Publication Year}
+\label{sec:base}
+
+\begin{description}
+  \item[Project title:] Whose Hindi Does ASR Hear? Testing and Mitigating First-Language Transfer Errors in Hindi Speech Recognition.
+  \item[Base paper:] \emph{LAHAJA: A Robust Multi-accent Benchmark for Evaluating Hindi ASR Systems}, by T.~Javed, J.~Nawale, S.~Joshi, E.~George, K.~Bhogale, D.~Mehendale and M.~M.~Khapra \citep{javed2024lahaja}.
+  \item[Conference:] Interspeech 2024 (Proc.\ Interspeech 2024, pp.~2320--2324, DOI 10.21437/Interspeech.2024-2376).
+  \item[Publication year:] 2024.
+\end{description}
+
+\paragraph{What the base paper does.} LAHAJA contains 12.5\,h of Hindi from 132 speakers (122 non-native) in 83 districts. Their first languages (L1s) cover 19 of India's 22 scheduled languages across four language families. The speech covers read sentences, requests to voice assistants (payments, groceries, government services), extempore answers and lists of named entities. The paper benchmarks MMS, Whisper, Azure and Google Chirp, trains Conformer models, and reports word error rate (WER) by L1 and by content category.
+
+\paragraph{What it leaves open.} The best model in the paper has 20.5\% WER for Assamese-L1 speakers and 10.5\% for Urdu- and Sindhi-L1 speakers. The paper explains this gap only as a hypothesis, the influence of the speaker's primary language, and it reports results it cannot explain: Kannada- and Malayalam-L1 speakers do better than expected. Apart from WER breakdowns, its error analysis is a table of six examples.
+
+\paragraph{What this project adds.} We test that hypothesis at the level of individual speech sounds, and use the result to reduce errors for the worst-served L1 groups. Accent gaps in ASR are well documented \citep{koenecke2020racial,javed2023svarah}, and regional Hindi has been studied for native speakers \citep{bhanushali2022gramvaani}. Later work on LAHAJA categorises errors by type but not by L1 \citep{kumar2026postasr}, and work on non-native Hindi addresses grammatical errors without ASR \citep{behera2025hilearners}. To our knowledge, no work tests L1 transfer as a cause of Hindi ASR errors. We use LAHAJA as a test bed; we do not reimplement it.
+
+\section{Objectives to be Achieved}
+\label{sec:obj}
+
+Hindi ASR now fronts payment and e-governance services. The 2011 Census counts 163M second- or third-language speakers of Hindi in addition to 528M first-language speakers \citep{javed2024lahaja}. On LAHAJA, Google Chirp reaches 52.3\% WER on requests to government services and 63.2\% on named entities. A team that deploys Hindi ASR needs to know which users fail, on which sounds, and which data to collect. Our objectives:
+
+\begin{description}
+  \item[O1] \textbf{Predict.} For each of the 19 L1s, write down which Hindi contrasts the L1 lacks, from phoneme inventories, and commit the predictions with a date before any error analysis.
+  \item[O2] \textbf{Test.} Test each prediction against phone-level ASR errors (\S\ref{sec:procedure}).
+  \item[O3] \textbf{Decompose.} Tag every error with one of five linguistic levels (Table~\ref{tab:levels}) and report how much of each L1 group's WER gap each level explains.
+  \item[O4] \textbf{Attribute.} For 300 sampled error tokens, estimate automatically, with a phone recogniser and acoustic measures, if the speaker produced an L1-shaped sound or the model failed on a standard one.
+  \item[O5] \textbf{Mitigate.} Reduce worst-L1-group WER by at least 15\% relative, with no increase in average WER on LAHAJA or on native Hindi speech.
+  \item[O6] \textbf{Release.} Publish an L1 transfer atlas for Hindi ASR (which contrasts fail for which L1), per-utterance error tags, code and the fine-tuned model.
+\end{description}
+
+\paragraph{Pre-registered hypotheses.}
+\begin{description}
+  \item[H1] The transfer interaction $\beta_3$ in Eq.~\ref{eq:glmm} is positive for at least half of the tested contrasts after Holm correction \citep{holm1979}.
+  \item[H2] Phonological distance between L1 and Hindi predicts speaker WER better than language family or region does. This would explain the Kannada and Malayalam result.
+  \item[H3] (Exploratory.) At gender-agreement sites, ASR systems change the transcribed form to its gender counterpart more often for speakers whose L1 has no grammatical gender (Bengali, Assamese, Odia).
+\end{description}
+
+\section{Datasets: List, Availability and Download Status}
+\label{sec:data}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}YY>{\raggedright\arraybackslash}p{3.2cm}c@{}}
+\toprule
+\textbf{Dataset} & \textbf{Role in this project} & \textbf{Size} & \textbf{Availability, licence} & \textbf{Downloaded} \\
+\midrule
+LAHAJA \citep{javed2024lahaja} & Main test bed; speaker L1, state, district & 12.5\,h, 132 speakers, 19 L1s; 3--12 speakers and 14.8--61.1 min per L1 & Public on Hugging Face (gated, free); CC BY 4.0 & No \\
+IndicVoices, Hindi \citep{javed2024indicvoices} & Native-Hindi control; fine-tuning & 71\,h transcribed in v1$^\dagger$ & Public on Hugging Face (gated, free); CC BY 4.0 & No \\
+IndicVoices, L1 subsets (as, bn, or, ne, brx, ta) & L1-exposure experiment & 81--106\,h transcribed per language in v1$^\dagger$ & Same as above & No \\
+PHOIBLE 2.0 \citep{moran2019phoible} & Phoneme inventories for the predictions & 3,000+ inventories, 2,100+ languages & Public on GitHub; CC BY 4.0 & No \\
+Hindi Wikipedia dump & Word frequencies & Text & Public (Wikimedia); CC BY-SA & No \\
+\bottomrule
+\end{tabularx}
+\caption{Datasets. All are public and free; none is downloaded as of 9 October 2026. $^\dagger$Sum of the train, validation and test splits reported for the first release; the current release has 11.2K transcribed hours over 22 languages.}
+\label{tab:data}
+\end{table*}
+
+Table~\ref{tab:data} lists the datasets. All of them are available; LAHAJA and IndicVoices need a free access request on Hugging Face.
+
+\paragraph{Is the data sufficient?} The L1-exposure experiment needs 20\,h per L1; the first IndicVoices release alone has 81--106\,h for each L1 we use. The main analysis needs only LAHAJA and PHOIBLE. The binding constraint is LAHAJA's 3--12 speakers per L1, which we address by pooling L1s that lack the same contrast (\S\ref{sec:procedure}).
+
+\paragraph{No manual labelling.} We do not label, annotate or transcribe any data by hand. Every label comes from the public datasets in Table~\ref{tab:data} (LAHAJA transcripts and speaker metadata, PHOIBLE inventories) or from automatic tools (G2P, aligners, phone recognisers, acoustic measures).
+
+\paragraph{Models.} We use only open models: Whisper large-v3 \citep{radford2023whisper}, MMS-1B \citep{pratap2024mms}, the LAHAJA Conformer M3 \citep{javed2024lahaja}, a wav2vec2 XLSR phoneme recogniser \citep{xu2022zeroshot}, the Allosaurus phone recogniser \citep{li2020allosaurus}, and Indic Parler-TTS\footnote{\url{https://huggingface.co/ai4bharat/indic-parler-tts} (Apache 2.0).} \citep{lyth2024parler}.
+
+\section{Linguistic Aspects and Their Exploration/Analysis Plan}
+\label{sec:ling}
+
+We treat each ASR error as linguistic evidence. Our predictions come from contrastive analysis \citep{lado1957}, refined by the Speech Learning Model \citep{flege1995} and PAM-L2 \citep{best2007}: two L2 sounds that map onto a single L1 category are the most likely to merge.
+
+\subsection{Linguistic levels}
+
+Table~\ref{tab:levels} lists the five levels we analyse, with our prediction and the test for each.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+\textbf{Level} & \textbf{Linguistic aspect} & \textbf{Prediction} & \textbf{Exploration / test} \\
+\midrule
+Segmental phonology & L1 inventory lacks a Hindi contrast & Speakers merge it; errors cluster on words that contain it & Phone confusion matrices per L1; Eq.~\ref{eq:glmm} \\
+Prosody & Syllable-timed rhythm (Dravidian L1s); lexical tone (Punjabi, Bodo); speech rate & More word-split and word-merge errors & \%V, $\Delta$C \citep{ramus1999}, nPVI-V \citep{grabe2002} and rate per speaker vs.\ split/merge rate \\
+Morphosyntax & No grammatical gender in Bengali, Assamese, Odia; semantic gender in Dravidian & Non-standard agreement (\tr{merā}/\tr{merī}, \tr{thā}/\tr{thī}), dropped ergative \tr{ne}; the ASR language model ``repairs'' it & Compare the hypothesis with verbatim and normalised references; count repairs apart from errors (H3) \\
+Lexicon & Code-mixed English; named entities; L1 words & Rare words replaced by frequent Hindi words (\tr{Anś} $\rightarrow$ \tr{Āj} in LAHAJA) & Log-frequency of hypothesis word minus reference word; entity error rate \\
+Orthography & Devanagari variants: nukta, anusvara vs.\ half-nasal, English loan spellings & Spelling noise inflates WER and can look like an accent effect & WER before and after normalisation; CER; phone error rate \\
+\bottomrule
+\end{tabularx}
+\caption{Linguistic levels, predictions and tests. Transliteration follows ISO 15919.}
+\label{tab:levels}
+\end{table*}
+
+\subsection{Contrastive predictions}
+
+Table~\ref{tab:predictions} shows the form of the predictions. In weeks 1--2 we extend it to all 19 L1s from PHOIBLE \citep{moran2019phoible}, with published grammars where PHOIBLE has no inventory.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lYYl@{}}
+\toprule
+\textbf{L1 (family)} & \textbf{Hindi contrast at risk} & \textbf{Predicted realisation} & \textbf{Example} \\
+\midrule
+Assamese (IA) & Dental vs.\ retroflex stops; affricates \phon{t\textesh}, \phon{d\textyogh}; sibilants & One alveolar stop series; \phon{t\textesh} $\rightarrow$ \ipa{s}, \phon{d\textyogh} $\rightarrow$ \ipa{z}; \phon{s} $\rightarrow$ \ipa{x} & \tr{cāy} `tea' $\rightarrow$ \ipa{sai} \\
+Bengali (IA) & \phon{s} vs.\ \phon{\textesh}; \phon{\textscriptv}; \phon{\textschwa} & \phon{s} $\rightarrow$ \ipa{\textesh}; \phon{\textscriptv} $\rightarrow$ \ipa{b}; \phon{\textschwa} $\rightarrow$ \ipa{\textopeno} & \tr{sab} `all' $\rightarrow$ \ipa{\textesh\textopeno b} \\
+Nepali (IA) & Three sibilants \tr{ś}, \tr{\d{s}}, \tr{s}; \phon{t\textesh} & All sibilants $\rightarrow$ \ipa{s}; \phon{t\textesh} $\rightarrow$ \ipa{ts} & \tr{Śo\d{n}itpur} $\rightarrow$ ``Chaunitpur'' (LAHAJA) \\
+Punjabi (IA) & Breathy-voiced stops \phon{b\textsuperscript{\texthth}}, \phon{d\textsuperscript{\texthth}}, \phon{g\textsuperscript{\texthth}} & Replaced by tone and devoicing & \tr{ghar} `house' $\rightarrow$ \ipa{k\textipa{\`@}r} \\
+Tamil (Dr) & Voicing and aspiration in stops & No aspiration; voicing set by position in the word & \tr{Bhārat} $\rightarrow$ \ipa{pa\textlengthmark rat} \\
+Kannada, Malayalam (Dr) & As Tamil, but Sanskrit aspirates kept in loanwords & Smaller loss than Tamil; candidate explanation for LAHAJA's surprise (H2) & -- \\
+Telugu, Malayalam (Dr) & Hindi schwa deletion \citep{ohala1983}; word-final consonants & Schwas kept, final vowel added, extra word breaks & \tr{Meghālaya} $\rightarrow$ ``Mai kha li ya'' (LAHAJA) \\
+Urdu, Sindhi (IA) & Inventory close to Hindi & Few transfer errors & Control group \\
+\bottomrule
+\end{tabularx}
+\caption{Sample contrastive predictions (IA = Indo-Aryan, Dr = Dravidian). Quoted outputs are errors reported by \citet{javed2024lahaja}. All rows are hypotheses to be verified against PHOIBLE before testing.}
+\label{tab:predictions}
+\end{table*}
+
+\subsection{Analysis plan}
+\label{sec:procedure}
+
+\begin{enumerate}
+  \item \textbf{Decoding.} Transcribe LAHAJA with Whisper large-v3, the LAHAJA M3 Conformer and MMS. Normalise the text and compute WER and CER per utterance and per L1.
+  \item \textbf{Phone alignment.} Convert reference and hypothesis to phones with a rule-based Hindi G2P that applies schwa deletion \citep{ohala1983}. Align them by edit distance and build a phone confusion matrix per L1.
+  \item \textbf{Pre-registration.} Commit the 19-L1 prediction table with a date before step 4, so that the predictions cannot be fitted to the data.
+  \item \textbf{Transfer test.} For each contrast, fit a token-level mixed-effects logistic regression \citep{bates2015lme4}:
+  \begin{equation}
+  \begin{split}
+  \operatorname{logit} P(e_t = 1) ={}& \beta_0 + \beta_1 C_w + \beta_2 L_s \\
+  &+ \beta_3 C_w L_s + \beta_4 \log f_w \\
+  &+ \beta_5 r_s + u_s + v_w
+  \end{split}
+  \label{eq:glmm}
+  \end{equation}
+  where $t$ is a token of word $w$ said by speaker $s$; $e_t = 1$ if the token is misrecognised; $C_w = 1$ if $w$ contains the contrast; $L_s = 1$ if the speaker's L1 lacks it; $f_w$ is word frequency; $r_s$ is speech rate; $u_s$ and $v_w$ are random intercepts. $\beta_3$ is the transfer effect. We pool all speakers whose L1 lacks the same contrast and report effect sizes with confidence intervals.
+  \item \textbf{Speaker or model.} Sample 300 error tokens, stratified by contrast and L1. Force-align them, run the phoneme recogniser on each token (Allosaurus as a check), and measure the sound automatically (H1--H2 for breathy voice, F3 lowering for retroflexion, VOT and vowel duration). This is a validation analysis, not a confirmatory test.
+  \item \textbf{Agreement (H3, exploratory).} Find gender-agreement words in the LAHAJA transcripts automatically and compare, per L1 group, how often each ASR system outputs the same form or its gender counterpart. The transcripts may themselves normalise agreement; we report this as a limit.
+  \item \textbf{Distance vs.\ family.} Compute L1--Hindi contrast overlap from PHOIBLE and compare models of speaker WER that use distance, family or region (AIC, leave-one-L1-out error) to test H2.
+  \item \textbf{Prosody.} Force-align with the MMS aligner, compute rhythm metrics and speech rate per speaker, and relate them to split and merge errors.
+\end{enumerate}
+
+\subsection{From analysis to mitigation}
+
+We split LAHAJA speakers 50/50 within each L1: one half to choose the mitigation, the other to test it. The decision gate (\S\ref{sec:plan}) selects among:
+\begin{itemize}
+  \item \textbf{Transfer-rule augmentation} (if phonology dominates): apply the confirmed rules to Hindi text (for Assamese, \phon{t\textesh} $\rightarrow$ \ipa{s}), synthesise it with Indic Parler-TTS, and train with the standard Hindi label, so the model maps the accented sound to the intended word.
+  \item \textbf{L1 exposure} (tests LAHAJA's untested explanation of why its multilingual model wins): add 20\,h of IndicVoices speech in the speaker's L1 to Hindi fine-tuning, against 20\,h of extra Hindi as a control.
+  \item \textbf{Entity biasing} (if lexical errors dominate): contextual biasing with lists of districts, government schemes and bank names.
+\end{itemize}
+The base model is Whisper-medium or MMS-1B with LoRA \citep{hu2022lora} or adapters, which fits on one 24\,GB GPU. We report worst-L1 WER, the best-to-worst gap, average WER, entity error rate (the share of numbers, dates and names that are wrong), and WER on native Hindi from IndicVoices.
+
+\section{Project Execution Plan}
+\label{sec:plan}
+
+\begin{figure*}[t]
+\centering
+\begin{ganttchart}[
+    x unit=1.3cm,
+    y unit title=0.5cm,
+    y unit chart=0.5cm,
+    hgrid={*1{draw=black!10}},
+    vgrid={*1{draw=black!15}},
+    title/.append style={draw=none, fill=none},
+    title label font=\footnotesize,
+    bar label font=\footnotesize,
+    milestone label font=\footnotesize\bfseries,
+    bar/.append style={fill=black!20, draw=black!60},
+    bar height=0.55,
+    milestone/.append style={fill=black},
+    milestone height=0.55
+  ]{1}{7}
+  \gantttitle{Week starting (2026)}{7} \\
+  \gantttitle{12 Oct}{1} \gantttitle{19 Oct}{1} \gantttitle{26 Oct}{1} \gantttitle{2 Nov}{1}
+  \gantttitle{9 Nov}{1} \gantttitle{16 Nov}{1} \gantttitle{23 Nov}{1} \\
+  \ganttbar{Data access; baseline decoding (AS)}{1}{1} \\
+  \ganttbar{Contrastive predictions; pre-registration (AC)}{1}{2} \\
+  \ganttbar{G2P and phone alignment (AS)}{2}{2} \\
+  \ganttbar{Five-level error tagging (AS+AC)}{3}{3} \\
+  \ganttbar{Regression; automatic phone check (AS+AC)}{4}{4} \\
+  \ganttmilestone{Gate: choose mitigation (8 Nov)}{4} \\
+  \ganttbar{Build and train mitigation (AS)}{5}{6} \\
+  \ganttbar{Worst-group and entity evaluation (AC)}{6}{6} \\
+  \ganttbar{Report, atlas and code release (AS+AC)}{7}{7}
+\end{ganttchart}
+\caption{Execution plan. AS = Abhyudit Singh, AC = Archit Choudhary. The analysis ends at the gate; the mitigation follows.}
+\label{fig:plan}
+\end{figure*}
+
+Figure~\ref{fig:plan} shows the plan: seven weeks from 12 October to 29 November 2026. We assume a final deadline at the end of November and will shift the dates if the course deadline differs.
+
+\paragraph{Roles.} Abhyudit Singh owns decoding, the G2P and alignment pipeline, fine-tuning and augmentation. Archit Choudhary owns the contrastive predictions, the regression models, the prosody metrics and the evaluation. Both write the report.
+
+\paragraph{Decision gate (8 November).} If at least half of the phonological predictions hold, we build transfer-rule augmentation; if lexical and entity errors dominate, we build entity biasing. The L1-exposure run happens in both cases.
+
+\paragraph{Deliverables.} Week 2: dated prediction table. Week 4: transfer test results and error decomposition. Week 6: mitigation results. Week 7: report, L1 transfer atlas, error tags, code and model.
+
+\paragraph{Risks.} Table~\ref{tab:risks} lists the main risks. Two limits remain: predictions from inventories ignore allophony and the speaker's exposure to Hindi, and synthesised accented speech may not match real L2 speech.
+
+\par\medskip
+\noindent\begin{minipage}{\columnwidth}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{@{}YY@{}}
+\toprule
+\textbf{Risk} & \textbf{Fallback} \\
+\midrule
+Gated access is slow & Request on day 1; build the pipeline on other Hindi audio meanwhile \\
+Few tokens per contrast per L1 & Pool L1s that lack the same contrast; report confidence intervals \\
+G2P errors add noise & Check the G2P against a public pronunciation lexicon (Wiktionary) \\
+TTS cannot produce L1-shaped sounds & Use L1 exposure and entity biasing, which need no TTS \\
+No 24\,GB GPU & Whisper-small with LoRA \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Risks and fallbacks.}
+\label{tab:risks}
+\end{minipage}
+\medskip
+
+\paragraph{Data ethics.} LAHAJA was collected with informed consent and ethics approval \citep{javed2024lahaja}. We report results at group level only, do not try to identify speakers, and frame accent effects as failures of the system, not of the speakers.
+
+
+\FloatBarrier
+\bibliography{refs}
+
+\end{document}

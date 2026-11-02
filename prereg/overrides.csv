@@ -1,0 +1,12 @@
+# Hand overrides of derived values (prereg §4). Each row: primary source read by W2, with page.
+# Secondary sources (Wikipedia, citations of citations) are not used. Without a readable primary
+# source the mechanical value is kept (see docs/phonology.md §5 for cells left mechanical).
+lang,contrast,field,value,reason,citation
+ory,FLAP,graded,0,"Odia /ɖ ɖʱ/ are pronounced [ɽ ɽʱ] (Cuttack paṛiba 'it will fall'); [ɽ] occurs where Hindi has it. Grierson adds that the ṛ sound disappears further south (Puri paḍiba).","Grierson 1903 (Linguistic Survey of India V(2)): 379"
+mal,FLAP,graded,0,"Word-medially /ʈ/ and /ɖ/ are both voiced and usually realized as [ɽ].","Namboodiripad & Garellek 2017 (JIPA 47(1)): 112"
+npi,FLAP,graded,0,"After a vowel the voiced retroflex /ɖ/ is a retroflex flap [ɽ]; PHOIBLE 2204 lists it as an allophone.","Khatiwada 2009 (JIPA 39(3)): 374"
+tel,FLAP,graded,0,"Intervocalic singleton /ɖ/ and /ɖʱ/ have flap pronunciation [ɽ ɽʱ].","Bhaskararao & Ray 2017 (JIPA 47(2)): 235"
+guj,VLEN,graded,1,"Gujarati has eight clear vowels /i e ɛ a ɔ o u ə/: one high front and one high back vowel, no length or tense/lax pair.","Fischer-Jørgensen 1968 (ARIPUC 2): 35"
+mar,VLEN,graded,1,"Length of i and u is set by position (long in the penultimate before a silent a, short before a full nasal and when the word is inflected), so there is no lexical length contrast.","Grierson 1905 (Linguistic Survey of India VII): 22"
+ben,SIB_S,graded,1,"Kolkata Standard Bengali does not contrast /ʃ/ and /s/ (stated in contrast to the Bangladeshi Standard).","Khan 2010 (JIPA 40(2)): 224"
+tam,SIB_SH,substitution,"ʃ -> s or tʃ","Tamil has no /ʃ/ phoneme; [s] is the most common intervocalic realization of the postalveolar affricate and alternates with [tʃ], so Hindi ʃ is expected as [s] or [tʃ].","Keane 2004 (JIPA 34(1)): 112"
