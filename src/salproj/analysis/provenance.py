@@ -145,7 +145,7 @@ def prereg_hashes() -> dict[str, str]:
 
 
 def provenance(**extra) -> dict:
-    return {"date_utc": datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"),
+    return {"date_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "git": git_info(), "versions": package_versions(), "prereg_sha256": prereg_hashes(),
             **extra}
 
