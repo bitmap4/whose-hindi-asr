@@ -42,7 +42,7 @@ MODELS: dict[str, dict] = {
     # One run produces both outputs (same encoder, two decoder heads).
     "lahaja-m3": {
         "hf_id": "https://lahaja.objectstore.e2enetworks.net/m3.nemo",
-        "revision": "sha256:PENDING",
+        "revision": "sha256:f9b9d4f03e2f4191749cd18d9f9c7a5e06cb057d660b928b180b85de54705c52",
         "path": "data/lahaja_models/m3.nemo",
         "params": {"decoders": ["ctc", "rnnt"], "decoding": "greedy (NeMo ctc_decoding / rnnt greedy_batch)",
                    "dither": 0.0, "pad_to": 0, "dtype": "float32", "lm": None},
