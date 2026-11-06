@@ -1,0 +1,90 @@
+{
+  "git_sha": "8b4b27ba8c5152e9aa0eb53529ee6e77a65e4fad",
+  "date_utc": "2026-11-22T01:04:22+00:00",
+  "output": "lahaja-m3-ctc",
+  "hyp_field": "hyp_ctc",
+  "decode_git_sha": "44f6263e6a6f03a81aef4b6c96a2912745afc947",
+  "hf_id": "https://lahaja.objectstore.e2enetworks.net/m3.nemo",
+  "revision": "sha256:f9b9d4f03e2f4191749cd18d9f9c7a5e06cb057d660b928b180b85de54705c52",
+  "params": {
+    "decoders": [
+      "ctc",
+      "rnnt"
+    ],
+    "decoding": "greedy (NeMo ctc_decoding / rnnt greedy_batch)",
+    "dither": 0.0,
+    "pad_to": 0,
+    "dtype": "float32",
+    "lm": null
+  },
+  "batch_size": 1,
+  "gpu": [
+    "NVIDIA GeForce RTX 2080 Ti"
+  ],
+  "shard_gpu_host": [
+    [
+      0,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode046"
+    ],
+    [
+      1,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode053"
+    ],
+    [
+      2,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode053"
+    ],
+    [
+      3,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode053"
+    ],
+    [
+      4,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode046"
+    ],
+    [
+      5,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode053"
+    ],
+    [
+      6,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode053"
+    ],
+    [
+      7,
+      "NVIDIA GeForce RTX 2080 Ti",
+      "gnode053"
+    ]
+  ],
+  "torch": "2.2.2+cu121",
+  "transformers": "4.46.3",
+  "nemo": "1.23.0",
+  "seed": 0,
+  "nshards": 8,
+  "decode_dates_utc": [
+    "2026-11-22T00:57:10+00:00",
+    "2026-11-22T00:57:39+00:00",
+    "2026-11-22T00:57:44+00:00",
+    "2026-11-22T00:59:59+00:00",
+    "2026-11-22T01:00:30+00:00",
+    "2026-11-22T01:00:43+00:00",
+    "2026-11-22T01:02:51+00:00",
+    "2026-11-22T01:03:41+00:00"
+  ],
+  "decode_seconds_total": 1348.2,
+  "n_utts": 6152,
+  "dataset": "ai4bharat/Lahaja",
+  "dataset_revision": "d4ffd2ecbdd933e37c917ddcf620eef159ceb3a7",
+  "fields": {
+    "ref_verbatim": "LAHAJA `verbatim`",
+    "ref_normalized": "LAHAJA `normalized`",
+    "ref_text": "LAHAJA `text` (normalized minus [..] glosses/tags)"
+  }
+}

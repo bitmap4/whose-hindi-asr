@@ -1,0 +1,8 @@
+{
+  "git_sha": "44f6263e6a6f03a81aef4b6c96a2912745afc947",
+  "date_utc": "2026-11-22T01:04:40+00:00",
+  "script": "python -m salproj.decode score",
+  "decodes": "lahaja-m3-ctc.jsonl.gz",
+  "normalisation": "salproj.data.normalize_min",
+  "jiwer": "4.0.0"
+}
