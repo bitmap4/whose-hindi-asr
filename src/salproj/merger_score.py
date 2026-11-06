@@ -51,7 +51,9 @@ def cmd_score(args) -> None:
     ref = pd.read_json(args.decodes_ref, lines=True, compression="gzip")[["utt_id", "ref_text", "speaker_id"]]
     df = df.merge(ref, on="utt_id", validate="1:1")
     lack = lacking(args.predictions)
-    conds = [c for c in ("greedy", "lm", "oracle", "detected", "all", "placebo") if c in df.columns]
+    known = ("greedy", "lm", "oracle", "detected", "all", "placebo")
+    conds = [c for c in known if c in df.columns]
+    conds += [c for c in df.columns if c not in conds and c not in ("utt_id", "l1", "ref_text", "speaker_id")]
 
     def groups(l1: str) -> list[str]:
         if l1 == "Hindi":
