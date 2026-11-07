@@ -1,0 +1,679 @@
+contrast,cost,L,ref,hyp,n
+CORONAL_NE,unit,0.0,dʒ,<del or ambiguous>,35
+CORONAL_NE,unit,0.0,dʒ,b,1
+CORONAL_NE,unit,0.0,dʒ,dʒʱ,3
+CORONAL_NE,unit,0.0,dʒ,d̪,3
+CORONAL_NE,unit,0.0,dʒ,d̪ʱ,1
+CORONAL_NE,unit,0.0,dʒ,j,1
+CORONAL_NE,unit,0.0,dʒ,s,6
+CORONAL_NE,unit,0.0,dʒ,tʃ,11
+CORONAL_NE,unit,0.0,dʒ,z,124
+CORONAL_NE,unit,0.0,dʒ,ɡ,1
+CORONAL_NE,unit,0.0,dʒ,ɦ,2
+CORONAL_NE,unit,0.0,dʒ,ʃ,1
+CORONAL_NE,unit,0.0,dʒ,ʋ,1
+CORONAL_NE,unit,0.0,dʒʱ,<del or ambiguous>,3
+CORONAL_NE,unit,0.0,dʒʱ,dʒ,2
+CORONAL_NE,unit,0.0,dʒʱ,tʃ,1
+CORONAL_NE,unit,0.0,d̪,<del or ambiguous>,33
+CORONAL_NE,unit,0.0,d̪,b,1
+CORONAL_NE,unit,0.0,d̪,bʱ,1
+CORONAL_NE,unit,0.0,d̪,dʒ,1
+CORONAL_NE,unit,0.0,d̪,d̪ʱ,11
+CORONAL_NE,unit,0.0,d̪,l,2
+CORONAL_NE,unit,0.0,d̪,p,1
+CORONAL_NE,unit,0.0,d̪,r,1
+CORONAL_NE,unit,0.0,d̪,t̪,10
+CORONAL_NE,unit,0.0,d̪,t̪ʰ,19
+CORONAL_NE,unit,0.0,d̪,ɖ,7
+CORONAL_NE,unit,0.0,d̪,ɡ,2
+CORONAL_NE,unit,0.0,d̪,ɽ,1
+CORONAL_NE,unit,0.0,d̪,ʈ,1
+CORONAL_NE,unit,0.0,d̪ʱ,<del or ambiguous>,6
+CORONAL_NE,unit,0.0,d̪ʱ,d̪,5
+CORONAL_NE,unit,0.0,d̪ʱ,kʰ,1
+CORONAL_NE,unit,0.0,d̪ʱ,t̪,3
+CORONAL_NE,unit,0.0,tʃ,<del or ambiguous>,15
+CORONAL_NE,unit,0.0,tʃ,dʒ,14
+CORONAL_NE,unit,0.0,tʃ,dʒʱ,1
+CORONAL_NE,unit,0.0,tʃ,k,2
+CORONAL_NE,unit,0.0,tʃ,s,3
+CORONAL_NE,unit,0.0,tʃ,tʃʰ,6
+CORONAL_NE,unit,0.0,tʃ,t̪,1
+CORONAL_NE,unit,0.0,tʃʰ,<del or ambiguous>,5
+CORONAL_NE,unit,0.0,tʃʰ,tʃ,4
+CORONAL_NE,unit,0.0,tʃʰ,ʈʰ,1
+CORONAL_NE,unit,0.0,t̪,<del or ambiguous>,38
+CORONAL_NE,unit,0.0,t̪,d̪,10
+CORONAL_NE,unit,0.0,t̪,d̪ʱ,4
+CORONAL_NE,unit,0.0,t̪,eː,1
+CORONAL_NE,unit,0.0,t̪,k,1
+CORONAL_NE,unit,0.0,t̪,kʰ,1
+CORONAL_NE,unit,0.0,t̪,n,2
+CORONAL_NE,unit,0.0,t̪,p,1
+CORONAL_NE,unit,0.0,t̪,pʰ,1
+CORONAL_NE,unit,0.0,t̪,r,3
+CORONAL_NE,unit,0.0,t̪,s,1
+CORONAL_NE,unit,0.0,t̪,tʃ,1
+CORONAL_NE,unit,0.0,t̪,t̪ʰ,16
+CORONAL_NE,unit,0.0,t̪,ɖ,1
+CORONAL_NE,unit,0.0,t̪,ə,1
+CORONAL_NE,unit,0.0,t̪,ʈ,8
+CORONAL_NE,unit,0.0,t̪,ʈʰ,2
+CORONAL_NE,unit,0.0,t̪ʰ,<del or ambiguous>,9
+CORONAL_NE,unit,0.0,t̪ʰ,d̪,1
+CORONAL_NE,unit,0.0,t̪ʰ,s,1
+CORONAL_NE,unit,0.0,t̪ʰ,tʃ,1
+CORONAL_NE,unit,0.0,t̪ʰ,t̪,11
+CORONAL_NE,unit,0.0,t̪ʰ,ɦ,1
+CORONAL_NE,unit,0.0,t̪ʰ,ʈ,3
+CORONAL_NE,unit,0.0,ɖ,<del or ambiguous>,50
+CORONAL_NE,unit,0.0,ɖ,dʒ,4
+CORONAL_NE,unit,0.0,ɖ,d̪,14
+CORONAL_NE,unit,0.0,ɖ,l,1
+CORONAL_NE,unit,0.0,ɖ,m,1
+CORONAL_NE,unit,0.0,ɖ,n,1
+CORONAL_NE,unit,0.0,ɖ,r,6
+CORONAL_NE,unit,0.0,ɖ,s,1
+CORONAL_NE,unit,0.0,ɖ,z,1
+CORONAL_NE,unit,0.0,ɖ,ə,1
+CORONAL_NE,unit,0.0,ɖ,ɽ,7
+CORONAL_NE,unit,0.0,ɖ,ʈ,19
+CORONAL_NE,unit,0.0,ɖ,ʈʰ,1
+CORONAL_NE,unit,0.0,ɖʱ,<del or ambiguous>,1
+CORONAL_NE,unit,0.0,ɖʱ,d̪ʱ,4
+CORONAL_NE,unit,0.0,ɖʱ,ɽʱ,1
+CORONAL_NE,unit,0.0,ʈ,<del or ambiguous>,58
+CORONAL_NE,unit,0.0,ʈ,dʒ,4
+CORONAL_NE,unit,0.0,ʈ,d̪,1
+CORONAL_NE,unit,0.0,ʈ,j,1
+CORONAL_NE,unit,0.0,ʈ,k,2
+CORONAL_NE,unit,0.0,ʈ,n,1
+CORONAL_NE,unit,0.0,ʈ,p,2
+CORONAL_NE,unit,0.0,ʈ,r,5
+CORONAL_NE,unit,0.0,ʈ,t̪,12
+CORONAL_NE,unit,0.0,ʈ,t̪ʰ,1
+CORONAL_NE,unit,0.0,ʈ,ɖ,13
+CORONAL_NE,unit,0.0,ʈ,ə,1
+CORONAL_NE,unit,0.0,ʈ,ɛː,1
+CORONAL_NE,unit,0.0,ʈ,ɡ,1
+CORONAL_NE,unit,0.0,ʈ,ɦ,1
+CORONAL_NE,unit,0.0,ʈ,ɽ,1
+CORONAL_NE,unit,0.0,ʈ,ʃ,1
+CORONAL_NE,unit,0.0,ʈ,ʈʰ,11
+CORONAL_NE,unit,0.0,ʈ,ʋ,1
+CORONAL_NE,unit,0.0,ʈʰ,<del or ambiguous>,6
+CORONAL_NE,unit,0.0,ʈʰ,d̪,1
+CORONAL_NE,unit,0.0,ʈʰ,kʰ,1
+CORONAL_NE,unit,0.0,ʈʰ,pʰ,1
+CORONAL_NE,unit,0.0,ʈʰ,t̪ʰ,2
+CORONAL_NE,unit,0.0,ʈʰ,ɖ,1
+CORONAL_NE,unit,0.0,ʈʰ,ɽ,1
+CORONAL_NE,unit,0.0,ʈʰ,ʈ,1
+CORONAL_NE,unit,1.0,dʒ,<del or ambiguous>,8
+CORONAL_NE,unit,1.0,dʒ,n,1
+CORONAL_NE,unit,1.0,dʒ,s,6
+CORONAL_NE,unit,1.0,dʒ,tʃ,3
+CORONAL_NE,unit,1.0,dʒ,tʃʰ,1
+CORONAL_NE,unit,1.0,dʒ,z,15
+CORONAL_NE,unit,1.0,dʒ,ʋ,2
+CORONAL_NE,unit,1.0,dʒʱ,<del or ambiguous>,1
+CORONAL_NE,unit,1.0,d̪,<del or ambiguous>,13
+CORONAL_NE,unit,1.0,d̪,d̪ʱ,1
+CORONAL_NE,unit,1.0,d̪,k,1
+CORONAL_NE,unit,1.0,d̪,l,1
+CORONAL_NE,unit,1.0,d̪,t̪,3
+CORONAL_NE,unit,1.0,d̪,t̪ʰ,1
+CORONAL_NE,unit,1.0,d̪,ɖ,6
+CORONAL_NE,unit,1.0,d̪,ʈ,3
+CORONAL_NE,unit,1.0,d̪ʱ,<del or ambiguous>,2
+CORONAL_NE,unit,1.0,d̪ʱ,d̪,1
+CORONAL_NE,unit,1.0,tʃ,<del or ambiguous>,14
+CORONAL_NE,unit,1.0,tʃ,dʒ,2
+CORONAL_NE,unit,1.0,tʃ,d̪,1
+CORONAL_NE,unit,1.0,tʃ,s,16
+CORONAL_NE,unit,1.0,tʃ,tʃʰ,8
+CORONAL_NE,unit,1.0,tʃ,ʃ,5
+CORONAL_NE,unit,1.0,tʃ,ʈ,1
+CORONAL_NE,unit,1.0,tʃʰ,<del or ambiguous>,2
+CORONAL_NE,unit,1.0,tʃʰ,s,1
+CORONAL_NE,unit,1.0,tʃʰ,t̪ʰ,2
+CORONAL_NE,unit,1.0,t̪,<del or ambiguous>,18
+CORONAL_NE,unit,1.0,t̪,b,1
+CORONAL_NE,unit,1.0,t̪,dʒ,1
+CORONAL_NE,unit,1.0,t̪,d̪,2
+CORONAL_NE,unit,1.0,t̪,d̪ʱ,1
+CORONAL_NE,unit,1.0,t̪,r,1
+CORONAL_NE,unit,1.0,t̪,tʃ,1
+CORONAL_NE,unit,1.0,t̪,t̪ʰ,3
+CORONAL_NE,unit,1.0,t̪,ɦ,1
+CORONAL_NE,unit,1.0,t̪,ɪ,1
+CORONAL_NE,unit,1.0,t̪,ʈ,15
+CORONAL_NE,unit,1.0,t̪,ʈʰ,9
+CORONAL_NE,unit,1.0,t̪ʰ,<del or ambiguous>,6
+CORONAL_NE,unit,1.0,t̪ʰ,d̪,1
+CORONAL_NE,unit,1.0,t̪ʰ,d̪ʱ,1
+CORONAL_NE,unit,1.0,t̪ʰ,iː,1
+CORONAL_NE,unit,1.0,t̪ʰ,k,1
+CORONAL_NE,unit,1.0,t̪ʰ,t̪,1
+CORONAL_NE,unit,1.0,t̪ʰ,ɖ,1
+CORONAL_NE,unit,1.0,t̪ʰ,ʈ,1
+CORONAL_NE,unit,1.0,ɖ,<del or ambiguous>,21
+CORONAL_NE,unit,1.0,ɖ,d̪,6
+CORONAL_NE,unit,1.0,ɖ,l,1
+CORONAL_NE,unit,1.0,ɖ,r,6
+CORONAL_NE,unit,1.0,ɖ,t̪,1
+CORONAL_NE,unit,1.0,ɖ,ʈ,6
+CORONAL_NE,unit,1.0,ɖ,ʋ,1
+CORONAL_NE,unit,1.0,ʈ,<del or ambiguous>,26
+CORONAL_NE,unit,1.0,ʈ,d̪ʱ,2
+CORONAL_NE,unit,1.0,ʈ,j,1
+CORONAL_NE,unit,1.0,ʈ,k,1
+CORONAL_NE,unit,1.0,ʈ,tʃ,1
+CORONAL_NE,unit,1.0,ʈ,t̪,16
+CORONAL_NE,unit,1.0,ʈ,t̪ʰ,5
+CORONAL_NE,unit,1.0,ʈ,ɖ,5
+CORONAL_NE,unit,1.0,ʈ,ə,2
+CORONAL_NE,unit,1.0,ʈ,ʈʰ,1
+CORONAL_NE,unit,1.0,ʈʰ,<del or ambiguous>,2
+CORONAL_NE,unit,1.0,ʈʰ,t̪,2
+CORONAL_NE,unit,1.0,ʈʰ,t̪ʰ,1
+CORONAL_NE,unit,1.0,ʈʰ,ʈ,1
+CORONAL_NE,feature,0.0,dʒ,<del or ambiguous>,18
+CORONAL_NE,feature,0.0,dʒ,b,1
+CORONAL_NE,feature,0.0,dʒ,dʒʱ,4
+CORONAL_NE,feature,0.0,dʒ,d̪,4
+CORONAL_NE,feature,0.0,dʒ,d̪ʱ,1
+CORONAL_NE,feature,0.0,dʒ,j,1
+CORONAL_NE,feature,0.0,dʒ,s,9
+CORONAL_NE,feature,0.0,dʒ,tʃ,12
+CORONAL_NE,feature,0.0,dʒ,tʃʰ,1
+CORONAL_NE,feature,0.0,dʒ,t̪ʰ,1
+CORONAL_NE,feature,0.0,dʒ,z,126
+CORONAL_NE,feature,0.0,dʒ,ɖ,5
+CORONAL_NE,feature,0.0,dʒ,ɡ,1
+CORONAL_NE,feature,0.0,dʒ,ɦ,3
+CORONAL_NE,feature,0.0,dʒ,ʃ,2
+CORONAL_NE,feature,0.0,dʒ,ʋ,1
+CORONAL_NE,feature,0.0,dʒʱ,<del or ambiguous>,1
+CORONAL_NE,feature,0.0,dʒʱ,dʒ,4
+CORONAL_NE,feature,0.0,dʒʱ,tʃ,1
+CORONAL_NE,feature,0.0,d̪,<del or ambiguous>,20
+CORONAL_NE,feature,0.0,d̪,b,1
+CORONAL_NE,feature,0.0,d̪,bʱ,1
+CORONAL_NE,feature,0.0,d̪,dʒ,4
+CORONAL_NE,feature,0.0,d̪,d̪ʱ,14
+CORONAL_NE,feature,0.0,d̪,eː,1
+CORONAL_NE,feature,0.0,d̪,l,2
+CORONAL_NE,feature,0.0,d̪,p,1
+CORONAL_NE,feature,0.0,d̪,r,1
+CORONAL_NE,feature,0.0,d̪,t̪,12
+CORONAL_NE,feature,0.0,d̪,t̪ʰ,22
+CORONAL_NE,feature,0.0,d̪,ɖ,7
+CORONAL_NE,feature,0.0,d̪,ɡ,2
+CORONAL_NE,feature,0.0,d̪,ɦ,1
+CORONAL_NE,feature,0.0,d̪,ɽ,1
+CORONAL_NE,feature,0.0,d̪,ʈ,1
+CORONAL_NE,feature,0.0,d̪ʱ,<del or ambiguous>,2
+CORONAL_NE,feature,0.0,d̪ʱ,d̪,8
+CORONAL_NE,feature,0.0,d̪ʱ,l,1
+CORONAL_NE,feature,0.0,d̪ʱ,t̪,3
+CORONAL_NE,feature,0.0,d̪ʱ,ɖ,1
+CORONAL_NE,feature,0.0,tʃ,<del or ambiguous>,8
+CORONAL_NE,feature,0.0,tʃ,dʒ,15
+CORONAL_NE,feature,0.0,tʃ,dʒʱ,1
+CORONAL_NE,feature,0.0,tʃ,k,1
+CORONAL_NE,feature,0.0,tʃ,s,5
+CORONAL_NE,feature,0.0,tʃ,tʃʰ,9
+CORONAL_NE,feature,0.0,tʃ,t̪,2
+CORONAL_NE,feature,0.0,tʃ,ʈ,1
+CORONAL_NE,feature,0.0,tʃʰ,<del or ambiguous>,2
+CORONAL_NE,feature,0.0,tʃʰ,d̪,1
+CORONAL_NE,feature,0.0,tʃʰ,tʃ,4
+CORONAL_NE,feature,0.0,tʃʰ,t̪,2
+CORONAL_NE,feature,0.0,tʃʰ,ʈʰ,1
+CORONAL_NE,feature,0.0,t̪,<del or ambiguous>,36
+CORONAL_NE,feature,0.0,t̪,d̪,9
+CORONAL_NE,feature,0.0,t̪,d̪ʱ,4
+CORONAL_NE,feature,0.0,t̪,eː,1
+CORONAL_NE,feature,0.0,t̪,k,3
+CORONAL_NE,feature,0.0,t̪,kʰ,1
+CORONAL_NE,feature,0.0,t̪,n,2
+CORONAL_NE,feature,0.0,t̪,pʰ,1
+CORONAL_NE,feature,0.0,t̪,r,3
+CORONAL_NE,feature,0.0,t̪,s,1
+CORONAL_NE,feature,0.0,t̪,tʃ,3
+CORONAL_NE,feature,0.0,t̪,t̪ʰ,14
+CORONAL_NE,feature,0.0,t̪,ɖ,1
+CORONAL_NE,feature,0.0,t̪,ə,1
+CORONAL_NE,feature,0.0,t̪,ʈ,9
+CORONAL_NE,feature,0.0,t̪,ʈʰ,3
+CORONAL_NE,feature,0.0,t̪ʰ,<del or ambiguous>,8
+CORONAL_NE,feature,0.0,t̪ʰ,d̪,1
+CORONAL_NE,feature,0.0,t̪ʰ,pʰ,1
+CORONAL_NE,feature,0.0,t̪ʰ,s,1
+CORONAL_NE,feature,0.0,t̪ʰ,tʃ,1
+CORONAL_NE,feature,0.0,t̪ʰ,t̪,11
+CORONAL_NE,feature,0.0,t̪ʰ,ɦ,1
+CORONAL_NE,feature,0.0,t̪ʰ,ʈ,3
+CORONAL_NE,feature,0.0,ɖ,<del or ambiguous>,38
+CORONAL_NE,feature,0.0,ɖ,b,1
+CORONAL_NE,feature,0.0,ɖ,dʒ,4
+CORONAL_NE,feature,0.0,ɖ,d̪,15
+CORONAL_NE,feature,0.0,ɖ,l,1
+CORONAL_NE,feature,0.0,ɖ,n,1
+CORONAL_NE,feature,0.0,ɖ,r,7
+CORONAL_NE,feature,0.0,ɖ,s,1
+CORONAL_NE,feature,0.0,ɖ,t̪,1
+CORONAL_NE,feature,0.0,ɖ,z,1
+CORONAL_NE,feature,0.0,ɖ,ɖʱ,1
+CORONAL_NE,feature,0.0,ɖ,ə,1
+CORONAL_NE,feature,0.0,ɖ,ɦ,1
+CORONAL_NE,feature,0.0,ɖ,ɽ,10
+CORONAL_NE,feature,0.0,ɖ,ʈ,23
+CORONAL_NE,feature,0.0,ɖ,ʈʰ,1
+CORONAL_NE,feature,0.0,ɖʱ,<del or ambiguous>,1
+CORONAL_NE,feature,0.0,ɖʱ,d̪ʱ,4
+CORONAL_NE,feature,0.0,ɖʱ,ɽʱ,1
+CORONAL_NE,feature,0.0,ʈ,<del or ambiguous>,43
+CORONAL_NE,feature,0.0,ʈ,dʒ,4
+CORONAL_NE,feature,0.0,ʈ,d̪,1
+CORONAL_NE,feature,0.0,ʈ,iː,1
+CORONAL_NE,feature,0.0,ʈ,j,1
+CORONAL_NE,feature,0.0,ʈ,k,2
+CORONAL_NE,feature,0.0,ʈ,l,1
+CORONAL_NE,feature,0.0,ʈ,n,2
+CORONAL_NE,feature,0.0,ʈ,p,2
+CORONAL_NE,feature,0.0,ʈ,r,6
+CORONAL_NE,feature,0.0,ʈ,tʃ,2
+CORONAL_NE,feature,0.0,ʈ,t̪,16
+CORONAL_NE,feature,0.0,ʈ,t̪ʰ,3
+CORONAL_NE,feature,0.0,ʈ,ɖ,15
+CORONAL_NE,feature,0.0,ʈ,ə,1
+CORONAL_NE,feature,0.0,ʈ,ɛː,1
+CORONAL_NE,feature,0.0,ʈ,ɡ,1
+CORONAL_NE,feature,0.0,ʈ,ɦ,1
+CORONAL_NE,feature,0.0,ʈ,ɽ,1
+CORONAL_NE,feature,0.0,ʈ,ɽʱ,1
+CORONAL_NE,feature,0.0,ʈ,ʃ,1
+CORONAL_NE,feature,0.0,ʈ,ʈʰ,11
+CORONAL_NE,feature,0.0,ʈ,ʋ,1
+CORONAL_NE,feature,0.0,ʈʰ,<del or ambiguous>,1
+CORONAL_NE,feature,0.0,ʈʰ,dʒ,1
+CORONAL_NE,feature,0.0,ʈʰ,d̪,1
+CORONAL_NE,feature,0.0,ʈʰ,kʰ,1
+CORONAL_NE,feature,0.0,ʈʰ,pʰ,1
+CORONAL_NE,feature,0.0,ʈʰ,t̪ʰ,3
+CORONAL_NE,feature,0.0,ʈʰ,ɖ,1
+CORONAL_NE,feature,0.0,ʈʰ,ɽ,1
+CORONAL_NE,feature,0.0,ʈʰ,ʈ,4
+CORONAL_NE,feature,1.0,dʒ,<del or ambiguous>,2
+CORONAL_NE,feature,1.0,dʒ,n,2
+CORONAL_NE,feature,1.0,dʒ,s,9
+CORONAL_NE,feature,1.0,dʒ,tʃ,3
+CORONAL_NE,feature,1.0,dʒ,tʃʰ,1
+CORONAL_NE,feature,1.0,dʒ,z,15
+CORONAL_NE,feature,1.0,dʒ,ɡ,1
+CORONAL_NE,feature,1.0,dʒ,ʋ,3
+CORONAL_NE,feature,1.0,dʒʱ,b,1
+CORONAL_NE,feature,1.0,d̪,<del or ambiguous>,5
+CORONAL_NE,feature,1.0,d̪,b,1
+CORONAL_NE,feature,1.0,d̪,d̪ʱ,4
+CORONAL_NE,feature,1.0,d̪,k,1
+CORONAL_NE,feature,1.0,d̪,l,1
+CORONAL_NE,feature,1.0,d̪,r,2
+CORONAL_NE,feature,1.0,d̪,t̪,3
+CORONAL_NE,feature,1.0,d̪,t̪ʰ,1
+CORONAL_NE,feature,1.0,d̪,ɖ,7
+CORONAL_NE,feature,1.0,d̪,ʈ,4
+CORONAL_NE,feature,1.0,d̪ʱ,d̪,2
+CORONAL_NE,feature,1.0,d̪ʱ,t̪,1
+CORONAL_NE,feature,1.0,tʃ,<del or ambiguous>,1
+CORONAL_NE,feature,1.0,tʃ,dʒ,2
+CORONAL_NE,feature,1.0,tʃ,d̪,1
+CORONAL_NE,feature,1.0,tʃ,s,22
+CORONAL_NE,feature,1.0,tʃ,tʃʰ,9
+CORONAL_NE,feature,1.0,tʃ,t̪ʰ,1
+CORONAL_NE,feature,1.0,tʃ,ʃ,8
+CORONAL_NE,feature,1.0,tʃ,ʈ,3
+CORONAL_NE,feature,1.0,tʃʰ,<del or ambiguous>,1
+CORONAL_NE,feature,1.0,tʃʰ,r,1
+CORONAL_NE,feature,1.0,tʃʰ,s,1
+CORONAL_NE,feature,1.0,tʃʰ,t̪ʰ,2
+CORONAL_NE,feature,1.0,t̪,<del or ambiguous>,13
+CORONAL_NE,feature,1.0,t̪,b,1
+CORONAL_NE,feature,1.0,t̪,dʒ,1
+CORONAL_NE,feature,1.0,t̪,d̪,3
+CORONAL_NE,feature,1.0,t̪,d̪ʱ,1
+CORONAL_NE,feature,1.0,t̪,r,1
+CORONAL_NE,feature,1.0,t̪,tʃ,1
+CORONAL_NE,feature,1.0,t̪,t̪ʰ,4
+CORONAL_NE,feature,1.0,t̪,ɖʱ,1
+CORONAL_NE,feature,1.0,t̪,ɦ,1
+CORONAL_NE,feature,1.0,t̪,ʈ,16
+CORONAL_NE,feature,1.0,t̪,ʈʰ,11
+CORONAL_NE,feature,1.0,t̪ʰ,<del or ambiguous>,1
+CORONAL_NE,feature,1.0,t̪ʰ,aː,1
+CORONAL_NE,feature,1.0,t̪ʰ,d̪,1
+CORONAL_NE,feature,1.0,t̪ʰ,d̪ʱ,2
+CORONAL_NE,feature,1.0,t̪ʰ,iː,1
+CORONAL_NE,feature,1.0,t̪ʰ,k,1
+CORONAL_NE,feature,1.0,t̪ʰ,t̪,4
+CORONAL_NE,feature,1.0,t̪ʰ,ɖ,1
+CORONAL_NE,feature,1.0,t̪ʰ,ʈ,1
+CORONAL_NE,feature,1.0,ɖ,<del or ambiguous>,11
+CORONAL_NE,feature,1.0,ɖ,d̪,8
+CORONAL_NE,feature,1.0,ɖ,k,2
+CORONAL_NE,feature,1.0,ɖ,l,1
+CORONAL_NE,feature,1.0,ɖ,r,8
+CORONAL_NE,feature,1.0,ɖ,t̪,2
+CORONAL_NE,feature,1.0,ɖ,t̪ʰ,1
+CORONAL_NE,feature,1.0,ɖ,ə,2
+CORONAL_NE,feature,1.0,ɖ,ʈ,6
+CORONAL_NE,feature,1.0,ɖ,ʋ,1
+CORONAL_NE,feature,1.0,ʈ,<del or ambiguous>,15
+CORONAL_NE,feature,1.0,ʈ,dʒ,1
+CORONAL_NE,feature,1.0,ʈ,d̪ʱ,2
+CORONAL_NE,feature,1.0,ʈ,j,1
+CORONAL_NE,feature,1.0,ʈ,k,1
+CORONAL_NE,feature,1.0,ʈ,s,1
+CORONAL_NE,feature,1.0,ʈ,tʃ,1
+CORONAL_NE,feature,1.0,ʈ,t̪,19
+CORONAL_NE,feature,1.0,ʈ,t̪ʰ,9
+CORONAL_NE,feature,1.0,ʈ,ɖ,4
+CORONAL_NE,feature,1.0,ʈ,ə,2
+CORONAL_NE,feature,1.0,ʈ,ɡ,2
+CORONAL_NE,feature,1.0,ʈ,ɪ,1
+CORONAL_NE,feature,1.0,ʈ,ʈʰ,1
+CORONAL_NE,feature,1.0,ʈʰ,<del or ambiguous>,2
+CORONAL_NE,feature,1.0,ʈʰ,t̪,2
+CORONAL_NE,feature,1.0,ʈʰ,t̪ʰ,1
+CORONAL_NE,feature,1.0,ʈʰ,ʈ,1
+BREATHY,unit,0.0,bʱ,<del or ambiguous>,13
+BREATHY,unit,0.0,bʱ,b,17
+BREATHY,unit,0.0,bʱ,j,1
+BREATHY,unit,0.0,bʱ,p,1
+BREATHY,unit,0.0,bʱ,pʰ,1
+BREATHY,unit,0.0,bʱ,ɦ,2
+BREATHY,unit,0.0,bʱ,ʋ,3
+BREATHY,unit,0.0,dʒʱ,<del or ambiguous>,1
+BREATHY,unit,0.0,dʒʱ,dʒ,1
+BREATHY,unit,0.0,d̪ʱ,<del or ambiguous>,4
+BREATHY,unit,0.0,d̪ʱ,d̪,5
+BREATHY,unit,0.0,d̪ʱ,kʰ,1
+BREATHY,unit,0.0,d̪ʱ,t̪,3
+BREATHY,unit,0.0,ɖʱ,d̪ʱ,3
+BREATHY,unit,0.0,ɡʱ,aː,1
+BREATHY,unit,0.0,ɡʱ,kʰ,1
+BREATHY,unit,0.0,ɡʱ,ɡ,4
+BREATHY,unit,0.0,ɡʱ,ɦ,1
+BREATHY,unit,1.0,bʱ,<del or ambiguous>,4
+BREATHY,unit,1.0,bʱ,b,2
+BREATHY,unit,1.0,bʱ,ɦ,1
+BREATHY,unit,1.0,bʱ,ʋ,2
+BREATHY,unit,1.0,dʒʱ,<del or ambiguous>,2
+BREATHY,unit,1.0,dʒʱ,dʒ,1
+BREATHY,unit,1.0,d̪ʱ,<del or ambiguous>,2
+BREATHY,unit,1.0,d̪ʱ,d̪,1
+BREATHY,unit,1.0,ɖʱ,ɽʱ,1
+BREATHY,unit,1.0,ɡʱ,ɡ,1
+BREATHY,feature,0.0,bʱ,<del or ambiguous>,5
+BREATHY,feature,0.0,bʱ,b,20
+BREATHY,feature,0.0,bʱ,j,1
+BREATHY,feature,0.0,bʱ,p,1
+BREATHY,feature,0.0,bʱ,pʰ,1
+BREATHY,feature,0.0,bʱ,ɡʱ,1
+BREATHY,feature,0.0,bʱ,ɦ,3
+BREATHY,feature,0.0,bʱ,ʋ,6
+BREATHY,feature,0.0,dʒʱ,b,1
+BREATHY,feature,0.0,dʒʱ,dʒ,1
+BREATHY,feature,0.0,d̪ʱ,<del or ambiguous>,2
+BREATHY,feature,0.0,d̪ʱ,d̪,7
+BREATHY,feature,0.0,d̪ʱ,t̪,3
+BREATHY,feature,0.0,d̪ʱ,ɖ,1
+BREATHY,feature,0.0,ɖʱ,d̪ʱ,3
+BREATHY,feature,0.0,ɡʱ,aː,1
+BREATHY,feature,0.0,ɡʱ,kʰ,1
+BREATHY,feature,0.0,ɡʱ,ɡ,4
+BREATHY,feature,0.0,ɡʱ,ɦ,1
+BREATHY,feature,1.0,bʱ,<del or ambiguous>,2
+BREATHY,feature,1.0,bʱ,b,5
+BREATHY,feature,1.0,bʱ,ɦ,1
+BREATHY,feature,1.0,bʱ,ʋ,1
+BREATHY,feature,1.0,dʒʱ,<del or ambiguous>,1
+BREATHY,feature,1.0,dʒʱ,dʒ,2
+BREATHY,feature,1.0,d̪ʱ,d̪,2
+BREATHY,feature,1.0,d̪ʱ,t̪,1
+BREATHY,feature,1.0,ɖʱ,ɽʱ,1
+BREATHY,feature,1.0,ɡʱ,ɡ,1
+VLEN,unit,0.0,iː,<del or ambiguous>,20
+VLEN,unit,0.0,iː,eː,10
+VLEN,unit,0.0,iː,j,1
+VLEN,unit,0.0,iː,uː,1
+VLEN,unit,0.0,iː,ə,11
+VLEN,unit,0.0,iː,ɪ,45
+VLEN,unit,0.0,uː,<del or ambiguous>,7
+VLEN,unit,0.0,uː,eː,1
+VLEN,unit,0.0,uː,oː,8
+VLEN,unit,0.0,uː,ũː,1
+VLEN,unit,0.0,uː,ə,1
+VLEN,unit,0.0,uː,ɪ,1
+VLEN,unit,0.0,uː,ʊ,23
+VLEN,unit,0.0,ũː,<del or ambiguous>,7
+VLEN,unit,0.0,ũː,ʊ,1
+VLEN,unit,0.0,ɪ,<del or ambiguous>,82
+VLEN,unit,0.0,ɪ,aː,3
+VLEN,unit,0.0,ɪ,dʒ,1
+VLEN,unit,0.0,ɪ,eː,22
+VLEN,unit,0.0,ɪ,iː,30
+VLEN,unit,0.0,ɪ,j,3
+VLEN,unit,0.0,ɪ,uː,1
+VLEN,unit,0.0,ɪ,ə,29
+VLEN,unit,0.0,ɪ,ɛː,1
+VLEN,unit,0.0,ɪ,ɦ,1
+VLEN,unit,0.0,ɪ,ʊ,5
+VLEN,unit,0.0,ɪ̃,<del or ambiguous>,1
+VLEN,unit,0.0,ʊ,<del or ambiguous>,39
+VLEN,unit,0.0,ʊ,eː,1
+VLEN,unit,0.0,ʊ,oː,6
+VLEN,unit,0.0,ʊ,uː,15
+VLEN,unit,0.0,ʊ,ə,17
+VLEN,unit,0.0,ʊ,ɪ,1
+VLEN,unit,0.0,ʊ,ʋ,1
+VLEN,unit,0.0,ʊ̃,<del or ambiguous>,1
+VLEN,unit,1.0,iː,<del or ambiguous>,33
+VLEN,unit,1.0,iː,aː,1
+VLEN,unit,1.0,iː,eː,7
+VLEN,unit,1.0,iː,j,1
+VLEN,unit,1.0,iː,ə,7
+VLEN,unit,1.0,iː,ɛː,1
+VLEN,unit,1.0,iː,ɪ,56
+VLEN,unit,1.0,uː,<del or ambiguous>,13
+VLEN,unit,1.0,uː,oː,9
+VLEN,unit,1.0,uː,s,2
+VLEN,unit,1.0,uː,ə,2
+VLEN,unit,1.0,uː,ɪ,2
+VLEN,unit,1.0,uː,ʊ,29
+VLEN,unit,1.0,ũː,<del or ambiguous>,8
+VLEN,unit,1.0,ɪ,<del or ambiguous>,121
+VLEN,unit,1.0,ɪ,eː,24
+VLEN,unit,1.0,ɪ,iː,69
+VLEN,unit,1.0,ɪ,j,5
+VLEN,unit,1.0,ɪ,oː,1
+VLEN,unit,1.0,ɪ,r,1
+VLEN,unit,1.0,ɪ,s,3
+VLEN,unit,1.0,ɪ,tʃʰ,1
+VLEN,unit,1.0,ɪ,t̪,2
+VLEN,unit,1.0,ɪ,uː,4
+VLEN,unit,1.0,ɪ,ə,37
+VLEN,unit,1.0,ɪ,ɛː,2
+VLEN,unit,1.0,ɪ,ɪ̃,1
+VLEN,unit,1.0,ɪ,ʊ,2
+VLEN,unit,1.0,ɪ̃,<del or ambiguous>,2
+VLEN,unit,1.0,ɪ̃,iː,2
+VLEN,unit,1.0,ɪ̃,ɪ,2
+VLEN,unit,1.0,ʊ,<del or ambiguous>,21
+VLEN,unit,1.0,ʊ,eː,1
+VLEN,unit,1.0,ʊ,oː,7
+VLEN,unit,1.0,ʊ,r,1
+VLEN,unit,1.0,ʊ,uː,25
+VLEN,unit,1.0,ʊ,ə,6
+VLEN,unit,1.0,ʊ,ɪ,4
+VLEN,unit,1.0,ʊ,ʋ,1
+VLEN,feature,0.0,iː,<del or ambiguous>,15
+VLEN,feature,0.0,iː,eː,12
+VLEN,feature,0.0,iː,iː,1
+VLEN,feature,0.0,iː,j,1
+VLEN,feature,0.0,iː,ə,11
+VLEN,feature,0.0,iː,ɛː,1
+VLEN,feature,0.0,iː,ɪ,47
+VLEN,feature,0.0,uː,<del or ambiguous>,3
+VLEN,feature,0.0,uː,eː,1
+VLEN,feature,0.0,uː,oː,10
+VLEN,feature,0.0,uː,ũː,1
+VLEN,feature,0.0,uː,ə,1
+VLEN,feature,0.0,uː,ɪ,1
+VLEN,feature,0.0,uː,ʊ,25
+VLEN,feature,0.0,ũː,uː,7
+VLEN,feature,0.0,ũː,ʊ,1
+VLEN,feature,0.0,ɪ,<del or ambiguous>,39
+VLEN,feature,0.0,ɪ,aː,4
+VLEN,feature,0.0,ɪ,dʒ,1
+VLEN,feature,0.0,ɪ,eː,32
+VLEN,feature,0.0,ɪ,iː,40
+VLEN,feature,0.0,ɪ,j,4
+VLEN,feature,0.0,ɪ,uː,2
+VLEN,feature,0.0,ɪ,ə,44
+VLEN,feature,0.0,ɪ,ɛː,3
+VLEN,feature,0.0,ɪ,ɦ,1
+VLEN,feature,0.0,ɪ,ʃ,1
+VLEN,feature,0.0,ɪ,ʊ,7
+VLEN,feature,0.0,ɪ̃,ɪ,1
+VLEN,feature,0.0,ʊ,<del or ambiguous>,22
+VLEN,feature,0.0,ʊ,eː,1
+VLEN,feature,0.0,ʊ,ẽː,1
+VLEN,feature,0.0,ʊ,oː,6
+VLEN,feature,0.0,ʊ,r,1
+VLEN,feature,0.0,ʊ,uː,20
+VLEN,feature,0.0,ʊ,ɔ,1
+VLEN,feature,0.0,ʊ,ə,25
+VLEN,feature,0.0,ʊ,ɪ,2
+VLEN,feature,0.0,ʊ,ʋ,1
+VLEN,feature,0.0,ʊ̃,ʊ,1
+VLEN,feature,1.0,iː,<del or ambiguous>,12
+VLEN,feature,1.0,iː,aː,2
+VLEN,feature,1.0,iː,eː,12
+VLEN,feature,1.0,iː,j,2
+VLEN,feature,1.0,iː,ə,10
+VLEN,feature,1.0,iː,ɛː,3
+VLEN,feature,1.0,iː,ɪ,64
+VLEN,feature,1.0,iː,ɪ̃,1
+VLEN,feature,1.0,uː,<del or ambiguous>,5
+VLEN,feature,1.0,uː,eː,1
+VLEN,feature,1.0,uː,oː,11
+VLEN,feature,1.0,uː,ə,2
+VLEN,feature,1.0,uː,ɪ,2
+VLEN,feature,1.0,uː,ʊ,35
+VLEN,feature,1.0,uː,ʋ,1
+VLEN,feature,1.0,ũː,uː,8
+VLEN,feature,1.0,ɪ,<del or ambiguous>,56
+VLEN,feature,1.0,ɪ,aː,1
+VLEN,feature,1.0,ɪ,eː,27
+VLEN,feature,1.0,ɪ,iː,93
+VLEN,feature,1.0,ɪ,j,5
+VLEN,feature,1.0,ɪ,l,1
+VLEN,feature,1.0,ɪ,m,1
+VLEN,feature,1.0,ɪ,oː,2
+VLEN,feature,1.0,ɪ,r,1
+VLEN,feature,1.0,ɪ,s,4
+VLEN,feature,1.0,ɪ,tʃʰ,1
+VLEN,feature,1.0,ɪ,t̪,1
+VLEN,feature,1.0,ɪ,uː,4
+VLEN,feature,1.0,ɪ,ə,62
+VLEN,feature,1.0,ɪ,ɛː,4
+VLEN,feature,1.0,ɪ,ɪ̃,7
+VLEN,feature,1.0,ɪ,ʊ,3
+VLEN,feature,1.0,ɪ̃,<del or ambiguous>,1
+VLEN,feature,1.0,ɪ̃,iː,2
+VLEN,feature,1.0,ɪ̃,ɪ,3
+VLEN,feature,1.0,ʊ,<del or ambiguous>,7
+VLEN,feature,1.0,ʊ,eː,2
+VLEN,feature,1.0,ʊ,oː,9
+VLEN,feature,1.0,ʊ,r,1
+VLEN,feature,1.0,ʊ,uː,29
+VLEN,feature,1.0,ʊ,ə,10
+VLEN,feature,1.0,ʊ,ɪ,7
+VLEN,feature,1.0,ʊ,ʋ,1
+SIB_SH,unit,0.0,ʃ,<del or ambiguous>,18
+SIB_SH,unit,0.0,ʃ,eː,1
+SIB_SH,unit,0.0,ʃ,j,1
+SIB_SH,unit,0.0,ʃ,kʰ,2
+SIB_SH,unit,0.0,ʃ,p,1
+SIB_SH,unit,0.0,ʃ,s,16
+SIB_SH,unit,0.0,ʃ,tʃʰ,1
+SIB_SH,unit,1.0,ʃ,<del or ambiguous>,17
+SIB_SH,unit,1.0,ʃ,dʒ,1
+SIB_SH,unit,1.0,ʃ,d̪,1
+SIB_SH,unit,1.0,ʃ,s,25
+SIB_SH,unit,1.0,ʃ,tʃ,2
+SIB_SH,unit,1.0,ʃ,tʃʰ,1
+SIB_SH,feature,0.0,ʃ,<del or ambiguous>,14
+SIB_SH,feature,0.0,ʃ,eː,1
+SIB_SH,feature,0.0,ʃ,j,1
+SIB_SH,feature,0.0,ʃ,kʰ,2
+SIB_SH,feature,0.0,ʃ,p,1
+SIB_SH,feature,0.0,ʃ,s,19
+SIB_SH,feature,0.0,ʃ,tʃʰ,2
+SIB_SH,feature,1.0,ʃ,<del or ambiguous>,4
+SIB_SH,feature,1.0,ʃ,dʒ,2
+SIB_SH,feature,1.0,ʃ,d̪,1
+SIB_SH,feature,1.0,ʃ,s,36
+SIB_SH,feature,1.0,ʃ,tʃ,2
+SIB_SH,feature,1.0,ʃ,tʃʰ,1
+SIB_SH,feature,1.0,ʃ,ʋ,1
+FLAP,unit,0.0,ɽ,<del or ambiguous>,3
+FLAP,unit,0.0,ɽ,k,1
+FLAP,unit,0.0,ɽ,r,7
+FLAP,unit,0.0,ɽ,ɖ,2
+FLAP,unit,0.0,ɽ,ɖʱ,3
+FLAP,unit,0.0,ɽ,ɡ,1
+FLAP,unit,0.0,ɽ,ɽʱ,4
+FLAP,unit,0.0,ɽʱ,<del or ambiguous>,11
+FLAP,unit,0.0,ɽʱ,l,1
+FLAP,unit,0.0,ɽʱ,r,4
+FLAP,unit,0.0,ɽʱ,tʃ,1
+FLAP,unit,0.0,ɽʱ,ɖʱ,2
+FLAP,unit,0.0,ɽʱ,ɽ,1
+FLAP,unit,1.0,ɽ,<del or ambiguous>,7
+FLAP,unit,1.0,ɽ,r,9
+FLAP,unit,1.0,ɽ,ɖ,4
+FLAP,unit,1.0,ɽ,ɖʱ,1
+FLAP,unit,1.0,ɽ,ɽʱ,6
+FLAP,unit,1.0,ɽ,ʈ,3
+FLAP,unit,1.0,ɽʱ,<del or ambiguous>,3
+FLAP,unit,1.0,ɽʱ,r,2
+FLAP,unit,1.0,ɽʱ,ɖʱ,1
+FLAP,unit,1.0,ɽʱ,ɽ,3
+FLAP,feature,0.0,ɽ,<del or ambiguous>,1
+FLAP,feature,0.0,ɽ,k,1
+FLAP,feature,0.0,ɽ,r,7
+FLAP,feature,0.0,ɽ,ɖ,3
+FLAP,feature,0.0,ɽ,ɖʱ,4
+FLAP,feature,0.0,ɽ,ɡ,1
+FLAP,feature,0.0,ɽ,ɽʱ,4
+FLAP,feature,0.0,ɽʱ,<del or ambiguous>,1
+FLAP,feature,0.0,ɽʱ,l,2
+FLAP,feature,0.0,ɽʱ,r,4
+FLAP,feature,0.0,ɽʱ,tʃ,1
+FLAP,feature,0.0,ɽʱ,ɖʱ,11
+FLAP,feature,0.0,ɽʱ,ɽ,1
+FLAP,feature,1.0,ɽ,<del or ambiguous>,5
+FLAP,feature,1.0,ɽ,r,11
+FLAP,feature,1.0,ɽ,ɖ,4
+FLAP,feature,1.0,ɽ,ɖʱ,1
+FLAP,feature,1.0,ɽ,ɽʱ,6
+FLAP,feature,1.0,ɽ,ʈ,3
+FLAP,feature,1.0,ɽʱ,<del or ambiguous>,1
+FLAP,feature,1.0,ɽʱ,r,2
+FLAP,feature,1.0,ɽʱ,ɖʱ,3
+FLAP,feature,1.0,ɽʱ,ɽ,3

@@ -1,0 +1,103 @@
+{
+  "model": "H3",
+  "formula": "counterpart ~ G * system + (1 | speaker) + (1 | form)",
+  "n_rows": 19330,
+  "fit_ok": true,
+  "reason": "",
+  "share": [
+    {
+      "G": 0,
+      "system": "lahaja-m3-ctc",
+      "counterpart": 0.00806149231346082
+    },
+    {
+      "G": 1,
+      "system": "lahaja-m3-ctc",
+      "counterpart": 0.0157007619487416
+    },
+    {
+      "G": 0,
+      "system": "whisper-large-v3",
+      "counterpart": 0.020434945631796
+    },
+    {
+      "G": 1,
+      "system": "whisper-large-v3",
+      "counterpart": 0.0325559916878319
+    }
+  ],
+  "coef": [
+    {
+      "term": "(Intercept)",
+      "beta": -6.24245646703391,
+      "se": 0.43506270482059,
+      "ci": [-7.09516369949884, -5.38974923456897],
+      "or": 0.00194507164515687
+    },
+    {
+      "term": "G",
+      "beta": 0.836118249409753,
+      "se": 0.232281721321198,
+      "ci": [0.380854441353235, 1.29138205746627],
+      "or": 2.30739284683735
+    },
+    {
+      "term": "systemwhisper-large-v3",
+      "beta": 0.968485896540314,
+      "se": 0.183256862626126,
+      "ci": [0.609309045873302, 1.32766274720733],
+      "or": 2.63395336075235
+    },
+    {
+      "term": "G:systemwhisper-large-v3",
+      "beta": -0.18299189336116,
+      "se": 0.238530491431505,
+      "ci": [-0.65050306578155, 0.284519279059231],
+      "or": 0.832774906715131
+    }
+  ],
+  "varcorr": [
+    {
+      "grp": "speaker",
+      "var1": "(Intercept)",
+      "var2": null,
+      "vcov": 0.310392399096807,
+      "sdcor": 0.557128709632529
+    },
+    {
+      "grp": "form",
+      "var1": "(Intercept)",
+      "var2": null,
+      "vcov": 4.03094526000943,
+      "sdcor": 2.00772140995942
+    }
+  ],
+  "singular": false,
+  "provenance": {
+    "date_utc": "2026-11-30T16:50:38Z",
+    "git": {
+      "sha": "3aefb06e159df5c78a11b634dd24cc5e99de926b",
+      "describe": "prereg-v2-decodes-4-g3aefb06",
+      "tags": {
+        "prereg-v2": "4394a02818070844ad30620b2c991d2497fc106b",
+        "prereg-v2-decodes": "e49545810c98cf58abdd5cfd68676f0bf39c5ac8"
+      },
+      "dirty": false
+    },
+    "R": "R version 4.3.3 (2024-02-29)",
+    "host": "gnode007",
+    "packages": {
+      "lme4": "1.1.35.5",
+      "Matrix": "1.6.5",
+      "data.table": "1.17.8",
+      "jsonlite": "2.0.0",
+      "survival": "3.8.3",
+      "minqa": "1.2.8",
+      "nloptr": "2.2.1",
+      "optimx": "2025.4.9",
+      "dfoptim": "2023.1.0"
+    },
+    "job": "H3",
+    "rows": "outputs/analysis/real/h3/h3_model_rows.csv"
+  }
+}

@@ -1,0 +1,82 @@
+contrast,variant,model,beta,status,beta_gt_0
+CORONAL_NE,R1_W1,W1,0.499874319150489,ok,True
+CORONAL_NE,R2_hindi_in_have,P1,,no model fits,False
+CORONAL_NE,R3_extempore,P1,,no model fits,False
+CORONAL_NE,R4_graded,P1,,no model fits,False
+CORONAL_NE,R4_tie_lack,P1,,no model fits,False
+CORONAL_NE,R4_tie_have,P1,,no model fits,False
+CORONAL_NE,R5_mech_primary_tie_lack,P1,,no model fits,False
+CORONAL_NE,R5_mech_primary_tie_have,P1,,no model fits,False
+CORONAL_NE,R5_union_tie_lack,P1,,no model fits,False
+CORONAL_NE,R5_union_tie_have,P1,0.845578145668732,ok,True
+CORONAL_NE,R5_best_source_tie_lack,P1,0.503633303220452,ok,True
+CORONAL_NE,R5_best_source_tie_have,P1,,no model fits,False
+CORONAL_NE,R5_ra_only_tie_lack,P1,,no model fits,False
+CORONAL_NE,R5_ra_only_tie_have,P1,,no model fits,False
+CORONAL_NE,R5_threshold_ge_tie_lack,P1,,no model fits,False
+CORONAL_NE,R5_threshold_ge_tie_have,P1,,no model fits,False
+CORONAL_NE,R5_old_rule_tie_lack,P1,,no model fits,False
+CORONAL_NE,R5_old_rule_tie_have,P1,,no model fits,False
+CORONAL_NE,R5_dup_dropped_tie_lack,P1,,no model fits,False
+CORONAL_NE,R5_dup_dropped_tie_have,P1,,no model fits,False
+CORONAL_NE,R6_verbatim,P1,0.865951180128179,ok,True
+CORONAL_NE,R9_drop_asm,P1,,no model fits,False
+CORONAL_NE,R9_drop_brx,P1,0.788576955074859,ok,True
+CORONAL_NE,R14_exact,P1,,no model fits,False
+BREATHY,R1_W1,W1,0.0478957477316951,ok,True
+BREATHY,R2_hindi_in_have,P1,-0.463467778900934,ok,False
+BREATHY,R3_extempore,P1,0.241203404665811,ok,True
+BREATHY,R4_graded,P1,-0.301802716065169,ok,False
+BREATHY,R4_tie_lack,P1,0.0358191727134369,ok,True
+BREATHY,R4_tie_have,P1,-0.655335802576606,ok,False
+BREATHY,R5_mech_primary_tie_lack,P1,0.0358191727134369,ok,True
+BREATHY,R5_mech_primary_tie_have,P1,-0.655335802576606,ok,False
+BREATHY,R5_union_tie_lack,P1,-0.655335802576606,ok,False
+BREATHY,R5_union_tie_have,P1,-0.655335802576606,ok,False
+BREATHY,R5_best_source_tie_lack,P1,-0.32580643264728,ok,False
+BREATHY,R5_best_source_tie_have,P1,-0.32580643264728,ok,False
+BREATHY,R5_ra_only_tie_lack,P1,-0.279149844543751,ok,False
+BREATHY,R5_ra_only_tie_have,P1,-0.279149844543751,ok,False
+BREATHY,R5_threshold_ge_tie_lack,P1,0.0358191727134369,ok,True
+BREATHY,R5_threshold_ge_tie_have,P1,0.0358191727134369,ok,True
+BREATHY,R5_old_rule_tie_lack,P1,0.0358191727134369,ok,True
+BREATHY,R5_old_rule_tie_have,P1,-0.655335802576606,ok,False
+BREATHY,R5_dup_dropped_tie_lack,P1,0.0358191727134369,ok,True
+BREATHY,R5_dup_dropped_tie_have,P1,-0.655335802576606,ok,False
+BREATHY,R6_verbatim,P1,-0.134184910862378,ok,False
+BREATHY,R9_drop_brx,P1,-0.315822350995399,ok,False
+BREATHY,R9_drop_dgo,P1,-0.71317277978931,ok,False
+BREATHY,R9_drop_kas,P1,-0.79242894380342,ok,False
+BREATHY,R9_drop_pan,P1,-0.210969315441144,ok,False
+BREATHY,R9_drop_tam,P1,-0.341022116528951,ok,False
+BREATHY,R14_exact,P1,-0.463080690527779,ok,False
+VLEN,R1_W1,W1,-0.0621759188677025,ok,False
+VLEN,R2_hindi_in_have,P1,,no model fits,False
+VLEN,R3_extempore,P1,,no model fits,False
+VLEN,R4_graded,P1,,no model fits,False
+VLEN,R4_tie_lack,P1,,no model fits,False
+VLEN,R4_tie_have,P1,,no model fits,False
+VLEN,R5_mech_primary_tie_lack,P1,,no model fits,False
+VLEN,R5_mech_primary_tie_have,P1,,no model fits,False
+VLEN,R5_union_tie_lack,P1,,no model fits,False
+VLEN,R5_union_tie_have,P1,,no model fits,False
+VLEN,R5_best_source_tie_lack,P1,,no model fits,False
+VLEN,R5_best_source_tie_have,P1,,no model fits,False
+VLEN,R5_ra_only_tie_lack,P1,,no model fits,False
+VLEN,R5_ra_only_tie_have,P1,,no model fits,False
+VLEN,R5_threshold_ge_tie_lack,P1,,no model fits,False
+VLEN,R5_threshold_ge_tie_have,P1,,no model fits,False
+VLEN,R5_old_rule_tie_lack,P1,,no model fits,False
+VLEN,R5_old_rule_tie_have,P1,,no model fits,False
+VLEN,R5_dup_dropped_tie_lack,P1,,no model fits,False
+VLEN,R5_dup_dropped_tie_have,P1,,no model fits,False
+VLEN,R6_verbatim,P1,,no model fits,False
+VLEN,R9_drop_asm,P1,,no model fits,False
+VLEN,R9_drop_ben,P1,,no model fits,False
+VLEN,R9_drop_brx,P1,,no model fits,False
+VLEN,R9_drop_guj,P1,,no model fits,False
+VLEN,R9_drop_mai,P1,,no model fits,False
+VLEN,R9_drop_mar,P1,,no model fits,False
+VLEN,R9_drop_npi,P1,,no model fits,False
+VLEN,R9_drop_ory,P1,,no model fits,False
+VLEN,R14_exact,P1,,no model fits,False
