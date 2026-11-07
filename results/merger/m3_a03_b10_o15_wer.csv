@@ -1,0 +1,37 @@
+group,cond,n_utts,words,wer
+has all,all,1846,26618,12.47
+has all,detected,1846,26618,12.36
+has all,greedy,1846,26618,13.32
+has all,lm,1846,26618,12.34
+has all,oracle,1846,26618,12.34
+has all,placebo,1846,26618,12.47
+lacks breathy,all,1337,24194,14.43
+lacks breathy,detected,1337,24194,14.26
+lacks breathy,greedy,1337,24194,15.88
+lacks breathy,lm,1337,24194,14.34
+lacks breathy,oracle,1337,24194,14.36
+lacks breathy,placebo,1337,24194,14.58
+lacks dent_retro,all,642,10239,17.33
+lacks dent_retro,detected,642,10239,17.4
+lacks dent_retro,greedy,642,10239,19.11
+lacks dent_retro,lm,642,10239,17.56
+lacks dent_retro,oracle,642,10239,17.37
+lacks dent_retro,placebo,642,10239,17.79
+lacks sib,all,1557,25506,15.31
+lacks sib,detected,1557,25506,15.26
+lacks sib,greedy,1557,25506,16.81
+lacks sib,lm,1557,25506,15.31
+lacks sib,oracle,1557,25506,15.23
+lacks sib,placebo,1557,25506,15.46
+lacks vlen,all,2774,46938,14.01
+lacks vlen,detected,2774,46938,13.89
+lacks vlen,greedy,2774,46938,15.24
+lacks vlen,lm,2774,46938,13.91
+lacks vlen,oracle,2774,46938,13.87
+lacks vlen,placebo,2774,46938,14.08
+native,all,575,8155,13.59
+native,detected,575,8155,13.28
+native,greedy,575,8155,14.4
+native,lm,575,8155,13.28
+native,oracle,575,8155,13.28
+native,placebo,575,8155,13.46

@@ -1,0 +1,19 @@
+group,cond,n_utts,words,wer
+has all,detected,1846,26618,12.78
+has all,greedy,1846,26618,13.32
+has all,lm,1846,26618,12.77
+lacks breathy,detected,1337,24194,14.76
+lacks breathy,greedy,1337,24194,15.88
+lacks breathy,lm,1337,24194,14.75
+lacks dent_retro,detected,642,10239,17.44
+lacks dent_retro,greedy,642,10239,19.11
+lacks dent_retro,lm,642,10239,17.67
+lacks sib,detected,1557,25506,15.59
+lacks sib,greedy,1557,25506,16.81
+lacks sib,lm,1557,25506,15.66
+lacks vlen,detected,2774,46938,14.19
+lacks vlen,greedy,2774,46938,15.24
+lacks vlen,lm,2774,46938,14.22
+native,detected,575,8155,13.7
+native,greedy,575,8155,14.4
+native,lm,575,8155,13.71

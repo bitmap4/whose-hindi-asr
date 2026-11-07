@@ -1,0 +1,181 @@
+group,cond,merger,letters,confused,rate_pct
+has all,all,dent_retro,8481,50,0.59
+has all,all,sib,5082,42,0.826
+has all,all,breathy,9082,39,0.429
+has all,all,vlen,10742,185,1.722
+has all,all,placebo_km,9722,1,0.01
+has all,detected,dent_retro,8481,16,0.189
+has all,detected,sib,5082,17,0.335
+has all,detected,breathy,9082,22,0.242
+has all,detected,vlen,10742,161,1.499
+has all,detected,placebo_km,9722,1,0.01
+has all,greedy,dent_retro,8481,13,0.153
+has all,greedy,sib,5082,14,0.275
+has all,greedy,breathy,9082,39,0.429
+has all,greedy,vlen,10742,170,1.583
+has all,greedy,placebo_km,9722,1,0.01
+has all,lm,dent_retro,8481,10,0.118
+has all,lm,sib,5082,14,0.275
+has all,lm,breathy,9082,26,0.286
+has all,lm,vlen,10742,158,1.471
+has all,lm,placebo_km,9722,1,0.01
+has all,oracle,dent_retro,8481,10,0.118
+has all,oracle,sib,5082,14,0.275
+has all,oracle,breathy,9082,26,0.286
+has all,oracle,vlen,10742,158,1.471
+has all,oracle,placebo_km,9722,1,0.01
+has all,placebo,dent_retro,8481,11,0.13
+has all,placebo,sib,5082,14,0.275
+has all,placebo,breathy,9082,26,0.286
+has all,placebo,vlen,10742,158,1.471
+has all,placebo,placebo_km,9722,77,0.792
+lacks breathy,all,dent_retro,7462,72,0.965
+lacks breathy,all,sib,4522,45,0.995
+lacks breathy,all,breathy,8363,65,0.777
+lacks breathy,all,vlen,9916,229,2.309
+lacks breathy,all,placebo_km,8804,2,0.023
+lacks breathy,detected,dent_retro,7462,36,0.482
+lacks breathy,detected,sib,4522,21,0.464
+lacks breathy,detected,breathy,8363,29,0.347
+lacks breathy,detected,vlen,9916,198,1.997
+lacks breathy,detected,placebo_km,8804,2,0.023
+lacks breathy,greedy,dent_retro,7462,45,0.603
+lacks breathy,greedy,sib,4522,32,0.708
+lacks breathy,greedy,breathy,8363,26,0.311
+lacks breathy,greedy,vlen,9916,212,2.138
+lacks breathy,greedy,placebo_km,8804,0,0.0
+lacks breathy,lm,dent_retro,7462,35,0.469
+lacks breathy,lm,sib,4522,24,0.531
+lacks breathy,lm,breathy,8363,21,0.251
+lacks breathy,lm,vlen,9916,198,1.997
+lacks breathy,lm,placebo_km,8804,2,0.023
+lacks breathy,oracle,dent_retro,7462,33,0.442
+lacks breathy,oracle,sib,4522,30,0.663
+lacks breathy,oracle,breathy,8363,60,0.717
+lacks breathy,oracle,vlen,9916,198,1.997
+lacks breathy,oracle,placebo_km,8804,2,0.023
+lacks breathy,placebo,dent_retro,7462,38,0.509
+lacks breathy,placebo,sib,4522,27,0.597
+lacks breathy,placebo,breathy,8363,19,0.227
+lacks breathy,placebo,vlen,9916,198,1.997
+lacks breathy,placebo,placebo_km,8804,91,1.034
+lacks dent_retro,all,dent_retro,3118,25,0.802
+lacks dent_retro,all,sib,1851,13,0.702
+lacks dent_retro,all,breathy,3538,25,0.707
+lacks dent_retro,all,vlen,3999,89,2.226
+lacks dent_retro,all,placebo_km,3822,1,0.026
+lacks dent_retro,detected,dent_retro,3118,25,0.802
+lacks dent_retro,detected,sib,1851,8,0.432
+lacks dent_retro,detected,breathy,3538,15,0.424
+lacks dent_retro,detected,vlen,3999,88,2.201
+lacks dent_retro,detected,placebo_km,3822,1,0.026
+lacks dent_retro,greedy,dent_retro,3118,53,1.7
+lacks dent_retro,greedy,sib,1851,14,0.756
+lacks dent_retro,greedy,breathy,3538,11,0.311
+lacks dent_retro,greedy,vlen,3999,90,2.251
+lacks dent_retro,greedy,placebo_km,3822,1,0.026
+lacks dent_retro,lm,dent_retro,3118,31,0.994
+lacks dent_retro,lm,sib,1851,8,0.432
+lacks dent_retro,lm,breathy,3538,10,0.283
+lacks dent_retro,lm,vlen,3999,89,2.226
+lacks dent_retro,lm,placebo_km,3822,1,0.026
+lacks dent_retro,oracle,dent_retro,3118,25,0.802
+lacks dent_retro,oracle,sib,1851,13,0.702
+lacks dent_retro,oracle,breathy,3538,21,0.594
+lacks dent_retro,oracle,vlen,3999,87,2.176
+lacks dent_retro,oracle,placebo_km,3822,1,0.026
+lacks dent_retro,placebo,dent_retro,3118,34,1.09
+lacks dent_retro,placebo,sib,1851,10,0.54
+lacks dent_retro,placebo,breathy,3538,9,0.254
+lacks dent_retro,placebo,vlen,3999,90,2.251
+lacks dent_retro,placebo,placebo_km,3822,38,0.994
+lacks sib,all,dent_retro,7931,59,0.744
+lacks sib,all,sib,4689,48,1.024
+lacks sib,all,breathy,9053,67,0.74
+lacks sib,all,vlen,10280,196,1.907
+lacks sib,all,placebo_km,9223,3,0.033
+lacks sib,detected,dent_retro,7931,37,0.467
+lacks sib,detected,sib,4689,32,0.682
+lacks sib,detected,breathy,9053,43,0.475
+lacks sib,detected,vlen,10280,173,1.683
+lacks sib,detected,placebo_km,9223,3,0.033
+lacks sib,greedy,dent_retro,7931,65,0.82
+lacks sib,greedy,sib,4689,48,1.024
+lacks sib,greedy,breathy,9053,24,0.265
+lacks sib,greedy,vlen,10280,188,1.829
+lacks sib,greedy,placebo_km,9223,1,0.011
+lacks sib,lm,dent_retro,7931,40,0.504
+lacks sib,lm,sib,4689,30,0.64
+lacks sib,lm,breathy,9053,22,0.243
+lacks sib,lm,vlen,10280,173,1.683
+lacks sib,lm,placebo_km,9223,3,0.033
+lacks sib,oracle,dent_retro,7931,33,0.416
+lacks sib,oracle,sib,4689,47,1.002
+lacks sib,oracle,breathy,9053,38,0.42
+lacks sib,oracle,vlen,10280,184,1.79
+lacks sib,oracle,placebo_km,9223,3,0.033
+lacks sib,placebo,dent_retro,7931,43,0.542
+lacks sib,placebo,sib,4689,32,0.682
+lacks sib,placebo,breathy,9053,21,0.232
+lacks sib,placebo,vlen,10280,174,1.693
+lacks sib,placebo,placebo_km,9223,75,0.813
+lacks vlen,all,dent_retro,14548,91,0.626
+lacks vlen,all,sib,9096,80,0.88
+lacks vlen,all,breathy,16370,113,0.69
+lacks vlen,all,vlen,19540,354,1.812
+lacks vlen,all,placebo_km,17033,3,0.018
+lacks vlen,detected,dent_retro,14548,48,0.33
+lacks vlen,detected,sib,9096,58,0.638
+lacks vlen,detected,breathy,16370,60,0.367
+lacks vlen,detected,vlen,19540,316,1.617
+lacks vlen,detected,placebo_km,17033,3,0.018
+lacks vlen,greedy,dent_retro,14548,77,0.529
+lacks vlen,greedy,sib,9096,77,0.847
+lacks vlen,greedy,breathy,16370,42,0.257
+lacks vlen,greedy,vlen,19540,330,1.689
+lacks vlen,greedy,placebo_km,17033,2,0.012
+lacks vlen,lm,dent_retro,14548,50,0.344
+lacks vlen,lm,sib,9096,56,0.616
+lacks vlen,lm,breathy,16370,39,0.238
+lacks vlen,lm,vlen,19540,313,1.602
+lacks vlen,lm,placebo_km,17033,3,0.018
+lacks vlen,oracle,dent_retro,14548,42,0.289
+lacks vlen,oracle,sib,9096,67,0.737
+lacks vlen,oracle,breathy,16370,49,0.299
+lacks vlen,oracle,vlen,19540,350,1.791
+lacks vlen,oracle,placebo_km,17033,3,0.018
+lacks vlen,placebo,dent_retro,14548,51,0.351
+lacks vlen,placebo,sib,9096,58,0.638
+lacks vlen,placebo,breathy,16370,38,0.232
+lacks vlen,placebo,vlen,19540,314,1.607
+lacks vlen,placebo,placebo_km,17033,125,0.734
+native,all,dent_retro,2485,17,0.684
+native,all,sib,1635,9,0.55
+native,all,breathy,2766,17,0.615
+native,all,vlen,3410,58,1.701
+native,all,placebo_km,2855,0,0.0
+native,detected,dent_retro,2485,4,0.161
+native,detected,sib,1635,4,0.245
+native,detected,breathy,2766,7,0.253
+native,detected,vlen,3410,40,1.173
+native,detected,placebo_km,2855,0,0.0
+native,greedy,dent_retro,2485,5,0.201
+native,greedy,sib,1635,2,0.122
+native,greedy,breathy,2766,6,0.217
+native,greedy,vlen,3410,41,1.202
+native,greedy,placebo_km,2855,0,0.0
+native,lm,dent_retro,2485,4,0.161
+native,lm,sib,1635,4,0.245
+native,lm,breathy,2766,7,0.253
+native,lm,vlen,3410,40,1.173
+native,lm,placebo_km,2855,0,0.0
+native,oracle,dent_retro,2485,4,0.161
+native,oracle,sib,1635,4,0.245
+native,oracle,breathy,2766,7,0.253
+native,oracle,vlen,3410,40,1.173
+native,oracle,placebo_km,2855,0,0.0
+native,placebo,dent_retro,2485,4,0.161
+native,placebo,sib,1635,4,0.245
+native,placebo,breathy,2766,7,0.253
+native,placebo,vlen,3410,40,1.173
+native,placebo,placebo_km,2855,18,0.63
