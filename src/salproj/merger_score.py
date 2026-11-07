@@ -63,12 +63,12 @@ def cmd_score(args) -> None:
 
     wer_rows, conf_rows = [], []
     recs = []
-    for r in df.itertuples(index=False):
-        rt = data.normalize_min(r.ref_text)
+    for r in df.to_dict("records"):
+        rt = data.normalize_min(r["ref_text"])
         for c in conds:
-            ht = data.normalize_min(getattr(r, c))
+            ht = data.normalize_min(r[c])
             cnt = _counts(rt, ht)
-            rec = {"utt_id": r.utt_id, "l1": r.l1, "cond": c, "n": cnt["w_n"],
+            rec = {"utt_id": r["utt_id"], "l1": r["l1"], "cond": c, "n": cnt["w_n"],
                    "err": cnt["w_sub"] + cnt["w_del"] + cnt["w_ins"]}
             for m in PREDICTED + ["placebo_km"]:
                 n, k = confusions(rt, ht, MERGERS[m])
