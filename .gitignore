@@ -28,3 +28,6 @@ paper/*.fdb_latexmk
 
 # raw power-simulation outputs (summary in prereg/power.csv; raw copies on Ada)
 results/power/
+
+# per-utterance merger scores (large, regenerable)
+results/merger/*_utterances.csv.gz
