@@ -89,6 +89,7 @@ def main(argv=None) -> None:
     _lock_args(a)
     a.add_argument("--run-dir", type=Path, required=True)
     a.add_argument("--out", type=Path, default=P.ROOT / "results" / "analysis")
+    a.add_argument("--fits-subdir", default="fits")
 
     a = sub.add_parser("descriptives")
     _lock_args(a)
@@ -148,7 +149,8 @@ def main(argv=None) -> None:
         prov = check(args)
         from salproj.analysis.collect import collect
 
-        d = collect(args.run_dir, args.out, simulated=prov["simulated"], extra_prov=prov)
+        d = collect(args.run_dir, args.out, simulated=prov["simulated"], extra_prov=prov,
+                    fits_subdir=args.fits_subdir)
         print(json.dumps({"gate": d["gate"], "h1": d["h1_omnibus"]}, indent=2, default=str))
     elif args.cmd == "descriptives":
         prov = check(args)

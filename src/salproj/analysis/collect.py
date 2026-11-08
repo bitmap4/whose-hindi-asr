@@ -49,10 +49,10 @@ def _f(x):
     return None if x is None or (isinstance(x, float) and math.isnan(x)) else x
 
 
-def load(run: Path) -> tuple[pd.DataFrame, dict[str, dict]]:
+def load(run: Path, fits_subdir: str = "fits") -> tuple[pd.DataFrame, dict[str, dict]]:
     var = pd.read_csv(run / "variants.csv", keep_default_na=False)
     fits = {}
-    for p in sorted((run / "fits").glob("*.json")):
+    for p in sorted((run / fits_subdir).glob("*.json")):
         fits[p.stem] = json.loads(p.read_text(encoding="utf-8"))
     return var, fits
 
@@ -108,13 +108,14 @@ def is_specific(spec: pd.DataFrame, c: str) -> bool | None:
     return bool(s[c] > float(np.median(others)))
 
 
-def collect(run: Path, out: Path, simulated: bool = False, extra_prov: dict | None = None) -> dict:
+def collect(run: Path, out: Path, simulated: bool = False, extra_prov: dict | None = None,
+            fits_subdir: str = "fits") -> dict:
     run, out = Path(run), Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    var, fits = load(run)
+    var, fits = load(run, fits_subdir=fits_subdir)
     rows = [fit_row(v, fits.get(v["key"])) for v in var.to_dict("records") if v["model"] != "H2"]
     allfits = pd.DataFrame(rows)
-    prov = {"simulated": simulated, "run_dir": str(run), **(extra_prov or {})}
+    prov = {"simulated": simulated, "run_dir": str(run), "fits_subdir": fits_subdir, **(extra_prov or {})}
     write_csv(allfits, out / "all_fits.csv", **prov)
 
     def get(model, contrast, variant):

@@ -61,6 +61,27 @@ def _mms_logprobs(ids, utts, locked):
     return out, mismatches, vocab, tok.pad_token_id, cfg
 
 
+def _load_fleurs(fleurs_dir: str) -> tuple[list[str], dict[str, np.ndarray]]:
+    import csv
+    import soundfile as sf
+
+    ids, utts = [], {}
+    root = Path(fleurs_dir)
+    for split in ("dev", "test"):
+        tsv = root / f"{split}.tsv"
+        if not tsv.exists():
+            continue
+        with open(tsv, encoding="utf-8") as f:
+            for r in csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+                uid = f"fleurs_{split}_{Path(r[1]).stem}"
+                wav, sr = sf.read(root / "audio" / split / r[1], dtype="float32")
+                if sr != data.SAMPLE_RATE:
+                    raise RuntimeError(f"{uid}: expected {data.SAMPLE_RATE} Hz, got {sr}")
+                ids.append(uid)
+                utts[uid] = wav
+    return ids, utts
+
+
 def cmd_run(args) -> None:
     import torch
 
@@ -68,32 +89,42 @@ def cmd_run(args) -> None:
     lang = "hi"
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA requested but not available")
-    locked = {}
-    with gzip.open(args.decodes, "rt", encoding="utf-8") as f:
-        for line in f:
-            r = json.loads(line)
-            locked[r["utt_id"]] = r["hyp"]
-
-    meta = data.load_meta(args.parquet_dir)
-    ids = meta["utt_id"].tolist()[args.shard::args.nshards]
-    if args.limit:
-        ids = ids[:args.limit]
-    utts = dict(data.iter_audio(args.parquet_dir, set(ids)))
-    if len(utts) != len(ids):
-        raise RuntimeError(f"loaded {len(utts)} of {len(ids)} utterances")
 
     t0 = time.time()
-    if args.model == MMS:
-        out, mismatches, vocab, blank, cfg = _mms_logprobs(ids, utts, locked)
-        lang = cfg["params"]["target_lang"]
+    if args.fleurs_dir:
+        ids, utts = _load_fleurs(args.fleurs_dir)
+        ids = ids[args.shard::args.nshards]
+        if args.limit:
+            ids = ids[:args.limit]
+        out, mismatches, vocab, blank = _nemo_logprobs(cfg, ids, utts, locked=None)
+        model_out = "fleurs-m3-ctc"
     else:
-        out, mismatches, vocab, blank = _nemo_logprobs(cfg, ids, utts, locked)
-    out_dir = Path(args.out_dir) / args.model_output
+        locked = {}
+        with gzip.open(args.decodes, "rt", encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                locked[r["utt_id"]] = r["hyp"]
+
+        meta = data.load_meta(args.parquet_dir)
+        ids = meta["utt_id"].tolist()[args.shard::args.nshards]
+        if args.limit:
+            ids = ids[:args.limit]
+        utts = dict(data.iter_audio(args.parquet_dir, set(ids)))
+        if len(utts) != len(ids):
+            raise RuntimeError(f"loaded {len(utts)} of {len(ids)} utterances")
+
+        if args.model == MMS:
+            out, mismatches, vocab, blank, cfg = _mms_logprobs(ids, utts, locked)
+            lang = cfg["params"]["target_lang"]
+        else:
+            out, mismatches, vocab, blank = _nemo_logprobs(cfg, ids, utts, locked)
+        model_out = args.model_output
+    out_dir = Path(args.out_dir) / model_out
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = f"shard-{args.shard:02d}-of-{args.nshards:02d}" + (f"-limit{args.limit}" if args.limit else "")
     path = out_dir / f"{stem}.npz"
     np.savez_compressed(path, **out)
-    data.write_meta(path, model=args.model_output, hf_id=cfg["hf_id"], revision=cfg["revision"], lang=lang,
+    data.write_meta(path, model=model_out, hf_id=cfg["hf_id"], revision=cfg["revision"], lang=lang,
                     blank_id=int(blank), vocab=vocab, n_utts=len(out), dtype="float16",
                     greedy_mismatches=mismatches,
                     gpu=torch.cuda.get_device_name(0), host=platform.node(),
@@ -123,7 +154,7 @@ def _nemo_logprobs(cfg, ids, utts, locked):
         lp = lp[0, : int(elen[0])].float().log_softmax(-1).cpu().numpy()
         if lp.shape[1] != blank + 1:
             raise RuntimeError(f"CTC output width {lp.shape[1]} != vocab {len(vocab)} + blank")
-        if ref != locked[u] or greedy(lp, vocab, blank) != locked[u]:
+        if locked is not None and (ref != locked[u] or greedy(lp, vocab, blank) != locked[u]):
             mismatches.append(u)
         out[u] = lp.astype(np.float16)
     return out, mismatches, vocab, blank
@@ -133,7 +164,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    r.add_argument("--parquet-dir", required=True)
+    r.add_argument("--parquet-dir", default="")
+    r.add_argument("--fleurs-dir", default="", help="dump FLEURS Hindi logprobs instead of LAHAJA")
     r.add_argument("--model", choices=[RUN, MMS], default=RUN)
     r.add_argument("--decodes", default=None, help="locked decodes (default: results/decodes/<output>.jsonl.gz)")
     r.add_argument("--out-dir", default="outputs/logprobs")

@@ -113,7 +113,7 @@ if (job$model == "H2") {
       list(level = 2, re = "(1 | word) + (1 | token) + (1 + T || speaker)"),
       list(level = 3, re = "(1 | token) + (1 + T || speaker)"),
       list(level = 4, re = "(1 | token) + (1 | speaker)"))
-    f <- fit_levels(fixed, levels, d, NULL)
+    f <- fit_levels(fixed, notok(levels), d, NULL)
     res$fixed <- fixed; res$attempts <- f$attempts; res$fit_ok <- f$ok
     if (f$ok) {
       res$level <- f$level; res$re <- f$re

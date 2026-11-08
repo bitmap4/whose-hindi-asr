@@ -68,10 +68,11 @@ def cmd_run(args) -> None:
                 break
             counts[w] = int(c)
     lm = WordLM(args.lm)
-    cfg = Config(beam=args.beam, alpha=args.alpha, beta=args.beta, oov_penalty=args.oov)
+    cfg = Config(beam=args.beam, alpha=args.alpha, beta=args.beta, oov_penalty=args.oov,
+                 switch_penalty=args.switch_penalty)
     conds = args.conditions.split(",")
     detected: dict[str, list[str]] = {}
-    if "detected" in conds:
+    if any(c.startswith("detected") for c in conds):
         det = pd.read_csv(args.detection, dtype={"speaker_id": str})
         det = det[(det["flagged"] == 1) & det["merger"].isin(PREDICTED)]
         for sid, part in det.groupby("speaker_id"):
@@ -96,17 +97,32 @@ def cmd_run(args) -> None:
         for r in rows.itertuples(index=False):
             lp = arrays[r.utt_id]
             l1 = spk[r.speaker_id]
+            l1_lack = lack.get(l1, [])
+            det_m = detected.get(str(r.speaker_id), [])
             rec = {"utt_id": r.utt_id, "l1": l1, "greedy": r.hyp}
             for c in conds:
-                mergers = {"lm": [], "oracle": lack.get(l1, []), "all": PREDICTED,
-                           "placebo": ["placebo_km"],
-                           "detected": detected.get(str(r.speaker_id), [])}[c]
+                mergers = {
+                    "lm": [],
+                    "oracle": l1_lack,
+                    "oracle_dr": ["dent_retro"] if "dent_retro" in l1_lack else [],
+                    "oracle_dr_sib": [m for m in l1_lack if m in ("dent_retro", "sib")],
+                    "all": PREDICTED,
+                    "placebo": ["placebo_km"],
+                    "detected": det_m,
+                    "detected_dr": ["dent_retro"] if "dent_retro" in det_m else [],
+                    "detected_dr_sib": [m for m in det_m if m in ("dent_retro", "sib")],
+                    "only_dr": ["dent_retro"],
+                    "only_sib": ["sib"],
+                    "only_breathy": ["breathy"],
+                    "only_vlen": ["vlen"],
+                }[c]
                 rec[c] = decoder(mergers).decode(lp)
             fo.write(json.dumps(rec, ensure_ascii=False) + "\n")
     data.write_meta(out_dir / f"{stem}.jsonl", conditions=conds, alpha=cfg.alpha, beta=cfg.beta,
                     beam=cfg.beam, spellings=cfg.spellings, oov_penalty=cfg.oov_penalty,
-                    token_prune=cfg.token_prune, lm=args.lm, min_count=args.min_count,
-                    lexicon_size=len(counts), n_utts=len(rows), seconds=round(time.time() - t0, 1))
+                    switch_penalty=cfg.switch_penalty, token_prune=cfg.token_prune, lm=args.lm,
+                    min_count=args.min_count, lexicon_size=len(counts), n_utts=len(rows),
+                    seconds=round(time.time() - t0, 1))
 
 
 def main() -> None:
@@ -124,6 +140,7 @@ def main() -> None:
     r.add_argument("--beta", type=float, default=1.0)
     r.add_argument("--beam", type=int, default=32)
     r.add_argument("--oov", type=float, default=-15.0)
+    r.add_argument("--switch-penalty", type=float, default=0.0)
     r.add_argument("--conditions", default="lm,oracle,all,placebo")
     r.add_argument("--detection", default="results/merger/detection.csv")
     r.add_argument("--tag", default="default")

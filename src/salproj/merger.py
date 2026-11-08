@@ -116,6 +116,16 @@ class WordLM:
     def oov(self, word: str) -> bool:
         return word not in self.model
 
+    def eos(self, words: tuple[str, ...]) -> float:
+        import kenlm
+
+        st, out = kenlm.State(), kenlm.State()
+        self.model.BeginSentenceWrite(st)
+        for w in words[-(self.order - 1):]:
+            self.model.BaseScore(st, w, out)
+            st, out = out, st
+        return self.model.BaseScore(st, "</s>", out) * self.LN10
+
 
 # ---------------------------------------------------------------------------
 # decoding
@@ -128,6 +138,7 @@ class Config:
     beta: float = 1.0           # word insertion bonus
     oov_penalty: float = -15.0  # natural-log LM score for words the lexicon does not know
     spellings: int = 4          # candidate spellings kept per completed word
+    switch_penalty: float = 0.0 # acoustic penalty per char differing from best_partial
 
 
 @dataclass
@@ -139,6 +150,7 @@ class Beam:
     pb: float = -math.inf       # log prob ending in blank
     pnb: float = -math.inf      # log prob ending in non-blank
     lm: float = 0.0             # accumulated alpha * LM + beta * words
+    best_ac: float = -math.inf  # acoustic log prob of the best unmerged path for best_partial
     extra: dict = field(default_factory=dict)
 
     @property
@@ -148,6 +160,11 @@ class Beam:
     @property
     def total(self) -> float:
         return self.ac + self.lm
+
+
+def _diff_count(a: str, b: str) -> int:
+    """Character-position differences between two spellings of the same merged key."""
+    return sum(x != y for x, y in zip(a, b)) + abs(len(a) - len(b))
 
 
 def pool_symbols(vocab: list[str], blank: int, m: dict[str, str]):
@@ -194,8 +211,9 @@ class Decoder:
         out = []
         for w in cands:
             lm = self._lm(b.words, w, eos)
+            pen = self.cfg.switch_penalty * _diff_count(w, fallback) if self.cfg.switch_penalty else 0.0
             out.append(Beam(b.words + (w,), "", "", b.last, b.pb, b.pnb,
-                            b.lm + self.cfg.alpha * lm + self.cfg.beta))
+                            b.lm + self.cfg.alpha * lm + self.cfg.beta - pen))
         return out
 
     def _lm(self, words: tuple[str, ...], w: str, eos: bool) -> float:
@@ -206,14 +224,7 @@ class Decoder:
         return self.lm.score(words, w, eos=eos)
 
     def _eos(self, words: tuple[str, ...]) -> float:
-        import kenlm
-
-        st, out = kenlm.State(), kenlm.State()
-        self.lm.model.BeginSentenceWrite(st)
-        for w in words[-(self.lm.order - 1):]:
-            self.lm.model.BaseScore(st, w, out)
-            st, out = out, st
-        return self.lm.model.BaseScore(st, "</s>", out) * WordLM.LN10
+        return self.lm.eos(words)
 
     def _rank(self, b: Beam) -> float:
         r = b.total
@@ -241,12 +252,17 @@ class Decoder:
 
             def add(b: Beam, pb: float, pnb: float, nxt: dict = nxt):
                 k = (b.words, b.partial, b.last)
+                new_ac = float(np.logaddexp(pb, pnb))
                 cur = nxt.get(k)
                 if cur is None:
-                    nxt[k] = Beam(b.words, b.partial, b.best_partial, b.last, pb, pnb, b.lm)
+                    nxt[k] = Beam(b.words, b.partial, b.best_partial, b.last, pb, pnb, b.lm,
+                                  best_ac=new_ac)
                 else:
                     cur.pb = np.logaddexp(cur.pb, pb)
                     cur.pnb = np.logaddexp(cur.pnb, pnb)
+                    if new_ac > cur.best_ac:
+                        cur.best_ac = new_ac
+                        cur.best_partial = b.best_partial
 
             for b in beams.values():
                 # blank
