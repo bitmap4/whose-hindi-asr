@@ -1,0 +1,82 @@
+contrast,variant,model,beta,status,beta_gt_0
+CORONAL_NE,R1_W1,W1,,missing fit,False
+CORONAL_NE,R2_hindi_in_have,P1,,missing fit,False
+CORONAL_NE,R3_extempore,P1,,missing fit,False
+CORONAL_NE,R4_graded,P1,,missing fit,False
+CORONAL_NE,R4_tie_lack,P1,,missing fit,False
+CORONAL_NE,R4_tie_have,P1,,missing fit,False
+CORONAL_NE,R5_mech_primary_tie_lack,P1,,missing fit,False
+CORONAL_NE,R5_mech_primary_tie_have,P1,,missing fit,False
+CORONAL_NE,R5_union_tie_lack,P1,,missing fit,False
+CORONAL_NE,R5_union_tie_have,P1,,missing fit,False
+CORONAL_NE,R5_best_source_tie_lack,P1,,missing fit,False
+CORONAL_NE,R5_best_source_tie_have,P1,,missing fit,False
+CORONAL_NE,R5_ra_only_tie_lack,P1,,missing fit,False
+CORONAL_NE,R5_ra_only_tie_have,P1,,missing fit,False
+CORONAL_NE,R5_threshold_ge_tie_lack,P1,,missing fit,False
+CORONAL_NE,R5_threshold_ge_tie_have,P1,,missing fit,False
+CORONAL_NE,R5_old_rule_tie_lack,P1,,missing fit,False
+CORONAL_NE,R5_old_rule_tie_have,P1,,missing fit,False
+CORONAL_NE,R5_dup_dropped_tie_lack,P1,,missing fit,False
+CORONAL_NE,R5_dup_dropped_tie_have,P1,,missing fit,False
+CORONAL_NE,R6_verbatim,P1,0.843920144684107,ok,True
+CORONAL_NE,R9_drop_asm,P1,0.995985892335308,ok,True
+CORONAL_NE,R9_drop_brx,P1,0.775355519533325,ok,True
+CORONAL_NE,R14_exact,P1,0.859395425576544,ok,True
+BREATHY,R1_W1,W1,,missing fit,False
+BREATHY,R2_hindi_in_have,P1,,missing fit,False
+BREATHY,R3_extempore,P1,,missing fit,False
+BREATHY,R4_graded,P1,,missing fit,False
+BREATHY,R4_tie_lack,P1,,missing fit,False
+BREATHY,R4_tie_have,P1,,missing fit,False
+BREATHY,R5_mech_primary_tie_lack,P1,,missing fit,False
+BREATHY,R5_mech_primary_tie_have,P1,,missing fit,False
+BREATHY,R5_union_tie_lack,P1,,missing fit,False
+BREATHY,R5_union_tie_have,P1,,missing fit,False
+BREATHY,R5_best_source_tie_lack,P1,,missing fit,False
+BREATHY,R5_best_source_tie_have,P1,,missing fit,False
+BREATHY,R5_ra_only_tie_lack,P1,,missing fit,False
+BREATHY,R5_ra_only_tie_have,P1,,missing fit,False
+BREATHY,R5_threshold_ge_tie_lack,P1,,missing fit,False
+BREATHY,R5_threshold_ge_tie_have,P1,,missing fit,False
+BREATHY,R5_old_rule_tie_lack,P1,,missing fit,False
+BREATHY,R5_old_rule_tie_have,P1,,missing fit,False
+BREATHY,R5_dup_dropped_tie_lack,P1,,missing fit,False
+BREATHY,R5_dup_dropped_tie_have,P1,,missing fit,False
+BREATHY,R6_verbatim,P1,-0.130300076255622,ok,False
+BREATHY,R9_drop_brx,P1,-0.3875722580224,ok,False
+BREATHY,R9_drop_dgo,P1,,missing fit,False
+BREATHY,R9_drop_kas,P1,,missing fit,False
+BREATHY,R9_drop_pan,P1,,missing fit,False
+BREATHY,R9_drop_tam,P1,,missing fit,False
+BREATHY,R14_exact,P1,-0.480434815278828,ok,False
+VLEN,R1_W1,W1,,missing fit,False
+VLEN,R2_hindi_in_have,P1,,missing fit,False
+VLEN,R3_extempore,P1,,missing fit,False
+VLEN,R4_graded,P1,,missing fit,False
+VLEN,R4_tie_lack,P1,,missing fit,False
+VLEN,R4_tie_have,P1,,missing fit,False
+VLEN,R5_mech_primary_tie_lack,P1,,missing fit,False
+VLEN,R5_mech_primary_tie_have,P1,,missing fit,False
+VLEN,R5_union_tie_lack,P1,,missing fit,False
+VLEN,R5_union_tie_have,P1,,missing fit,False
+VLEN,R5_best_source_tie_lack,P1,,missing fit,False
+VLEN,R5_best_source_tie_have,P1,,missing fit,False
+VLEN,R5_ra_only_tie_lack,P1,,missing fit,False
+VLEN,R5_ra_only_tie_have,P1,,missing fit,False
+VLEN,R5_threshold_ge_tie_lack,P1,,missing fit,False
+VLEN,R5_threshold_ge_tie_have,P1,,missing fit,False
+VLEN,R5_old_rule_tie_lack,P1,,missing fit,False
+VLEN,R5_old_rule_tie_have,P1,,missing fit,False
+VLEN,R5_dup_dropped_tie_lack,P1,,missing fit,False
+VLEN,R5_dup_dropped_tie_have,P1,,missing fit,False
+VLEN,R6_verbatim,P1,-0.163520720913551,ok,False
+VLEN,R9_drop_asm,P1,-0.125731400221319,ok,False
+VLEN,R9_drop_ben,P1,,missing fit,False
+VLEN,R9_drop_brx,P1,-0.112436485593331,ok,False
+VLEN,R9_drop_guj,P1,,missing fit,False
+VLEN,R9_drop_mai,P1,,missing fit,False
+VLEN,R9_drop_mar,P1,,missing fit,False
+VLEN,R9_drop_npi,P1,,missing fit,False
+VLEN,R9_drop_ory,P1,,missing fit,False
+VLEN,R14_exact,P1,-0.135047541027071,ok,False

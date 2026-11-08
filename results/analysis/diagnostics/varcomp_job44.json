@@ -1,0 +1,239 @@
+{
+  "key": "P1_CORONAL_NE_84d9aec0efa1c94d_be394e",
+  "model": "P1",
+  "contrast": "CORONAL_NE",
+  "variant": "primary",
+  "note": "diagnostic only; the registered decision uses the fit JSON",
+  "levels": [
+    {
+      "level": 1,
+      "re": "(1 | word) + (1 | token) + (1 + T | speaker) + (1 + T | L1)",
+      "singular": true,
+      "theta": [2.15893404942388e-07, 1.15751224262463, 0.143173154912341, -0.225276959583588, 0.336731430374524, 0, 1.04468874921215e-06, 0],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 2.15893404942388e-07
+        },
+        {
+          "grp": "word",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 1.15751224262463
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.143173154912341
+        },
+        {
+          "grp": "speaker",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0.405139191786352
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": "T",
+          "sdcor": -0.556048301795465
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0
+        },
+        {
+          "grp": "L1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 1.04468874921215e-06
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": "T",
+          "sdcor": null
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "re": "(1 | word) + (1 | token) + (1 + T || speaker) + (1 + T || L1)",
+      "singular": true,
+      "theta": [8.54221401284419e-09, 1.15372302802337, 0.358520354271992, 0.119542202055762, 0, 0],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 8.54221401284419e-09
+        },
+        {
+          "grp": "word",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 1.15372302802337
+        },
+        {
+          "grp": "speaker",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0.358520354271992
+        },
+        {
+          "grp": "speaker.1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.119542202055762
+        },
+        {
+          "grp": "L1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0
+        },
+        {
+          "grp": "L1.1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "re": "(1 | token) + (1 + T || speaker) + (1 + T || L1)",
+      "singular": true,
+      "theta": [0.475047651422631, 0.235035368275508, 0.371709123028679, 0, 0],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.475047651422631
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.235035368275508
+        },
+        {
+          "grp": "speaker.1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0.371709123028679
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0
+        },
+        {
+          "grp": "L1.1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "re": "(1 | token) + (1 | speaker) + (1 + T || L1)",
+      "singular": true,
+      "theta": [0.476556432740384, 0.24481939227262, 6.9412833921353e-07, 0.0856814091373179],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.476556432740384
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.24481939227262
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 6.9412833921353e-07
+        },
+        {
+          "grp": "L1.1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0.0856814091373179
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "re": "(1 | token) + (1 | speaker) + (1 | L1)",
+      "singular": true,
+      "theta": [0.477101279938778, 0.243843252370646, 2.03185634688776e-07],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.477101279938778
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.243843252370646
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 2.03185634688776e-07
+        }
+      ]
+    }
+  ],
+  "token_rows": {
+    "n_tokens": 7512,
+    "mean_rows": 2.59611288604899,
+    "share_all0": 0.547923322683706,
+    "share_exactly1": 0.375798722044728,
+    "share_all1": 0.0833333333333333
+  },
+  "provenance": {
+    "date_utc": "2026-12-01T05:34:35Z",
+    "git": {
+      "sha": "e5f6c0c8b41a0753f792340445c3aa616c5e97f7",
+      "describe": "prereg-v2-decodes-9-ge5f6c0c",
+      "tags": {
+        "prereg-v2": "4394a02818070844ad30620b2c991d2497fc106b",
+        "prereg-v2-decodes": "e49545810c98cf58abdd5cfd68676f0bf39c5ac8"
+      },
+      "dirty": false
+    },
+    "R": "R version 4.3.3 (2024-02-29)",
+    "host": "gnode004",
+    "packages": {
+      "lme4": "1.1.35.5",
+      "Matrix": "1.6.5",
+      "data.table": "1.17.8",
+      "jsonlite": "2.0.0",
+      "survival": "3.8.3",
+      "minqa": "1.2.8",
+      "nloptr": "2.2.1",
+      "optimx": "2025.4.9",
+      "dfoptim": "2023.1.0"
+    },
+    "job": "P1_CORONAL_NE_84d9aec0efa1c94d_be394e",
+    "rows": "rows/P1_CORONAL_NE_84d9aec0efa1c94d_be394e.csv"
+  }
+}

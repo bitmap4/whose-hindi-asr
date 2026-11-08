@@ -1,0 +1,106 @@
+{
+  "key": "O1_OMNIBUS_18e89f684831ed76_d87a62",
+  "model": "O1",
+  "contrast": "OMNIBUS",
+  "variant": "primary",
+  "note": "diagnostic only; the registered decision uses the fit JSON",
+  "levels": [
+    {
+      "level": 1,
+      "re": "(1 | word) + (1 | token) + (1 | speaker) + (1 | L1) + (1 | phone:L1)",
+      "singular": true,
+      "theta": [0, 0.778429335417565, 0.261452271158639, 0.199690162277302, 0],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0
+        },
+        {
+          "grp": "word",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.778429335417565
+        },
+        {
+          "grp": "phone:L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.261452271158639
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.199690162277302
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "re": "(1 | token) + (1 | speaker) + (1 | L1) + (1 | phone:L1)",
+      "singular": true,
+      "theta": [0.456719485461443, 0.252688943359929, 0.241079249401382, 2.10341134746088e-07],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.456719485461443
+        },
+        {
+          "grp": "phone:L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.252688943359929
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.241079249401382
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 2.10341134746088e-07
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date_utc": "2026-12-01T10:50:03Z",
+    "git": {
+      "sha": "e5f6c0c8b41a0753f792340445c3aa616c5e97f7",
+      "describe": "prereg-v2-decodes-9-ge5f6c0c",
+      "tags": {
+        "prereg-v2": "4394a02818070844ad30620b2c991d2497fc106b",
+        "prereg-v2-decodes": "e49545810c98cf58abdd5cfd68676f0bf39c5ac8"
+      },
+      "dirty": false
+    },
+    "R": "R version 4.3.3 (2024-02-29)",
+    "host": "gnode002",
+    "packages": {
+      "lme4": "1.1.35.5",
+      "Matrix": "1.6.5",
+      "data.table": "1.17.8",
+      "jsonlite": "2.0.0",
+      "survival": "3.8.3",
+      "minqa": "1.2.8",
+      "nloptr": "2.2.1",
+      "optimx": "2025.4.9",
+      "dfoptim": "2023.1.0"
+    },
+    "job": "O1_OMNIBUS_18e89f684831ed76_d87a62",
+    "rows": "rows/O1_OMNIBUS_18e89f684831ed76_d87a62.csv"
+  }
+}

@@ -1,0 +1,4 @@
+model,contrast,variant,pass,key,skip,status,n_rows,level,beta,se,p_one,p_lrt_two,chisq,ci_lo,ci_hi,ci_method,or,or_lo,or_hi,p_perm,perm_min_p,perm_n,perm_level,p_T0_L0,p_T0_L1,p_T1_L0,p_T1_L1
+W1,CORONAL_NE,R1_W1,primary,W1_CORONAL_NE_fde2bd8575dbc7f0_983747,,missing fit,,,,,,,,,,,,,,,,,,,,,
+W1,BREATHY,R1_W1,primary,W1_BREATHY_bad9f72cc3cfbbdf_983747,,missing fit,,,,,,,,,,,,,,,,,,,,,
+W1,VLEN,R1_W1,primary,W1_VLEN_d28a99965cee4eaf_983747,,missing fit,,,,,,,,,,,,,,,,,,,,,

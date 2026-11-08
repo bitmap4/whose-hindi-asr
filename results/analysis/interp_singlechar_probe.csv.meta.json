@@ -1,0 +1,9 @@
+{
+  "git_sha": "532ea9a7d410fbc7c6a3aabbed1042bae187ea0f",
+  "date_utc": "2026-12-01T11:31:26+00:00",
+  "script": "python scripts/analysis/check_interp_singlechar.py",
+  "n_fleurs_all": 15111,
+  "n_fleurs_single": 6818,
+  "n_lahaja_all": 86692,
+  "n_lahaja_single": 43791
+}

@@ -1,0 +1,239 @@
+{
+  "key": "P1_VLEN_a2b5b22b1546e1ad_aa91a6",
+  "model": "P1",
+  "contrast": "VLEN",
+  "variant": "primary",
+  "note": "diagnostic only; the registered decision uses the fit JSON",
+  "levels": [
+    {
+      "level": 1,
+      "re": "(1 | word) + (1 | token) + (1 + T | speaker) + (1 + T | L1)",
+      "singular": true,
+      "theta": [2.14563833990925e-07, 0.905597560134873, 0.29520345147576, -0.120053428008384, 0, 3.47872950075177e-06, -3.62398163433681e-06, 0],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 2.14563833990925e-07
+        },
+        {
+          "grp": "word",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.905597560134873
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.29520345147576
+        },
+        {
+          "grp": "speaker",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0.120053428008384
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": "T",
+          "sdcor": -1
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 3.47872950075177e-06
+        },
+        {
+          "grp": "L1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 3.62398163433681e-06
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": "T",
+          "sdcor": -1
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "re": "(1 | word) + (1 | token) + (1 + T || speaker) + (1 + T || L1)",
+      "singular": true,
+      "theta": [2.79898663712461e-07, 0.905982456644081, 1.49391224031467e-07, 0.2582177131587, 0, 0],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 2.79898663712461e-07
+        },
+        {
+          "grp": "word",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.905982456644081
+        },
+        {
+          "grp": "speaker",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 1.49391224031467e-07
+        },
+        {
+          "grp": "speaker.1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.2582177131587
+        },
+        {
+          "grp": "L1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0
+        },
+        {
+          "grp": "L1.1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "re": "(1 | token) + (1 + T || speaker) + (1 + T || L1)",
+      "singular": true,
+      "theta": [6.30810002566514e-08, 0.274138785221113, 2.16963831270724e-06, 0.103514858016218, 0],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 6.30810002566514e-08
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.274138785221113
+        },
+        {
+          "grp": "speaker.1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 2.16963831270724e-06
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.103514858016218
+        },
+        {
+          "grp": "L1.1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "re": "(1 | token) + (1 | speaker) + (1 + T || L1)",
+      "singular": true,
+      "theta": [6.96866673137275e-07, 0.27413896705892, 0.103514523283307, 1.10488602680556e-07],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 6.96866673137275e-07
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.27413896705892
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.103514523283307
+        },
+        {
+          "grp": "L1.1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 1.10488602680556e-07
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "re": "(1 | token) + (1 | speaker) + (1 | L1)",
+      "singular": true,
+      "theta": [1.36848668818013e-06, 0.274138847772538, 0.103515587712486],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 1.36848668818013e-06
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.274138847772538
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.103515587712486
+        }
+      ]
+    }
+  ],
+  "token_rows": {
+    "n_tokens": 6081,
+    "mean_rows": 1.85380693964808,
+    "share_all0": 0.560434139121855,
+    "share_exactly1": 0.378720605163624,
+    "share_all1": 0.166091103436935
+  },
+  "provenance": {
+    "date_utc": "2026-12-01T05:25:17Z",
+    "git": {
+      "sha": "e5f6c0c8b41a0753f792340445c3aa616c5e97f7",
+      "describe": "prereg-v2-decodes-9-ge5f6c0c",
+      "tags": {
+        "prereg-v2": "4394a02818070844ad30620b2c991d2497fc106b",
+        "prereg-v2-decodes": "e49545810c98cf58abdd5cfd68676f0bf39c5ac8"
+      },
+      "dirty": false
+    },
+    "R": "R version 4.3.3 (2024-02-29)",
+    "host": "gnode059",
+    "packages": {
+      "lme4": "1.1.35.5",
+      "Matrix": "1.6.5",
+      "data.table": "1.17.8",
+      "jsonlite": "2.0.0",
+      "survival": "3.8.3",
+      "minqa": "1.2.8",
+      "nloptr": "2.2.1",
+      "optimx": "2025.4.9",
+      "dfoptim": "2023.1.0"
+    },
+    "job": "P1_VLEN_a2b5b22b1546e1ad_aa91a6",
+    "rows": "rows/P1_VLEN_a2b5b22b1546e1ad_aa91a6.csv"
+  }
+}

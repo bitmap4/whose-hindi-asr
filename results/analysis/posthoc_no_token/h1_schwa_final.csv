@@ -1,0 +1,4 @@
+model,contrast,variant,pass,key,skip,status,n_rows,level,beta,se,p_one,p_lrt_two,chisq,ci_lo,ci_hi,ci_method,or,or_lo,or_hi,p_perm,perm_min_p,perm_n,perm_level,p_T0_L0,p_T0_L1,p_T1_L0,p_T1_L1
+S1,SCHWA_FINAL,primary,primary,S1_SCHWA_FINAL_54c423175d4ef214_bf39eb,,missing fit,,,,,,,,,,,,,,,,,,,,,
+S1,SCHWA_FINAL,R14_exact,primary,S1_SCHWA_FINAL_08fd7b2d4d1ba082_9dd9ba,,missing fit,,,,,,,,,,,,,,,,,,,,,
+S1,SCHWA_FINAL,R15_fuzzy,primary,S1_SCHWA_FINAL_54c423175d4ef214_9dd9ba,,missing fit,,,,,,,,,,,,,,,,,,,,,

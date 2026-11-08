@@ -1,0 +1,239 @@
+{
+  "key": "P1_PLACEBO_KM_d90f5b11bb6f80ae_a31343",
+  "model": "P1",
+  "contrast": "PLACEBO_KM",
+  "variant": "placebo_CORONAL_NE",
+  "note": "diagnostic only; the registered decision uses the fit JSON",
+  "levels": [
+    {
+      "level": 1,
+      "re": "(1 | word) + (1 | token) + (1 + T | speaker) + (1 + T | L1)",
+      "singular": true,
+      "theta": [3.76140770699738e-07, 0.94265674005269, 0.0882678246448249, 0.0988933603910831, 0.490671912030546, 0, 0.034339418974505, 0.1070710289996],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 3.76140770699738e-07
+        },
+        {
+          "grp": "word",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.94265674005269
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.0882678246448249
+        },
+        {
+          "grp": "speaker",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0.500538531968472
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": "T",
+          "sdcor": 0.197573921036937
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0
+        },
+        {
+          "grp": "L1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0.112442878594154
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": "T",
+          "sdcor": null
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "re": "(1 | word) + (1 | token) + (1 + T || speaker) + (1 + T || L1)",
+      "singular": true,
+      "theta": [3.18627978395729e-07, 0.943319050943463, 0.527333984236352, 0.0914696437926684, 0.0291673037767393, 0],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 3.18627978395729e-07
+        },
+        {
+          "grp": "word",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.943319050943463
+        },
+        {
+          "grp": "speaker",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0.527333984236352
+        },
+        {
+          "grp": "speaker.1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.0914696437926684
+        },
+        {
+          "grp": "L1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0.0291673037767393
+        },
+        {
+          "grp": "L1.1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "re": "(1 | token) + (1 + T || speaker) + (1 + T || L1)",
+      "singular": true,
+      "theta": [0.286113238235664, 0.193926258410921, 0.481160943162263, 1.77506209732829e-07, 0.217297563670085],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.286113238235664
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.193926258410921
+        },
+        {
+          "grp": "speaker.1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0.481160943162263
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 1.77506209732829e-07
+        },
+        {
+          "grp": "L1.1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0.217297563670085
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "re": "(1 | token) + (1 | speaker) + (1 + T || L1)",
+      "singular": true,
+      "theta": [0.286387688289996, 0.197837639135402, 0, 0.314487221775774],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.286387688289996
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.197837639135402
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0
+        },
+        {
+          "grp": "L1.1",
+          "var1": "T",
+          "var2": null,
+          "sdcor": 0.314487221775774
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "re": "(1 | token) + (1 | speaker) + (1 | L1)",
+      "singular": true,
+      "theta": [0.28849598125717, 0.199878025543752, 0],
+      "sd": [
+        {
+          "grp": "token",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.28849598125717
+        },
+        {
+          "grp": "speaker",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0.199878025543752
+        },
+        {
+          "grp": "L1",
+          "var1": "(Intercept)",
+          "var2": null,
+          "sdcor": 0
+        }
+      ]
+    }
+  ],
+  "token_rows": {
+    "n_tokens": 7644,
+    "mean_rows": 2.90057561486133,
+    "share_all0": 0.48600209314495,
+    "share_exactly1": 0.423076923076923,
+    "share_all1": 0.0639717425431711
+  },
+  "provenance": {
+    "date_utc": "2026-12-01T05:36:37Z",
+    "git": {
+      "sha": "e5f6c0c8b41a0753f792340445c3aa616c5e97f7",
+      "describe": "prereg-v2-decodes-9-ge5f6c0c",
+      "tags": {
+        "prereg-v2": "4394a02818070844ad30620b2c991d2497fc106b",
+        "prereg-v2-decodes": "e49545810c98cf58abdd5cfd68676f0bf39c5ac8"
+      },
+      "dirty": false
+    },
+    "R": "R version 4.3.3 (2024-02-29)",
+    "host": "gnode073",
+    "packages": {
+      "lme4": "1.1.35.5",
+      "Matrix": "1.6.5",
+      "data.table": "1.17.8",
+      "jsonlite": "2.0.0",
+      "survival": "3.8.3",
+      "minqa": "1.2.8",
+      "nloptr": "2.2.1",
+      "optimx": "2025.4.9",
+      "dfoptim": "2023.1.0"
+    },
+    "job": "P1_PLACEBO_KM_d90f5b11bb6f80ae_a31343",
+    "rows": "rows/P1_PLACEBO_KM_d90f5b11bb6f80ae_a31343.csv"
+  }
+}

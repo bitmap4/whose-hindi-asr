@@ -1,0 +1,13 @@
+model,contrast,variant,pass,key,skip,status,n_rows,level,beta,se,p_one,p_lrt_two,chisq,ci_lo,ci_hi,ci_method,or,or_lo,or_hi,p_perm,perm_min_p,perm_n,perm_level,p_T0_L0,p_T0_L1,p_T1_L0,p_T1_L1
+D1,CORONAL_NE,primary,primary,D1_CORONAL_NE_975595bc86905ef6_cbbafc,,missing fit,,,,,,,,,,,,,,,,,,,,,
+D1,BREATHY,primary,primary,D1_BREATHY_4dde8c8bed5dc602_cbbafc,,missing fit,,,,,,,,,,,,,,,,,,,,,
+D1,VLEN,primary,primary,D1_VLEN_a620c4d5404355df_cbbafc,,missing fit,,,,,,,,,,,,,,,,,,,,,
+D1,SIB_SH,primary,primary,D1_SIB_SH_c1fb8b7cd0b36cf0_cbbafc,,missing fit,,,,,,,,,,,,,,,,,,,,,
+D1,FLAP,primary,primary,D1_FLAP_45e8d4d9bdeb2802_cbbafc,,missing fit,,,,,,,,,,,,,,,,,,,,,
+D1,Z,primary,primary,D1_Z_c803474bdda2cc2c_cbbafc,,missing fit,,,,,,,,,,,,,,,,,,,,,
+D1,F,primary,primary,D1_F_f757e384c5267ead_cbbafc,,missing fit,,,,,,,,,,,,,,,,,,,,,
+D1,NASAL_LEX,primary,primary,D1_NASAL_LEX_000c8b49d8b89850_cbbafc,,missing fit,,,,,,,,,,,,,,,,,,,,,
+D1,SIB_S,primary,primary,D1_SIB_S_1d799b42486a92d1_cbbafc,,missing fit,,,,,,,,,,,,,,,,,,,,,
+D1,ASP,primary,primary,D1_ASP_0d9f2fad1ba29cbd_cbbafc,,missing fit,,,,,,,,,,,,,,,,,,,,,
+D1,DENT_RETRO,primary,primary,D1_DENT_RETRO_b7dc4cfaf69221ce_cbbafc,,missing fit,,,,,,,,,,,,,,,,,,,,,
+D1,AFFRIC,primary,primary,D1_AFFRIC_e7c88dc1c746d301_cbbafc,,missing fit,,,,,,,,,,,,,,,,,,,,,

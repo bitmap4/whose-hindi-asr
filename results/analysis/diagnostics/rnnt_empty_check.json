@@ -1,0 +1,112 @@
+{
+  "n_empty_locked": 63,
+  "n_nonempty_at_bs1": 0,
+  "n_still_empty_at_bs1": 63,
+  "examples": [
+    {
+      "utt_id": "5348024557502896_f496_chunk_2_subchunk_1",
+      "duration": 4.863,
+      "ref_text": "अब ऐसा है की करेले का जूस मधुमेह के लिए एक प्रमुख",
+      "rnnt_bs1": "",
+      "ctc_bs1": "ऐसा है की करेल का जो मधुमेह के लिए एक प्रमुख"
+    },
+    {
+      "utt_id": "5348024557503060_f405_chunk_3_subchunk_1",
+      "duration": 0.639,
+      "ref_text": "प्रॉब्लम है",
+      "rnnt_bs1": "",
+      "ctc_bs1": "वाद"
+    },
+    {
+      "utt_id": "5348024557503149_f1004_chunk_0_subchunk_1",
+      "duration": 2.543,
+      "ref_text": "वस्तु की व्याख्या करें",
+      "rnnt_bs1": "",
+      "ctc_bs1": "वतु व्याख्या कर है"
+    },
+    {
+      "utt_id": "5348024557503363_f458_chunk_4_subchunk_1",
+      "duration": 1.805,
+      "ref_text": "उसे सर्व करते हैं",
+      "rnnt_bs1": "",
+      "ctc_bs1": "तो है"
+    },
+    {
+      "utt_id": "5348024557503386_f1613_chunk_0_subchunk_1",
+      "duration": 5.932,
+      "ref_text": "कूकीज़ पर कोई छूट क्यों नहीं है जबकि अन्य श्रेणियों में है",
+      "rnnt_bs1": "",
+      "ctc_bs1": "तो कुूट जबक शता है"
+    },
+    {
+      "utt_id": "5348024557503441_f1583_chunk_0_subchunk_1",
+      "duration": 2.179,
+      "ref_text": "टी वी पर क्या है",
+      "rnnt_bs1": "",
+      "ctc_bs1": "है"
+    },
+    {
+      "utt_id": "5348024557503477_f610_chunk_5_subchunk_1",
+      "duration": 2.81,
+      "ref_text": "थोड़ा कम्फर्ट के साथ जी सकें",
+      "rnnt_bs1": "",
+      "ctc_bs1": "तो क है"
+    },
+    {
+      "utt_id": "5348024557503534_f354_chunk_6_subchunk_1",
+      "duration": 1.31,
+      "ref_text": "दूरदृष्टि की वर्षा",
+      "rnnt_bs1": "",
+      "ctc_bs1": "है"
+    },
+    {
+      "utt_id": "5348024557503534_f354_chunk_7_subchunk_1",
+      "duration": 2.683,
+      "ref_text": "उसका इस्तेमाल कम हो रहा है",
+      "rnnt_bs1": "",
+      "ctc_bs1": "तो क है"
+    },
+    {
+      "utt_id": "5348024557503536_f353_chunk_2_subchunk_1",
+      "duration": 2.77,
+      "ref_text": "जिसे यूनेस्को ने बायो रिजर्व",
+      "rnnt_bs1": "",
+      "ctc_bs1": "यस् बायोज है"
+    },
+    {
+      "utt_id": "5348024557503654_f270_chunk_7_subchunk_1",
+      "duration": 4.98,
+      "ref_text": "चैनल्स यूट्यूब चैनल्स फॉलो करती हूँ क्योंकि उनमें मुझे ज़्यादा इंटरेस्ट है",
+      "rnnt_bs1": "",
+      "ctc_bs1": "तोट चैन फॉल ज्या इ है"
+    },
+    {
+      "utt_id": "5348024557503660_f269_chunk_4_subchunk_1",
+      "duration": 2.943,
+      "ref_text": "नी नीडर औरत उस वक़्त",
+      "rnnt_bs1": "",
+      "ctc_bs1": "व है"
+    },
+    {
+      "utt_id": "5348024557503664_f502_chunk_3_subchunk_1",
+      "duration": 2.237,
+      "ref_text": "लेकिन मैंने ख़ुद कभी",
+      "rnnt_bs1": "",
+      "ctc_bs1": "मै खु है"
+    },
+    {
+      "utt_id": "5348024557503846_f1339_chunk_0_subchunk_1",
+      "duration": 2.767,
+      "ref_text": "बर्फ़ पड़ने की संभावना है",
+      "rnnt_bs1": "",
+      "ctc_bs1": "यह बढ संव है"
+    },
+    {
+      "utt_id": "5348024557503883_f40_chunk_7_subchunk_1",
+      "duration": 3.71,
+      "ref_text": "अद्वितीय रूप पसंद है धार यह धारावाहिक",
+      "rnnt_bs1": "",
+      "ctc_bs1": "अद्वित रूप पसंद है   धारवाहिक"
+    }
+  ]
+}

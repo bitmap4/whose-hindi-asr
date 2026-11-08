@@ -1,0 +1,4 @@
+model,contrast,variant,pass,key,skip,status,n_rows,level,beta,se,p_one,p_lrt_two,chisq,ci_lo,ci_hi,ci_method,or,or_lo,or_hi,p_perm,perm_min_p,perm_n,perm_level,p_T0_L0,p_T0_L1,p_T1_L0,p_T1_L1
+NATIVE,CORONAL_NE,native_baseline,primary,NATIVE_CORONAL_NE_4710ae75ce6fdf87_a31343,,no model fits,1479.0,,,,,,,,,,,,,,,,,,,,
+NATIVE,BREATHY,native_baseline,primary,NATIVE_BREATHY_eb04ccb81852e9eb_a31343,,no model fits,1479.0,,,,,,,,,,,,,,,,,,,,
+NATIVE,VLEN,native_baseline,primary,NATIVE_VLEN_c9e8bee954b97da6_ffd7b5,,no model fits,894.0,,,,,,,,,,,,,,,,,,,,
