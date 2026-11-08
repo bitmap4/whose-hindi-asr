@@ -1,0 +1,49 @@
+{
+  "git_sha": "e5f6c0c8b41a0753f792340445c3aa616c5e97f7",
+  "date_utc": "2026-12-01T06:27:31+00:00",
+  "script": "python -m salproj.merger_detect detect",
+  "z_threshold": 3.0,
+  "mad_floor": 0.001,
+  "min_score": 0.0,
+  "ref_logprobs": "outputs/logprobs/fleurs-m3-ctc",
+  "ref_chunk": 25,
+  "calibration": {
+    "dent_retro": {
+      "med": 0.000255,
+      "mad": 0.000214,
+      "n_ref_chunks": 26,
+      "mad_eff": 0.001
+    },
+    "sib": {
+      "med": 0.005293,
+      "mad": 0.003497,
+      "n_ref_chunks": 26,
+      "mad_eff": 0.003497
+    },
+    "breathy": {
+      "med": 0.001676,
+      "mad": 0.001769,
+      "n_ref_chunks": 26,
+      "mad_eff": 0.001769
+    },
+    "vlen": {
+      "med": 0.008209,
+      "mad": 0.003976,
+      "n_ref_chunks": 26,
+      "mad_eff": 0.003976
+    },
+    "placebo_km": {
+      "med": 1.9e-05,
+      "mad": 2e-05,
+      "n_ref_chunks": 26,
+      "mad_eff": 0.001
+    }
+  },
+  "min_frames": 20,
+  "contrasts": {
+    "CORONAL_NE": "dent_retro",
+    "SIB_SH": "sib",
+    "BREATHY": "breathy",
+    "VLEN": "vlen"
+  }
+}

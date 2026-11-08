@@ -1,0 +1,37 @@
+group,cond,n_utts,words,wer
+has all,detected_dr,1846,26618,12.0
+has all,detected_dr_sib,1846,26618,12.0
+has all,greedy,1846,26618,13.32
+has all,lm,1846,26618,11.95
+has all,oracle_dr,1846,26618,11.95
+has all,oracle_dr_sib,1846,26618,11.95
+lacks breathy,detected_dr,1337,24194,13.76
+lacks breathy,detected_dr_sib,1337,24194,13.76
+lacks breathy,greedy,1337,24194,15.88
+lacks breathy,lm,1337,24194,13.74
+lacks breathy,oracle_dr,1337,24194,13.72
+lacks breathy,oracle_dr_sib,1337,24194,13.72
+lacks dent_retro,detected_dr,642,10239,16.62
+lacks dent_retro,detected_dr_sib,642,10239,16.6
+lacks dent_retro,greedy,642,10239,19.11
+lacks dent_retro,lm,642,10239,16.75
+lacks dent_retro,oracle_dr,642,10239,16.57
+lacks dent_retro,oracle_dr_sib,642,10239,16.56
+lacks sib,detected_dr,1557,25506,14.69
+lacks sib,detected_dr_sib,1557,25506,14.71
+lacks sib,greedy,1557,25506,16.81
+lacks sib,lm,1557,25506,14.75
+lacks sib,oracle_dr,1557,25506,14.68
+lacks sib,oracle_dr_sib,1557,25506,14.69
+lacks vlen,detected_dr,2774,46938,13.55
+lacks vlen,detected_dr_sib,2774,46938,13.55
+lacks vlen,greedy,2774,46938,15.24
+lacks vlen,lm,2774,46938,13.58
+lacks vlen,oracle_dr,2774,46938,13.54
+lacks vlen,oracle_dr_sib,2774,46938,13.55
+native,detected_dr,575,8155,12.8
+native,detected_dr_sib,575,8155,12.81
+native,greedy,575,8155,14.4
+native,lm,575,8155,12.79
+native,oracle_dr,575,8155,12.79
+native,oracle_dr_sib,575,8155,12.79

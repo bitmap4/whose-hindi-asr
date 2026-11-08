@@ -1,0 +1,49 @@
+group,cond,n_utts,words,wer
+has all,all,1846,26618,12.74
+has all,detected_dr,1846,26618,12.76
+has all,detected_dr_sib,1846,26618,12.73
+has all,greedy,1846,26618,13.32
+has all,lm,1846,26618,12.77
+has all,oracle_dr,1846,26618,12.77
+has all,oracle_dr_sib,1846,26618,12.77
+has all,placebo,1846,26618,12.76
+lacks breathy,all,1337,24194,14.85
+lacks breathy,detected_dr,1337,24194,14.78
+lacks breathy,detected_dr_sib,1337,24194,14.79
+lacks breathy,greedy,1337,24194,15.88
+lacks breathy,lm,1337,24194,14.75
+lacks breathy,oracle_dr,1337,24194,14.75
+lacks breathy,oracle_dr_sib,1337,24194,14.76
+lacks breathy,placebo,1337,24194,14.77
+lacks dent_retro,all,642,10239,17.7
+lacks dent_retro,detected_dr,642,10239,17.75
+lacks dent_retro,detected_dr_sib,642,10239,17.76
+lacks dent_retro,greedy,642,10239,19.11
+lacks dent_retro,lm,642,10239,17.67
+lacks dent_retro,oracle_dr,642,10239,17.71
+lacks dent_retro,oracle_dr_sib,642,10239,17.7
+lacks dent_retro,placebo,642,10239,17.69
+lacks sib,all,1557,25506,15.72
+lacks sib,detected_dr,1557,25506,15.69
+lacks sib,detected_dr_sib,1557,25506,15.69
+lacks sib,greedy,1557,25506,16.81
+lacks sib,lm,1557,25506,15.66
+lacks sib,oracle_dr,1557,25506,15.67
+lacks sib,oracle_dr_sib,1557,25506,15.67
+lacks sib,placebo,1557,25506,15.7
+lacks vlen,all,2774,46938,14.24
+lacks vlen,detected_dr,2774,46938,14.24
+lacks vlen,detected_dr_sib,2774,46938,14.24
+lacks vlen,greedy,2774,46938,15.24
+lacks vlen,lm,2774,46938,14.22
+lacks vlen,oracle_dr,2774,46938,14.23
+lacks vlen,oracle_dr_sib,2774,46938,14.22
+lacks vlen,placebo,2774,46938,14.24
+native,all,575,8155,13.72
+native,detected_dr,575,8155,13.71
+native,detected_dr_sib,575,8155,13.7
+native,greedy,575,8155,14.4
+native,lm,575,8155,13.71
+native,oracle_dr,575,8155,13.71
+native,oracle_dr_sib,575,8155,13.71
+native,placebo,575,8155,13.73
