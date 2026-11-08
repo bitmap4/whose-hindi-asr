@@ -10,7 +10,7 @@
 set -euo pipefail
 cd "$HOME/sal-project"
 source "$HOME/miniconda3/etc/profile.d/conda.sh"
-conda activate sal
+conda activate nemo
 export PYTHONPATH="$HOME/sal-project/src" OMP_NUM_THREADS=2
 export SALPROJ_GIT_SHA="${SALPROJ_GIT_SHA:-$(cat .git_sha)}"
 python scripts/analysis/check_interp_singlechar.py
