@@ -1,0 +1,9 @@
+{
+  "git_sha": "6853f7a9f616ed23bbd7835082a511c5a079e4c3",
+  "date_utc": "2026-12-02T01:55:14+00:00",
+  "script": "python scripts/analysis/leace_experiment.py",
+  "n_utts": 1217,
+  "ctc_base_mismatches": 0,
+  "rnnt_base_mismatches": 0,
+  "seconds": 4095.9
+}

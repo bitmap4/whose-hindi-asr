@@ -366,7 +366,7 @@ def run_decode(projectors: dict[tuple[str, int], dict], args, out_dir: Path) -> 
     print(f"\nbase_check mismatches: ctc={ctc_mism}, rnnt={rnnt_mism}")
     for head in ("ctc", "rnnt"):
         print(f"\n=== {head.upper()} SUMMARY ===")
-        print(sdf[sdf.head == head].to_string(index=False))
+        print(sdf[sdf["head"] == head].to_string(index=False))
 
 
 def main() -> None:

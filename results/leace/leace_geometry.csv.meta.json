@@ -1,5 +1,5 @@
 {
-  "git_sha": "1ae3da39a05f77674ee4c94955c266e9691fcc05",
-  "date_utc": "2026-12-01T15:10:53+00:00",
+  "git_sha": "6853f7a9f616ed23bbd7835082a511c5a079e4c3",
+  "date_utc": "2026-12-02T00:46:06+00:00",
   "script": "python scripts/analysis/leace_experiment.py"
 }
