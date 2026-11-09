@@ -8,7 +8,7 @@
 #SBATCH --time=02:00:00
 #SBATCH --job-name=sal-pfd-bank
 #SBATCH --constraint=2080ti
-#SBATCH --exclude=gnode[001-042],gnode056,gnode058,gnode068,gnode069,gnode077,gnode081,gnode084,gnode086
+#SBATCH --exclude=gnode004,gnode011,gnode056,gnode058,gnode068,gnode069,gnode077,gnode081,gnode084,gnode086
 #SBATCH --output=logs/%x-%j.out
 set -euo pipefail
 export PYTHONNOUSERSITE=1
