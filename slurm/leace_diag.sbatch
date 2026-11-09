@@ -7,7 +7,8 @@
 #SBATCH --mem=32G
 #SBATCH --time=02:00:00
 #SBATCH --job-name=sal-leace
-#SBATCH --exclude=gnode004,gnode069
+#SBATCH --constraint=2080ti
+#SBATCH --exclude=gnode004,gnode011,gnode069
 #SBATCH --output=logs/%x-%j.out
 set -euo pipefail
 export PYTHONNOUSERSITE=1
@@ -27,5 +28,6 @@ export LD_LIBRARY_PATH
 
 echo "host=$(hostname) date=$(date -Is)"
 nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv
+python -c "import torch; assert torch.cuda.is_available(); print('cuda_ok:', torch.cuda.get_device_name(0))"
 python scripts/analysis/leace_experiment.py
 echo "DONE leace_experiment"
