@@ -3,7 +3,7 @@
 # prereg tags) for the provenance blocks, and copy the reference-only table
 # data/derived/lahaja_refs.parquet (simulation and H3 site mapping; no ASR output).
 set -euo pipefail
-ADA=abhyudit.singh@ada-gw1.iiit.ac.in
+ADA=${ADA:-abhyudit.singh@ada-gw1.iiit.ac.in}
 root=$(git rev-parse --show-toplevel); cd "$root"
 bash scripts/ada/sync.sh
 # prereg inputs must equal the tag prereg-v2-decodes (it includes amendment 01 and the lock);

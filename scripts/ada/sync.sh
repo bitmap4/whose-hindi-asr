@@ -2,7 +2,7 @@
 # Run LOCALLY. Push code to Ada (~/sal-project) and record the commit in .git_sha.
 # Refuses if tracked files under the synced code paths have uncommitted changes.
 set -euo pipefail
-ADA=abhyudit.singh@ada-gw1.iiit.ac.in
+ADA=${ADA:-abhyudit.singh@ada-gw1.iiit.ac.in}
 root=$(git rev-parse --show-toplevel)
 cd "$root"
 if [ -n "$(git status --porcelain --untracked-files=no -- src slurm scripts envs)" ]; then
