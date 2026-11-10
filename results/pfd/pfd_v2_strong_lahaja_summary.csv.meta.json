@@ -1,0 +1,14 @@
+{
+  "git_sha": "583657d62a849a2a12ca8a23d32cc41a8daf6dd7",
+  "date_utc": "2026-12-02T12:04:15+00:00",
+  "script": "python -m salproj.pfd.eval",
+  "tag": "pfd_v2_strong",
+  "ckpt": "outputs/pfd/pfd_v2_strong/upper_fp16.pt",
+  "fleurs_test": {
+    "n_utts": 418,
+    "words": 10314,
+    "ctc_wer": 12.58,
+    "rnnt_wer": 11.59
+  },
+  "seconds": 464.8
+}
