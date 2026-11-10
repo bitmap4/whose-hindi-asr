@@ -1,0 +1,14 @@
+{
+  "git_sha": "470a85d84e35ef23e811c81fde2fa8b0b89457f0",
+  "date_utc": "2026-12-02T08:52:04+00:00",
+  "script": "python -m salproj.pfd.eval",
+  "tag": "native_clean",
+  "ckpt": "outputs/pfd/native_clean/upper_fp16.pt",
+  "fleurs_test": {
+    "n_utts": 418,
+    "words": 10314,
+    "ctc_wer": 11.31,
+    "rnnt_wer": 11.19
+  },
+  "seconds": 446.6
+}

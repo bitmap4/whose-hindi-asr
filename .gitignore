@@ -31,3 +31,5 @@ results/power/
 
 # per-utterance merger scores (large, regenerable)
 results/merger/*_utterances.csv.gz
+results/leace/*_utterances.csv.gz
+results/pfd/*_hyps.jsonl.gz
