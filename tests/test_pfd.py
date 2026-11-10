@@ -53,3 +53,24 @@ def test_random_projectors_are_unit_norm_and_orthogonal_to_leace():
     assert abs(float(np.linalg.norm(r)) - 1.0) < 1e-5
     msk = feature_token_mask(["▁त", "▁ट", "▁क", "ड़"], "dent_retro")
     assert list(msk) == [True, True, False, False, False]
+
+
+def test_greedy_ids_and_weighted_kl():
+    import pytest
+
+    torch = pytest.importorskip("torch")
+    from salproj.pfd.train import _greedy_ids, _weighted_kl
+
+    # Sequence [1, 1, blank(3), 2, 0, 0] -> [1, 2, 0]
+    logp = torch.full((1, 6, 4), -20.0)
+    for t, tok in enumerate([1, 1, 3, 2, 0, 0]):
+        logp[0, t, tok] = 0.0
+    logp = torch.log_softmax(logp, dim=-1)
+    seqs, lens = _greedy_ids(logp, torch.tensor([6]), blank=3)
+    assert seqs.tolist() == [1, 2, 0]
+    assert lens.tolist() == [3]
+
+    # Weighted KL = 0 when student == teacher
+    prob_t = logp.exp()
+    valid = torch.ones((1, 6), dtype=torch.bool)
+    assert float(_weighted_kl(prob_t, logp, logp, valid, blank=3, nb_weight=4.0)) < 1e-6

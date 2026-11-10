@@ -30,7 +30,10 @@ echo "host=$(hostname) date=$(date -Is)"
 nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv
 python -c "import torch; assert torch.cuda.is_available(); print('cuda_ok:', torch.cuda.get_device_name(0))"
 
-python -m salproj.pfd.extract_bank --layer 6 --cv-dir data/cv22_hi --fleurs-dir data/fleurs_train
+LAYER=${1:-6}
+OUT_BANK=${2:-outputs/pfd/leace_bank.pt}
+OUT_CSV=${3:-results/pfd/bank_separability.csv}
+python -m salproj.pfd.extract_bank --layer "$LAYER" --cv-dir data/cv22_hi --fleurs-dir data/fleurs_train --out-bank "$OUT_BANK" --out-csv "$OUT_CSV"
 # Remove raw archives once unpacked to stay well inside home2 quota
 rm -f data/cv22_hi/audio/hi/train/hi_train_0.tar data/cv22_hi/audio/hi/dev/hi_dev_0.tar data/fleurs_train/data/hi_in/audio/train.tar.gz
-echo "DONE pfd_bank"
+echo "DONE pfd_bank L$LAYER"

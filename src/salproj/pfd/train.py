@@ -36,6 +36,35 @@ def _freeze_bn(module: nn.Module, freeze_dropout: bool = False) -> None:
             m.eval()
 
 
+def _greedy_ids(logp: torch.Tensor, elen: torch.Tensor, blank: int) -> tuple[torch.Tensor, torch.Tensor]:
+    """Collapse frame-level argmax logp (B, T, V+1) into CTC greedy pseudo-label sequences."""
+    preds = logp.argmax(dim=-1).cpu().tolist()
+    lens = elen.cpu().tolist()
+    seqs: list[int] = []
+    seq_lens: list[int] = []
+    for row, L in zip(preds, lens):
+        prev = -1
+        out_u: list[int] = []
+        for tok in row[: int(L)]:
+            if tok != blank and tok != prev:
+                out_u.append(int(tok))
+            prev = tok
+        seqs.extend(out_u)
+        seq_lens.append(len(out_u))
+    return (torch.tensor(seqs, dtype=torch.long, device=logp.device),
+            torch.tensor(seq_lens, dtype=torch.long, device=logp.device))
+
+
+def _weighted_kl(prob_t: torch.Tensor, logp_t: torch.Tensor, logp_s: torch.Tensor,
+                 valid: torch.Tensor, blank: int, nb_weight: float) -> torch.Tensor:
+    """Frame-level KL(teacher || student) upweighting non-blank phoneme spike frames."""
+    kl = (prob_t * (logp_t - logp_s)).sum(-1)  # (B, T)
+    if nb_weight > 0.0:
+        w = (1.0 + nb_weight * (1.0 - prob_t[..., blank])) * valid.float()
+        return (kl * w).sum() / w.sum().clamp_min(1.0)
+    return kl[valid].mean()
+
+
 def _specaug_feats(feats: torch.Tensor, flen: torch.Tensor, rng: np.random.Generator) -> torch.Tensor:
     """Standard SpecAugment (2 freq masks up to 15%, 2 time masks up to 10%) on (B, F, T)."""
     out = feats.clone()
@@ -205,18 +234,24 @@ def train(args) -> Path:
             if (tgt_lens > elen).any():
                 continue
             valid = torch.arange(T, device="cuda")[None, :] < elen[:, None]  # (B, T)
+            if args.w_pseudo_ctc > 0:
+                p_tgts, p_lens = _greedy_ids(logp_t, elen, blank)
+                if (p_lens == 0).any() or (p_lens > elen).any():
+                    continue
+            else:
+                p_tgts, p_lens = targets, tgt_lens
 
             # 2. Student clean pass (anchoring so native & spontaneous Hindi never drift)
             hook_state["active"] = False
             enc_c, _ = student.encoder(audio_signal=feats, length=flen)
             lp_c = student.ctc_decoder(encoder_output=enc_c).float()
             logp_c = F.log_softmax(lp_c, dim=-1)
-            kl_clean = (prob_t * (logp_t - logp_c)).sum(-1)[valid].mean()
+            kl_clean = _weighted_kl(prob_t, logp_t, logp_c, valid, blank, args.nb_weight)
             mse_clean = ((enc_c.float() - enc_t.float()) ** 2).mean(dim=1)[valid].mean()
 
             # 3. Student perturbed pass
             if args.mode == "native_clean":
-                loss_ctc = ctc_fn(logp_c.transpose(0, 1), targets, elen, tgt_lens)
+                loss_ctc = ctc_fn(logp_c.transpose(0, 1), targets, elen, tgt_lens) if args.w_ctc > 0 else torch.zeros_like(kl_clean)
                 kl_pert = torch.zeros_like(kl_clean)
                 mse_pert = torch.zeros_like(mse_clean)
                 loss = args.w_ctc * loss_ctc + args.w_clean * (kl_clean + mse_clean)
@@ -226,10 +261,11 @@ def train(args) -> Path:
                 lp_p = student.ctc_decoder(encoder_output=enc_p).float()
                 logp_p = F.log_softmax(lp_p, dim=-1)
                 loss_ctc = ctc_fn(logp_p.transpose(0, 1), targets, elen, tgt_lens) if args.w_ctc > 0 else torch.zeros_like(kl_clean)
-                kl_pert = (prob_t * (logp_t - logp_p)).sum(-1)[valid].mean()
+                loss_pctc = ctc_fn(logp_p.transpose(0, 1), p_tgts, elen, p_lens) if args.w_pseudo_ctc > 0 else torch.zeros_like(kl_clean)
+                kl_pert = _weighted_kl(prob_t, logp_t, logp_p, valid, blank, args.nb_weight)
                 mse_pert = ((enc_p.float() - enc_t.float()) ** 2).mean(dim=1)[valid].mean()
-                loss = (args.w_ctc * loss_ctc + args.w_kl * kl_pert + args.w_mse * mse_pert
-                        + args.w_clean * (kl_clean + mse_clean))
+                loss = (args.w_ctc * loss_ctc + args.w_pseudo_ctc * loss_pctc + args.w_kl * kl_pert
+                        + args.w_mse * mse_pert + args.w_clean * (kl_clean + mse_clean))
             else:
                 # pfd or rand_subspace: sample utterance-level phonological dropout profile
                 specs_b = []
@@ -260,10 +296,11 @@ def train(args) -> Path:
                 lp_p = student.ctc_decoder(encoder_output=enc_p).float()
                 logp_p = F.log_softmax(lp_p, dim=-1)
                 loss_ctc = ctc_fn(logp_p.transpose(0, 1), targets, elen, tgt_lens) if args.w_ctc > 0 else torch.zeros_like(kl_clean)
-                kl_pert = (prob_t * (logp_t - logp_p)).sum(-1)[valid].mean()
+                loss_pctc = ctc_fn(logp_p.transpose(0, 1), p_tgts, elen, p_lens) if args.w_pseudo_ctc > 0 else torch.zeros_like(kl_clean)
+                kl_pert = _weighted_kl(prob_t, logp_t, logp_p, valid, blank, args.nb_weight)
                 mse_pert = ((enc_p.float() - enc_t.float()) ** 2).mean(dim=1)[valid].mean()
-                loss = (args.w_ctc * loss_ctc + args.w_kl * kl_pert + args.w_mse * mse_pert
-                        + args.w_clean * (kl_clean + mse_clean))
+                loss = (args.w_ctc * loss_ctc + args.w_pseudo_ctc * loss_pctc + args.w_kl * kl_pert
+                        + args.w_mse * mse_pert + args.w_clean * (kl_clean + mse_clean))
 
             if not torch.isfinite(loss):
                 opt.zero_grad(set_to_none=True)
@@ -336,6 +373,10 @@ def main() -> None:
     ap.add_argument("--grad-accum", type=int, default=8)
     ap.add_argument("--lr", type=float, default=5e-5)
     ap.add_argument("--w-ctc", type=float, default=0.5)
+    ap.add_argument("--w-pseudo-ctc", type=float, default=0.0,
+                    help="sequence-level CTC loss against frozen teacher greedy pseudo-labels (prevents blank shift)")
+    ap.add_argument("--nb-weight", type=float, default=0.0,
+                    help="extra KL weight on non-blank teacher frames: w = 1 + nb_weight * (1 - P_blank)")
     ap.add_argument("--w-kl", type=float, default=1.0)
     ap.add_argument("--w-mse", type=float, default=0.5)
     ap.add_argument("--w-clean", type=float, default=0.5)
