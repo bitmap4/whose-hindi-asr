@@ -26,12 +26,14 @@ from salproj.pfd.dataset import Utterance, load_native_train, read_audio_16k
 from salproj.pfd.features import FEATURE_AXES, feature_token_mask, make_random_projectors
 
 
-def _freeze_bn(module: nn.Module) -> None:
+def _freeze_bn(module: nn.Module, freeze_dropout: bool = False) -> None:
     for m in module.modules():
         if isinstance(m, (nn.BatchNorm1d, nn.BatchNorm2d, nn.SyncBatchNorm)):
             m.eval()
             for p in m.parameters():
                 p.requires_grad_(False)
+        elif freeze_dropout and isinstance(m, nn.Dropout):
+            m.eval()
 
 
 def _specaug_feats(feats: torch.Tensor, flen: torch.Tensor, rng: np.random.Generator) -> torch.Tensor:
@@ -86,13 +88,13 @@ def train(args) -> Path:
     for p in student.parameters():
         p.requires_grad_(False)
 
-    # Unfreeze upper Conformer layers (layer..16, 0-based) and ctc_decoder; keep BatchNorm stats fixed
+    # Unfreeze upper Conformer layers (layer..16, 0-based) and optionally ctc_decoder; keep BatchNorm fixed
     trainable: list[nn.Parameter] = []
     for lay in student.encoder.layers[layer:]:
         lay.train()
         for p in lay.parameters():
             p.requires_grad_(True)
-        _freeze_bn(lay)
+        _freeze_bn(lay, freeze_dropout=args.no_dropout)
         trainable.extend(p for p in lay.parameters() if p.requires_grad)
     if args.train_ctc_head:
         student.ctc_decoder.train()
@@ -223,7 +225,7 @@ def train(args) -> Path:
                 enc_p, _ = student.encoder(audio_signal=feats_aug, length=flen)
                 lp_p = student.ctc_decoder(encoder_output=enc_p).float()
                 logp_p = F.log_softmax(lp_p, dim=-1)
-                loss_ctc = ctc_fn(logp_p.transpose(0, 1), targets, elen, tgt_lens)
+                loss_ctc = ctc_fn(logp_p.transpose(0, 1), targets, elen, tgt_lens) if args.w_ctc > 0 else torch.zeros_like(kl_clean)
                 kl_pert = (prob_t * (logp_t - logp_p)).sum(-1)[valid].mean()
                 mse_pert = ((enc_p.float() - enc_t.float()) ** 2).mean(dim=1)[valid].mean()
                 loss = (args.w_ctc * loss_ctc + args.w_kl * kl_pert + args.w_mse * mse_pert
@@ -234,7 +236,7 @@ def train(args) -> Path:
                 used_axes: set[str] = set()
                 for b in range(B):
                     if rng.random() < args.p_drop:
-                        k = int(rng.integers(1, args.max_axes + 1))
+                        k = int(rng.integers(args.min_axes, args.max_axes + 1))
                         chosen = list(rng.choice(axes, size=k, replace=False))
                         sp_u = []
                         for ax in chosen:
@@ -257,7 +259,7 @@ def train(args) -> Path:
                 hook_state["active"] = False
                 lp_p = student.ctc_decoder(encoder_output=enc_p).float()
                 logp_p = F.log_softmax(lp_p, dim=-1)
-                loss_ctc = ctc_fn(logp_p.transpose(0, 1), targets, elen, tgt_lens)
+                loss_ctc = ctc_fn(logp_p.transpose(0, 1), targets, elen, tgt_lens) if args.w_ctc > 0 else torch.zeros_like(kl_clean)
                 kl_pert = (prob_t * (logp_t - logp_p)).sum(-1)[valid].mean()
                 mse_pert = ((enc_p.float() - enc_t.float()) ** 2).mean(dim=1)[valid].mean()
                 loss = (args.w_ctc * loss_ctc + args.w_kl * kl_pert + args.w_mse * mse_pert
@@ -339,10 +341,12 @@ def main() -> None:
     ap.add_argument("--w-clean", type=float, default=0.5)
     ap.add_argument("--p-drop", type=float, default=0.85)
     ap.add_argument("--p-gated", type=float, default=0.80)
+    ap.add_argument("--min-axes", type=int, default=1)
     ap.add_argument("--max-axes", type=int, default=3)
     ap.add_argument("--alpha-lo", type=float, default=0.7)
     ap.add_argument("--alpha-hi", type=float, default=1.5)
-    ap.add_argument("--train-ctc-head", action="store_true", default=True)
+    ap.add_argument("--train-ctc-head", action=argparse.BooleanOptionalAction, default=True)
+    ap.add_argument("--no-dropout", action="store_true", default=False)
     ap.add_argument("--max-utts", type=int, default=0)
     ap.add_argument("--seed", type=int, default=2026)
     args = ap.parse_args()
