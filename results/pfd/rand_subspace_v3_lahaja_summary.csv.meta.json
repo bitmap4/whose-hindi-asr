@@ -1,0 +1,14 @@
+{
+  "git_sha": "cd554f559103d22191627ee9536b0ee2cef87b8d",
+  "date_utc": "2026-12-02T13:02:56+00:00",
+  "script": "python -m salproj.pfd.eval",
+  "tag": "rand_subspace_v3",
+  "ckpt": "outputs/pfd/rand_subspace_v3/upper_fp16.pt",
+  "fleurs_test": {
+    "n_utts": 418,
+    "words": 10314,
+    "ctc_wer": 11.71,
+    "rnnt_wer": 11.34
+  },
+  "seconds": 467.7
+}
