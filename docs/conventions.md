@@ -1,6 +1,7 @@
 # Team conventions
 
 Every teammate reads this file before any work.
+This checkout is lane `pfd` (branch `lahaja-conformer`). The other thread is lane `alt`. Read [docs/threads.md](threads.md) before you edit, sync, or submit a job.
 
 ## Scope
 
