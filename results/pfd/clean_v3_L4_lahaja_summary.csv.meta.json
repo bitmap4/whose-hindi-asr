@@ -1,0 +1,14 @@
+{
+  "git_sha": "99a4bc53c8dc928b11c7cebe6da66997f7d1fca3",
+  "date_utc": "2026-12-02T14:46:13+00:00",
+  "script": "python -m salproj.pfd.eval",
+  "tag": "clean_v3_L4",
+  "ckpt": "outputs/pfd/clean_v3_L4/upper_fp16.pt",
+  "fleurs_test": {
+    "n_utts": 418,
+    "words": 10314,
+    "ctc_wer": 11.61,
+    "rnnt_wer": 11.44
+  },
+  "seconds": 466.1
+}
