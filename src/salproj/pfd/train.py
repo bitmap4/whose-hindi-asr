@@ -252,9 +252,10 @@ def train(args) -> Path:
             # 3. Student perturbed pass
             if args.mode == "native_clean":
                 loss_ctc = ctc_fn(logp_c.transpose(0, 1), targets, elen, tgt_lens) if args.w_ctc > 0 else torch.zeros_like(kl_clean)
+                loss_pctc = ctc_fn(logp_c.transpose(0, 1), p_tgts, elen, p_lens) if args.w_pseudo_ctc > 0 else torch.zeros_like(kl_clean)
                 kl_pert = torch.zeros_like(kl_clean)
                 mse_pert = torch.zeros_like(mse_clean)
-                loss = args.w_ctc * loss_ctc + args.w_clean * (kl_clean + mse_clean)
+                loss = args.w_ctc * loss_ctc + args.w_pseudo_ctc * loss_pctc + args.w_clean * (kl_clean + mse_clean)
             elif args.mode == "specaug":
                 feats_aug = _specaug_feats(feats, flen, rng)
                 enc_p, _ = student.encoder(audio_signal=feats_aug, length=flen)
