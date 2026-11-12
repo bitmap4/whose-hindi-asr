@@ -1,7 +1,7 @@
 {
-  "git_sha": "0a53ffdd19911d7803f5b8ed182925f6c0d6cd2b",
-  "date_utc": "2026-12-03T13:30:20+00:00",
+  "git_sha": "7c851ed054924298017829b1351e7ed1f5088b86",
+  "date_utc": "2026-12-03T13:37:21+00:00",
   "script": "python -m salproj.pfd.compare",
   "tag": "pfd_v3_L4",
-  "controls": "clean_v3_L4,rand_subspace_v3_L4,specaug_v3_L4"
+  "controls": "locked,clean_v3_L4,rand_subspace_v3_L4,specaug_v3_L4"
 }
