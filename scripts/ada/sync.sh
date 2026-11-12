@@ -10,7 +10,7 @@ if [ -n "$(git status --porcelain --untracked-files=no -- src slurm scripts envs
   exit 1
 fi
 sha=$(git rev-parse HEAD)
-rsync -az --exclude data --exclude outputs --exclude .git --exclude .venv --exclude results/decodes \
+rsync -az --exclude data --exclude outputs --exclude .git --exclude .venv --exclude results/decodes --exclude "*.zip" \
   ./ "$ADA:sal-project/"
 ssh -o BatchMode=yes "$ADA" "echo $sha > ~/sal-project/.git_sha"
 echo "synced $sha"
