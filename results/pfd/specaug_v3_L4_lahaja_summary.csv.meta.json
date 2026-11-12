@@ -1,0 +1,14 @@
+{
+  "git_sha": "72dd18533cb4c4113617a83f3a06f0c540bcb0b4",
+  "date_utc": "2026-12-03T05:47:31+00:00",
+  "script": "python -m salproj.pfd.eval",
+  "tag": "specaug_v3_L4",
+  "ckpt": "outputs/pfd/specaug_v3_L4/upper_fp16.pt",
+  "fleurs_test": {
+    "n_utts": 418,
+    "words": 10314,
+    "ctc_wer": 11.68,
+    "rnnt_wer": 11.34
+  },
+  "seconds": 478.7
+}

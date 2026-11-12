@@ -1,0 +1,14 @@
+{
+  "git_sha": "72dd18533cb4c4113617a83f3a06f0c540bcb0b4",
+  "date_utc": "2026-12-03T05:55:22+00:00",
+  "script": "python -m salproj.pfd.eval",
+  "tag": "base_m3",
+  "ckpt": null,
+  "fleurs_test": {
+    "n_utts": 418,
+    "words": 10314,
+    "ctc_wer": 11.72,
+    "rnnt_wer": 11.51
+  },
+  "seconds": 456.2
+}
