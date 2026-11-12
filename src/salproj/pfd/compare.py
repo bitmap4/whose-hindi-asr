@@ -4,7 +4,10 @@
 
 Reads results/pfd/<tag>_lahaja_hyps.jsonl.gz for the tag and each control, scores both against the
 references in the locked base decodes with the same normalisation as salproj.pfd.eval, and reports
-WER(tag) - WER(control) per subset and per L1 with a speaker-cluster bootstrap 95% CI.
+WER(tag) - WER(control) per subset and per L1 with a speaker-cluster bootstrap 95% CI and two
+paired tests over speakers (two-sided): a sign-flip permutation test on the pooled WER difference
+(exact when a subset has at most 16 speakers, else 100,000 random flips, seed 2026) and a Wilcoxon
+signed-rank test on per-speaker WER differences. The control `locked` is frozen M3 (the locked decodes).
 Writes results/pfd/compare_<tag>.csv.
 """
 
@@ -15,6 +18,7 @@ import gzip
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from salproj import data
@@ -22,6 +26,38 @@ from salproj.decode import _counts
 from salproj.pfd.eval import spk_bootstrap_delta
 
 WORST5 = {"Assamese", "Kashmiri", "Bodo", "Nepali", "Dogri"}
+
+
+def signflip_p(pn: pd.DataFrame, pb: pd.DataFrame, n_perm: int = 100_000, seed: int = 2026) -> float:
+    gn = pn.groupby("speaker_id")[["n", "err"]].sum()
+    gb = pb.groupby("speaker_id")[["n", "err"]].sum().loc[gn.index]
+    d = (gn["err"] - gb["err"]).values.astype(float)
+    obs = abs(d.sum())
+    k = len(d)
+    if k <= 16:
+        signs = 1 - 2 * ((np.arange(2 ** k)[:, None] >> np.arange(k)) & 1)
+        return float(np.mean(np.abs(signs @ d) >= obs - 1e-9))
+    rng = np.random.default_rng(seed)
+    stats = np.abs(rng.choice([-1.0, 1.0], size=(n_perm, k)) @ d)
+    return float((1 + np.sum(stats >= obs - 1e-9)) / (1 + n_perm))
+
+
+def wilcoxon_p(pn: pd.DataFrame, pb: pd.DataFrame) -> float:
+    from scipy.stats import wilcoxon
+
+    gn = pn.groupby("speaker_id")[["n", "err"]].sum()
+    gb = pb.groupby("speaker_id")[["n", "err"]].sum().loc[gn.index]
+    d = (gn["err"] / gn["n"] - gb["err"] / gb["n"]).values
+    return float(wilcoxon(d).pvalue) if np.any(d != 0) else 1.0
+
+
+def locked_hyps(ctc: Path, rnnt: Path) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for head, path in (("ctc", ctc), ("rnnt", rnnt)):
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            for r in map(json.loads, f):
+                out.setdefault(r["utt_id"], {})[head] = r["hyp"]
+    return out
 
 
 def load_hyps(path: Path) -> dict[str, dict]:
@@ -47,6 +83,7 @@ def main() -> None:
     ap.add_argument("--controls", required=True, help="comma-separated tags")
     ap.add_argument("--dir", type=Path, default=Path("results/pfd"))
     ap.add_argument("--ctc-locked", type=Path, default=Path("results/decodes/lahaja-m3-ctc.jsonl.gz"))
+    ap.add_argument("--rnnt-locked", type=Path, default=Path("results/decodes/lahaja-m3-rnnt.jsonl.gz"))
     ap.add_argument("--speakers", type=Path, default=Path("results/speakers.csv"))
     args = ap.parse_args()
 
@@ -56,7 +93,9 @@ def main() -> None:
     new = score(load_hyps(args.dir / f"{args.tag}_lahaja_hyps.jsonl.gz"), refs, spk)
     out = []
     for ctl in args.controls.split(","):
-        base = score(load_hyps(args.dir / f"{ctl}_lahaja_hyps.jsonl.gz"), refs, spk)
+        hyps = (locked_hyps(args.ctc_locked, args.rnnt_locked) if ctl == "locked"
+                else load_hyps(args.dir / f"{ctl}_lahaja_hyps.jsonl.gz"))
+        base = score(hyps, refs, spk)
         for head in ("ctc", "rnnt"):
             dn, db = new[new["head"] == head], base[base["head"] == head]
             subsets = [("all_19", None), ("non_native_18", dn["l1"] != "Hindi"),
@@ -70,7 +109,9 @@ def main() -> None:
                             "wer_tag": round(100 * pn["err"].sum() / pn["n"].sum(), 2),
                             "wer_control": round(100 * pb["err"].sum() / pb["n"].sum(), 2),
                             "delta_pp": d, "ci_lo": lo, "ci_hi": hi, "delta_words": dw,
-                            "spk_better": si, "spk_worse": sw})
+                            "spk_better": si, "spk_worse": sw, "n_spk": int(pn["speaker_id"].nunique()),
+                            "p_signflip": round(signflip_p(pn, pb), 5),
+                            "p_wilcoxon": round(wilcoxon_p(pn, pb), 5)})
     df = pd.DataFrame(out)
     path = args.dir / f"compare_{args.tag}.csv"
     df.to_csv(path, index=False)
