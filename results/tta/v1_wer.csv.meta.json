@@ -1,0 +1,10 @@
+{
+  "git_sha": "4b028a695e5683b92b1088623e57b39b88eabff9",
+  "date_utc": "2026-12-03T13:34:42+00:00",
+  "script": "python -m salproj.tta.score score",
+  "tag": "v1",
+  "reference": "text",
+  "normalisation": "salproj.data.normalize_min",
+  "bootstrap": "talkers within group, 2000 draws, seed 0",
+  "n_speakers": 132
+}

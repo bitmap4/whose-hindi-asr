@@ -1,13 +1,14 @@
 # Thread lanes
 
-Two threads work on this project at the same time. Each thread has one lane. A thread reads and writes only its own lane.
+Three threads work on this project at the same time. Each thread has one lane. A thread reads and writes only its own lane.
 
 | Lane | Branch | Local directory | Ada directory | New job-name prefix |
 | --- | --- | --- | --- | --- |
 | `pfd` | `lahaja-conformer` | `~/Desktop/iiit/4-1/SAL/project` | `~/sal-project` | `pfd-` |
 | `alt` | `alt` | `~/Desktop/iiit/4-1/SAL/project-alt` | `~/sal-project-alt` | `alt-` |
+| `tta` | `tta` | `~/Desktop/iiit/4-1/SAL/project-tta` | `~/sal-project-tta` | `tta-` |
 
-`alt` starts from `main` (`33864e2`). It does not start from `lahaja-conformer`.
+`alt` and `tta` start from `main` (`33864e2`). They do not start from `lahaja-conformer`.
 
 ## Hard rules
 
@@ -39,3 +40,19 @@ Two threads work on this project at the same time. Each thread has one lane. A t
 - `slurm/alt_*.sbatch`
 - `results/alt/`, `outputs/alt/`
 - Job names that start with `alt-`
+
+## Lane tta owns
+
+- `src/salproj/tta/`
+- `slurm/tta_*.sbatch`
+- `results/tta/`, `outputs/tta/`
+- Job names that start with `tta-`
+
+Lane tta tests training-free, per-talker test-time adaptation of LAHAJA M3 (per-talker BatchNorm
+statistics; talker prototypes and a talker kNN datastore for the CTC layer). It reads the shared M3
+checkpoint, LAHAJA parquet and Wikipedia LM in `~/sal-project` and never writes there.
+
+## Ada storage (all lanes)
+
+- Home is about 99% full. Compute nodes do not mount `/share1`. Keep large intermediates on
+  node-local `/ssd_scratch/$USER/<lane>` inside jobs and return only small text files.

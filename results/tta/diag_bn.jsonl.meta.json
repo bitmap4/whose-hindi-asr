@@ -1,0 +1,1 @@
+{"git_sha": "0efe8ac", "script": "python -m salproj.tta.diag_bn --tasks 0,12,42", "note": "raw talker BatchNorm statistics, greedy WER on each talker; Slurm job 114445"}
