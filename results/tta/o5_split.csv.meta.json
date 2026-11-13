@@ -1,0 +1,16 @@
+{
+  "git_sha": "8d74cbeecad95d4d681b41e33a7d52ce05ac3b82",
+  "date_utc": "2026-12-03T15:24:07+00:00",
+  "step": "o5_split",
+  "seed": 2026,
+  "n_A": 62,
+  "n_B": 70,
+  "worst1": "asm",
+  "worst5": [
+    "asm",
+    "kas",
+    "brx",
+    "npi",
+    "dgo"
+  ]
+}

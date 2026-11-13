@@ -6,9 +6,9 @@ Three threads work on this project at the same time. Each thread has one lane. A
 | --- | --- | --- | --- | --- |
 | `pfd` | `lahaja-conformer` | `~/Desktop/iiit/4-1/SAL/project` | `~/sal-project` | `pfd-` |
 | `alt` | `alt` | `~/Desktop/iiit/4-1/SAL/project-alt` | `~/sal-project-alt` | `alt-` |
-| `tta` | `tta` | `~/Desktop/iiit/4-1/SAL/project-tta` | `~/sal-project-tta` | `tta-` |
+| `tta` | `tta-m3` | `~/Desktop/iiit/4-1/SAL/project-tta` | `~/sal-project-tta` | `tta-` |
 
-`alt` and `tta` start from `main` (`33864e2`). They do not start from `lahaja-conformer`.
+`alt` starts from `main` (`33864e2`). It does not start from `lahaja-conformer`. `tta-m3` starts from `lahaja-conformer` (`4a44c55`) and carries the files of the earlier `tta` branch (from `main`).
 
 ## Hard rules
 
@@ -48,9 +48,10 @@ Three threads work on this project at the same time. Each thread has one lane. A
 - `results/tta/`, `outputs/tta/`
 - Job names that start with `tta-`
 
-Lane tta tests training-free, per-talker test-time adaptation of LAHAJA M3 (per-talker BatchNorm
-statistics; talker prototypes and a talker kNN datastore for the CTC layer). It reads the shared M3
-checkpoint, LAHAJA parquet and Wikipedia LM in `~/sal-project` and never writes there.
+Lane tta completes the open proposal items without fine-tuning: the training-free mitigation (O5),
+the automatic phone check (O4), the prosody analysis, the five-level decomposition (O3), the entity
+error rate, the native Hindi check and the release bundle (O6). It reads the shared checkpoints, LAHAJA
+parquet, Wikipedia LM and registered analysis outputs in `~/sal-project` and never writes there.
 
 ## Ada storage (all lanes)
 

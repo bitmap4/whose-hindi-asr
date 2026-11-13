@@ -1,0 +1,77 @@
+# O5 mitigation without fine-tuning: protocol
+
+Status: written 2026-12-03 before any O5 system is scored on half B. Changes after the first half-B score
+go to the deviations list at the end, with date and reason.
+
+## Objective (proposal O5)
+
+Reduce worst-L1-group WER by at least 15% relative, with no increase in average WER on LAHAJA or on
+native Hindi speech. Constraint added by the lead on 2026-12-03: no fine-tuning. No model parameter is
+updated. Every component works at decoding time.
+
+## Baseline
+
+- LAHAJA paper M3 (`data/lahaja_models/m3.nemo`, sha256 `f9b9d4f0...`), greedy decoding, RNN-T head (the
+  default decoder of the hybrid model). Our decode gives 14.35% overall; the paper reports 14.3%.
+  Locked file: `results/decodes/lahaja-m3-rnnt.jsonl.gz`. The CTC head (14.69%) is reported as a
+  second baseline.
+- Reference `text`, `salproj.data.normalize_min`, corpus WER, as everywhere in the project.
+
+## Split
+
+`results/tta/o5_split.csv` (`python -m salproj.tta.o5_split`, seed 2026): within each L1, half of the
+speakers (rounded down) go to A and the rest to B: 62 speakers in A, 70 in B, 3 Assamese speakers in each.
+A chooses the system and its weights. B tests it once.
+
+## Groups
+
+- Worst L1: Assamese (`asm`), the worst L1 in the paper and in both baselines.
+- Worst-5 L1s: `asm`, `kas`, `brx`, `npi`, `dgo` (fixed earlier from the CTC greedy decode).
+- Also: all speakers, non-native, native LAHAJA (10 Hindi-L1 speakers), best-to-worst gap (highest minus
+  lowest L1 WER on B, non-native L1s), FLEURS Hindi test (native read speech, public). The proposal named
+  IndicVoices Hindi for the native check; IndicVoices needs a Hugging Face login, which is not available
+  on Ada, so FLEURS Hindi test replaces it until a login exists.
+- Entity error rate: share of reference tokens that are numbers, dates or names (gazetteer built from
+  Wikidata labels, `docs/tta_entities.md`) and are not matched in the hypothesis alignment.
+
+## Components (proposal mapping)
+
+| Proposal mitigation | Decode-time version | Status |
+|---|---|---|
+| L1 exposure (20 h of L1 speech in fine-tuning) | Add the paper's multilingual model M2 (trained on IndicVoices in 22 languages, including the speakers' L1s) as a scorer next to M3. No training. | run |
+| Control: 20 h of extra Hindi | Add the paper's Hindi-only models M1 (IndicVoices Hindi) and M4 (Vistaar Hindi mix) instead | run |
+| Entity biasing | Word bonus for gazetteer words in the beam search and an entity-count feature in reranking | run |
+| Transfer-rule augmentation with TTS | Needs training. The gate did not select it (0 of 3 contrasts). | not run |
+
+Language model: the existing Hindi Wikipedia 4-gram (KenLM, `outputs/lm/hiwiki`) and Sarvam-1 (2B,
+`sarvamai/sarvam-1`, public). Both are checked for overlap with LAHAJA references before use (share of
+utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM).
+
+## System
+
+1. Generators, per utterance. CTC prefix beam search (`salproj.merger.Decoder` without mergers, beam 32,
+   alpha 0.5, beta 1.0, OOV -15), top 16 final hypotheses each: (a) M3 CTC + LM; (b) the frame-level mean
+   of the CTC posteriors of M1, M2 (Hindi output block), M3, M4 + LM; (c) as (a) with the entity bonus.
+   Plus the greedy outputs of the CTC heads of M1-M4 and of the M3 RNN-T head. The union is the n-best list.
+2. Features for each hypothesis: CTC log-likelihood under M1, M2, M3, M4; RNN-T log-likelihood under M1,
+   M3, M4; 4-gram LM log-probability; number of words; number of LM-unknown words; number of gazetteer
+   words; Sarvam-1 log-probability.
+3. Reranker: score = sum of weight x feature. Weights are chosen on A by coordinate search over fixed
+   grids (3 passes, start from the M3 + LM setting), minimising total word errors of all A speakers.
+   One global weight vector for all L1s.
+
+## Test and decision
+
+- Score the chosen system once on B. Report each group with a speaker bootstrap 95% CI of the difference
+  to the baseline (2000 draws, seed 0) and a paired sign-flip test over speakers.
+- O5 is met iff worst-L1 (Assamese) WER on B falls by at least 15% relative against the RNN-T greedy
+  baseline, and the point estimates of all-speaker WER on B, native LAHAJA WER on B and FLEURS Hindi
+  test WER do not rise.
+- Ablations on B (reported, not used for choices): without M2; without M1/M4; with M2 instead of M1/M4;
+  without the entity features; without Sarvam-1; LM only.
+- Secondary: cross-fitting (weights from B tested on A, pooled with the main test) for an all-speaker
+  estimate.
+
+## Deviations
+
+(none yet)
