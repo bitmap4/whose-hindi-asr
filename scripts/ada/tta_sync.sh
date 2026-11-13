@@ -6,10 +6,10 @@ ADA=abhyudit.singh@${ADA_HOST:-ada-gw1.iiit.ac.in}
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=20 -o HostKeyAlias=ada-gw1.iiit.ac.in"
 root=$(git rev-parse --show-toplevel)
 cd "$root"
-[ "$(git rev-parse --abbrev-ref HEAD)" = tta ] || { echo "not on branch tta" >&2; exit 1; }
+[ "$(git rev-parse --abbrev-ref HEAD)" = tta-m3 ] || { echo "not on branch tta-m3" >&2; exit 1; }
 sha=$(git rev-parse HEAD)
 $SSH "$ADA" 'mkdir -p ~/sal-project-tta/logs ~/sal-project-tta/outputs ~/sal-project-tta/.incoming'
-git archive HEAD src slurm scripts pyproject.toml results/speakers.csv | $SSH "$ADA" \
+git archive HEAD src slurm scripts pyproject.toml results/speakers.csv results/tta/o5_split.csv | $SSH "$ADA" \
   'set -e; find ~/sal-project-tta/.incoming -mindepth 1 -delete; tar -x -C ~/sal-project-tta/.incoming
    cd ~/sal-project-tta; rm -rf src slurm scripts; rsync -a .incoming/ ./; find .incoming -mindepth 1 -delete; echo '"$sha"' > .git_sha'
 echo "synced $sha"
