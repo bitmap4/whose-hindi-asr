@@ -28,3 +28,27 @@ def test_donors_differ_from_target_and_match_l1():
     assert d["bnl1o"] in ("a2", "a3") and d["bnnat"] in ("h1", "h2")
     d = donors(utts, "h1")
     assert d["bnl1o"] == "h2" and d["bnnat"] == "t1"
+
+
+def test_nbest_matches_decoder_best_without_lm():
+    from salproj.merger import Config, Decoder
+    from salproj.tta.nbest import NBestDecoder
+
+    rng = np.random.default_rng(0)
+    vocab = ["▁क", "ा", "▁म", "र", "<blank>"]
+    lp = np.log(rng.dirichlet(np.ones(5), size=12))
+    cfg = Config(beam=8)
+    best = Decoder(vocab, 4, [], {}, None, cfg).decode(lp)
+    nb = NBestDecoder(vocab, 4, [], {}, None, cfg).nbest(lp, 4)
+    assert nb[0][0] == best
+    assert len({t for t, _ in nb}) == len(nb)
+    assert all(nb[i][1] >= nb[i + 1][1] for i in range(len(nb) - 1))
+
+
+def test_fuse_is_log_mean_of_posteriors():
+    from salproj.tta.o5 import fuse
+
+    a = np.log(np.array([[0.5, 0.5], [0.9, 0.1]]))
+    b = np.log(np.array([[0.1, 0.9], [0.9, 0.1]]))
+    out = np.exp(fuse([a, b]))
+    assert np.allclose(out, [[0.3, 0.7], [0.9, 0.1]])

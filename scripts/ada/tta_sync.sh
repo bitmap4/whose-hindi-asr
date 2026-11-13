@@ -9,7 +9,8 @@ cd "$root"
 [ "$(git rev-parse --abbrev-ref HEAD)" = tta-m3 ] || { echo "not on branch tta-m3" >&2; exit 1; }
 sha=$(git rev-parse HEAD)
 $SSH "$ADA" 'mkdir -p ~/sal-project-tta/logs ~/sal-project-tta/outputs ~/sal-project-tta/.incoming'
-git archive HEAD src slurm scripts pyproject.toml results/speakers.csv results/tta/o5_split.csv | $SSH "$ADA" \
+git archive HEAD src slurm scripts pyproject.toml results/speakers.csv results/tta/o5_split.csv \
+  results/tta/gazetteer.tsv.gz results/decodes/lahaja-m3-rnnt.jsonl.gz | $SSH "$ADA" \
   'set -e; find ~/sal-project-tta/.incoming -mindepth 1 -delete; tar -x -C ~/sal-project-tta/.incoming
    cd ~/sal-project-tta; rm -rf src slurm scripts; rsync -a .incoming/ ./; find .incoming -mindepth 1 -delete; echo '"$sha"' > .git_sha'
 echo "synced $sha"
