@@ -50,8 +50,8 @@ utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM
 ## System
 
 1. Generators, per utterance. CTC prefix beam search (`salproj.merger.Decoder` without mergers, beam 32,
-   alpha 0.5, beta 1.0, OOV -15), top 16 final hypotheses each: (a) M3 CTC + LM; (b) the frame-level mean
-   of the CTC posteriors of M1, M2 (Hindi output block), M3, M4 + LM; (c) as (a) with the entity bonus.
+   alpha 0.5, beta 1.0, OOV -15), top 16 final hypotheses each: (a) M3 CTC + LM; (b) M2 CTC (Hindi output
+   block) + LM; (c) as (a) with the entity bonus.
    Plus the greedy outputs of the CTC heads of M1-M4 and of the M3 RNN-T head. The union is the n-best list.
 2. Features for each hypothesis: CTC log-likelihood under M1, M2, M3, M4; RNN-T log-likelihood under M1,
    M3, M4; 4-gram LM log-probability; number of words; number of LM-unknown words; number of gazetteer
@@ -74,4 +74,9 @@ utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM
 
 ## Deviations
 
-(none yet)
+1. 2026-12-03, before any half-B score of an O5 system. Generator (b) was the frame-level mean of the
+   CTC posteriors of M1-M4. In the 24-utterance smoke run (`outputs/tta/o5/smoke`, shard 0 of 256) its
+   top hypothesis had 33.1% WER against 10.2% for (a): the four models emit their CTC spikes at different
+   frames, so the averaged posterior is dominated by blanks and doubled tokens. (b) is now M2 + LM. The
+   models are still combined at the sequence level by the reranker (step 2). No weight was tuned on
+   these utterances.

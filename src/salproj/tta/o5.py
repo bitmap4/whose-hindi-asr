@@ -3,7 +3,7 @@
 Protocol: docs/tta_o5.md. One shard of utterances per job; three stages share node-local scratch:
 
   encode  (nemo env, GPU)   CTC log-probs of M1-M4 (Hindi output), greedy CTC and RNN-T outputs
-  beam    (lmtools env)     generators (M3 + LM, fused M1-M4 + LM, M3 + LM + entity bonus), n-best union,
+  beam    (lmtools env)     generators (M3 + LM, M2 + LM, M3 + LM + entity bonus), n-best union,
                             4-gram LM score, word counts, unknown-word and gazetteer-word counts
   score   (nemo env, GPU)   CTC log-likelihood under M1-M4 and RNN-T log-likelihood under M1, M3, M4
                             for every hypothesis
@@ -135,13 +135,6 @@ def cmd_encode(a) -> None:
 # ---------------------------------------------------------------------------
 # beam (CPU, lmtools env)
 # ---------------------------------------------------------------------------
-def fuse(lps: list[np.ndarray]) -> np.ndarray:
-    """Frame-level mean of the posteriors (log of the average probability)."""
-    T = min(x.shape[0] for x in lps)
-    st = np.stack([x[:T].astype(np.float64) for x in lps])
-    return np.logaddexp.reduce(st, axis=0) - math.log(len(lps))
-
-
 def entity_words(gaz_path: Path, counts: dict[str, int]) -> set[str]:
     """Gazetteer words outside the COMMON_TOP most frequent LM words. A missing file (smoke tests
     before the gazetteer exists) gives an empty set; the beam meta file records the path."""
@@ -198,7 +191,7 @@ def _beam_one(item: tuple[str, dict]) -> dict:
     z = _W["z"]
     lps = {n: z[f"{u}|{n}"].astype(np.float64) for n in MODELS}
     gens = {"lm_m3": _W["plain"].nbest(lps["m3"], NBEST),
-            "lm_fuse": _W["plain"].nbest(fuse([lps[n] for n in MODELS]), NBEST),
+            "lm_m2": _W["plain"].nbest(lps["m2"], NBEST),
             "ent_m3": _W["ent"].nbest(lps["m3"], NBEST)}
     hyps: dict[str, list[str]] = {}
     for g, lst in gens.items():

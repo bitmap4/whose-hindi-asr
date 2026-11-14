@@ -43,12 +43,3 @@ def test_nbest_matches_decoder_best_without_lm():
     assert nb[0][0] == best
     assert len({t for t, _ in nb}) == len(nb)
     assert all(nb[i][1] >= nb[i + 1][1] for i in range(len(nb) - 1))
-
-
-def test_fuse_is_log_mean_of_posteriors():
-    from salproj.tta.o5 import fuse
-
-    a = np.log(np.array([[0.5, 0.5], [0.9, 0.1]]))
-    b = np.log(np.array([[0.1, 0.9], [0.9, 0.1]]))
-    out = np.exp(fuse([a, b]))
-    assert np.allclose(out, [[0.3, 0.7], [0.9, 0.1]])
