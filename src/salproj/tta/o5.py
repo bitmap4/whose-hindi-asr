@@ -143,8 +143,12 @@ def fuse(lps: list[np.ndarray]) -> np.ndarray:
 
 
 def entity_words(gaz_path: Path, counts: dict[str, int]) -> set[str]:
+    """Gazetteer words outside the COMMON_TOP most frequent LM words. A missing file (smoke tests
+    before the gazetteer exists) gives an empty set; the beam meta file records the path."""
     common = {w for w, _ in sorted(counts.items(), key=lambda kv: -kv[1])[:COMMON_TOP]}
-    out = set()
+    out: set[str] = set()
+    if not gaz_path.exists():
+        return out
     with gzip.open(gaz_path, "rt", encoding="utf-8") as f:
         next(f)
         for line in f:
