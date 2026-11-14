@@ -3,7 +3,8 @@
 # Usage (Ada, from ~/sal-project-tta): sbatch slurm/tta_gpu.sbatch <module> [args...]
 #   e.g. sbatch slurm/tta_gpu.sbatch models inspect
 # The parquet directory is passed as --parquet-dir by this script.
-#SBATCH --account=research
+#SBATCH --account=irel
+#SBATCH --qos=normal
 #SBATCH --partition=u22
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
