@@ -1,0 +1,8 @@
+{
+  "git_sha": "6183c21129fc4080eb87fa084de49e958d369143",
+  "date_utc": "2026-12-03T15:42:14+00:00",
+  "step": "o5_contam",
+  "n": 8,
+  "sentences": "/home2/abhyudit.singh/sal-project/outputs/lm/hiwiki/sentences.txt",
+  "lm_lines": 3222307
+}

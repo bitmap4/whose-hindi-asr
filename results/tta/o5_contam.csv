@@ -1,0 +1,4 @@
+scenario,n_utts,n_8plus_words,n_with_8gram_in_lm,share_of_8plus,n_full_sentence_in_lm
+Extempore,4566,3409,15,0.0044,0
+Read,1586,1090,16,0.0147,0
+all,6152,4499,31,0.0069,0
