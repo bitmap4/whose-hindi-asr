@@ -2,7 +2,7 @@
 
 Categories: Indian states and union territories, districts, tehsils, cities and towns, rivers, banks and
 other financial institutions, political parties, government programmes, and people with Indian
-citizenship in eight common occupations (their names give first names and surnames). Only items with a
+citizenship in four common occupations (their names give first names and surnames). Only items with a
 Hindi (`hi`) label are kept. No LAHAJA text is used to build it.
 
 Items come from the Wikidata action API (CirrusSearch `haswbstatement`, at most 10,000 items per query)
@@ -20,6 +20,7 @@ import json
 import time
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 API = "https://www.wikidata.org/w/api.php"
 AGENT = "salproj-research/0.1 (academic speech project; python urllib)"
@@ -34,9 +35,8 @@ QUERIES: dict[str, list[str]] = {
     "bank": [f"haswbstatement:P31={c} {IN}" for c in ("Q22687", "Q837171", "Q848507")],
     "party": [f"haswbstatement:P31=Q7278 {IN}"],
     "programme": [f"haswbstatement:P31={c} {IN}" for c in ("Q22222786", "Q1125595")],
-    # politician, actor, cricketer, singer, writer, journalist, film director, musician
-    "person": [f"haswbstatement:P106={c} {CIT}" for c in ("Q82955", "Q33999", "Q12299841", "Q177220",
-                                                          "Q36180", "Q1930187", "Q2526255", "Q639669")],
+    # politician, actor, cricketer, singer
+    "person": [f"haswbstatement:P106={c} {CIT}" for c in ("Q82955", "Q33999", "Q12299841", "Q177220")],
 }
 
 
@@ -50,7 +50,7 @@ def get(params: dict) -> dict:
             if "error" in d and d["error"].get("code") == "maxlag":
                 raise RuntimeError("maxlag")
             return d
-        except Exception as e:  # noqa: BLE001 (retry any network error, then fail)
+        except Exception as e:  # retry any network error, then fail
             if attempt == 5:
                 raise
             print(f"  retry after {e}", flush=True)
@@ -68,7 +68,7 @@ def search(q: str) -> list[str]:
         if "continue" not in d or not hits:
             break
         off = d["continue"]["sroffset"]
-        time.sleep(0.5)
+        time.sleep(1.0)
     return out
 
 
@@ -81,7 +81,7 @@ def labels(qids: list[str]) -> dict[str, str]:
             lab = e.get("labels", {}).get("hi", {}).get("value")
             if lab:
                 out[q] = lab
-        time.sleep(0.3)
+        time.sleep(1.0)
     return out
 
 
@@ -92,12 +92,20 @@ def main() -> None:
     ap.add_argument("--out", default="results/tta/gazetteer.tsv.gz")
     a = ap.parse_args()
     rows, counts = set(), {}
+    parts = Path(a.out).parent / "gazetteer_parts"      # per-category cache, so a restart resumes
+    parts.mkdir(exist_ok=True)
     for cat, qs in QUERIES.items():
-        qids = sorted({q for s in qs for q in search(s)})
-        lab = labels(qids)
+        pp = parts / f"{cat}.json"
+        if pp.exists():
+            got = json.loads(pp.read_text(encoding="utf-8"))
+        else:
+            qids = sorted({q for s in qs for q in search(s)})
+            got = {"items": len(qids), "labels": labels(qids)}
+            pp.write_text(json.dumps(got, ensure_ascii=False), encoding="utf-8")
+        lab = got["labels"]
         rows |= {(cat, q, v.strip()) for q, v in lab.items()}
-        counts[cat] = {"items": len(qids), "with_hi_label": len(lab)}
-        print(f"{cat}: {len(qids)} items, {len(lab)} with a Hindi label", flush=True)
+        counts[cat] = {"items": got["items"], "with_hi_label": len(lab)}
+        print(f"{cat}: {got['items']} items, {len(lab)} with a Hindi label", flush=True)
     with gzip.open(a.out, "wt", encoding="utf-8") as f:
         f.write("category\tqid\tlabel\n")
         for r in sorted(rows):
