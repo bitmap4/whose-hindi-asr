@@ -108,6 +108,7 @@ def cmd_encode(a) -> None:
         if M.vocab(nets[n]) != voc:
             raise RuntimeError(f"{n}: Hindi vocabulary differs from M3")
     arrays, greedy = {}, {}
+    refs = {u: r for u, r, _ in fleurs_items()} if a.dataset == "fleurs" else {}
     for u in ids:
         g, T = {}, {}
         for n, m in nets.items():
@@ -119,6 +120,8 @@ def cmd_encode(a) -> None:
             if m.has_rnnt:
                 g[f"rnnt_{n}"] = M.greedy_rnnt(m, enc, elen)
         greedy[u] = {"utt_id": u, "T": T, **g}
+        if u in refs:
+            greedy[u]["ref"] = refs[u]    # FLEURS references are public; LAHAJA ones stay in results/decodes
     np.savez(scratch(a) / f"lp-{a.shard}.npz", **arrays)
     (scratch(a) / "vocab.json").write_text(json.dumps(voc, ensure_ascii=False), encoding="utf-8")
     p = out_dir(a) / f"greedy-{a.shard}.jsonl.gz"

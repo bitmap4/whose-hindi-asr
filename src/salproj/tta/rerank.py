@@ -1,0 +1,269 @@
+"""O5 reranking: weights chosen on half A, one test on half B (docs/tta_o5.md). Runs locally.
+
+Each system is a set of features. Its weights are found by coordinate search over fixed grids (4 passes,
+start from the M3 + LM setting) to minimise the total word errors of the A speakers. The chosen weights
+are then applied once to B (and, as a secondary estimate, the weights from B to A: cross-fitting).
+
+  python -m salproj.tta.rerank --tag o5v1
+Writes results/tta/o5_<tag>_{wer,speakers,weights}.csv and o5_<tag>_hyps.jsonl.gz.
+"""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from rapidfuzz.distance import Levenshtein
+
+from salproj import data
+from salproj.tta.o5_split import WORST1, WORST5
+
+GRIDS = {
+    "ctc_m3": [0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0],
+    "rnnt_m3": [0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0],
+    "ctc_m1": [0, 0.1, 0.25, 0.5, 0.75, 1.0],
+    "ctc_m2": [0, 0.1, 0.25, 0.5, 0.75, 1.0],
+    "ctc_m4": [0, 0.1, 0.25, 0.5, 0.75, 1.0],
+    "rnnt_m1": [0, 0.1, 0.25, 0.5, 0.75, 1.0],
+    "rnnt_m4": [0, 0.1, 0.25, 0.5, 0.75, 1.0],
+    "lm": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 1.0, 1.5],
+    "nw": [-2, -1, -0.5, 0, 0.5, 1, 1.5, 2, 3, 4],
+    "noov": [-5, -3, -2, -1, -0.5, 0],
+    "nent": [0, 0.5, 1, 2, 3],
+    "llm": [0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 1.0],
+}
+START = {"ctc_m3": 1.0, "lm": 0.5, "nw": 1.0}
+LM_BASE = ["ctc_m3", "lm", "nw", "noov"]
+SYSTEMS = {
+    # name: features (the protocol's full system is "full"; the rest are ablations)
+    "lm_only": LM_BASE,
+    "lm_rnnt": LM_BASE + ["rnnt_m3"],
+    "exposure_m2": LM_BASE + ["rnnt_m3", "ctc_m2"],
+    "extra_hindi_m1m4": LM_BASE + ["rnnt_m3", "ctc_m1", "ctc_m4", "rnnt_m1", "rnnt_m4"],
+    "all_models": LM_BASE + ["rnnt_m3", "ctc_m1", "ctc_m2", "ctc_m4", "rnnt_m1", "rnnt_m4"],
+    "no_m2": LM_BASE + ["rnnt_m3", "ctc_m1", "ctc_m4", "rnnt_m1", "rnnt_m4", "nent", "llm"],
+    "no_entity": LM_BASE + ["rnnt_m3", "ctc_m1", "ctc_m2", "ctc_m4", "rnnt_m1", "rnnt_m4", "llm"],
+    "no_llm": LM_BASE + ["rnnt_m3", "ctc_m1", "ctc_m2", "ctc_m4", "rnnt_m1", "rnnt_m4", "nent"],
+    "full": LM_BASE + ["rnnt_m3", "ctc_m1", "ctc_m2", "ctc_m4", "rnnt_m1", "rnnt_m4", "nent", "llm"],
+}
+PRIMARY = "full"
+BASELINE = "greedy_rnnt_m3"
+
+
+def read_jsonl(p: Path) -> list[dict]:
+    with gzip.open(p, "rt", encoding="utf-8") as f:
+        return [json.loads(line) for line in f]
+
+
+def load(tag: str, dataset: str, root: Path = Path("outputs/tta/o5")) -> tuple[pd.DataFrame, dict]:
+    """One row per (utterance, hypothesis) with all features; and the greedy records by utterance."""
+    d = root / tag / dataset
+    greedy, rows = {}, []
+    for p in sorted(d.glob("nbest-*.jsonl.gz")):
+        s = p.name.split("-")[1].split(".")[0]
+        g = {r["utt_id"]: r for r in read_jsonl(d / f"greedy-{s}.jsonl.gz")}
+        greedy.update(g)
+        ft = {r["utt_id"]: r for r in read_jsonl(d / f"feats-{s}.jsonl.gz")}
+        llm_p = d / f"llm-{s}.jsonl.gz"
+        llm = {r["utt_id"]: r for r in read_jsonl(llm_p)} if llm_p.exists() else {}
+        for r in read_jsonl(p):
+            u = r["utt_id"]
+            f = ft[u]
+            for k, h in enumerate(r["hyps"]):
+                row = {"utt_id": u, "k": k, "text": h["text"], "src": "|".join(h["src"]),
+                       "lm": h["lm"], "nw": h["nw"], "noov": h["noov"], "nent": h["nent"]}
+                for key in ("ctc_m1", "ctc_m2", "ctc_m3", "ctc_m4", "rnnt_m1", "rnnt_m3", "rnnt_m4"):
+                    row[key] = f[key][k]
+                row["llm"] = llm[u]["llm"][k] if u in llm else np.nan
+                rows.append(row)
+    return pd.DataFrame(rows), greedy
+
+
+def word_errors(ref: str, hyp: str) -> int:
+    return Levenshtein.distance(data.normalize_min(ref).split(), data.normalize_min(hyp).split())
+
+
+class Table:
+    """Feature matrix grouped by utterance, with word errors of every hypothesis."""
+
+    def __init__(self, df: pd.DataFrame, refs: dict[str, str], feats: list[str]):
+        df = df.sort_values(["utt_id", "k"]).reset_index(drop=True)
+        self.df = df
+        self.utts = df.utt_id.drop_duplicates().to_numpy()
+        self.start = np.flatnonzero(np.r_[True, df.utt_id.to_numpy()[1:] != df.utt_id.to_numpy()[:-1]])
+        self.err = np.array([word_errors(refs[u], t) for u, t in zip(df.utt_id, df.text, strict=True)])
+        self.n_ref = {u: len(data.normalize_min(refs[u]).split()) for u in self.utts}
+        self.X = {f: df[f].to_numpy(dtype=np.float64) for f in feats}
+
+    def pick(self, w: dict[str, float]) -> np.ndarray:
+        """Row index of the chosen hypothesis of every utterance (first maximum on ties)."""
+        s = np.zeros(len(self.df))
+        for f, v in w.items():
+            if v:
+                s += v * np.nan_to_num(self.X[f], nan=0.0)
+        mx = np.maximum.reduceat(s, self.start)
+        is_max = s == np.repeat(mx, np.diff(np.r_[self.start, len(s)]))
+        idx = np.flatnonzero(is_max)
+        first = np.searchsorted(idx, self.start)
+        return idx[first]
+
+
+def tune(tab: Table, feats: list[str], mask: np.ndarray, passes: int = 4) -> tuple[dict, int]:
+    """Coordinate search on the utterances where mask is True; returns weights and A errors."""
+    w = {f: START.get(f, 0.0) for f in feats}
+
+    def cost(w):
+        return int(tab.err[tab.pick(w)][mask].sum())
+
+    best = cost(w)
+    for _ in range(passes):
+        changed = False
+        for f in feats:
+            for v in GRIDS[f]:
+                if v == w[f]:
+                    continue
+                c = cost({**w, f: v})
+                if c < best:
+                    best, w, changed = c, {**w, f: v}, True
+        if not changed:
+            break
+    return w, best
+
+
+def bootstrap(err_s: np.ndarray, err_b: np.ndarray, n_s: np.ndarray, draws: int = 2000, seed: int = 0):
+    """Speaker bootstrap of the WER difference (points), and a sign-flip p over speakers."""
+    rng = np.random.default_rng(seed)
+    k = len(n_s)
+    idx = rng.integers(0, k, size=(draws, k))
+    d = 100 * (err_s[idx].sum(1) - err_b[idx].sum(1)) / n_s[idx].sum(1)
+    lo, hi = np.percentile(d, [2.5, 97.5])
+    diff = err_s - err_b
+    obs = abs(diff.sum())
+    if k <= 16:
+        signs = np.array([[1 if (m >> j) & 1 else -1 for j in range(k)] for m in range(2 ** k)])
+    else:
+        signs = rng.choice([-1, 1], size=(20000, k))
+    p = float(np.mean(np.abs((signs * diff).sum(1)) >= obs - 1e-9))
+    return float(lo), float(hi), p
+
+
+def groups(spk: pd.DataFrame) -> dict[str, list[str]]:
+    g = {"all": list(spk.speaker_id), "non_native": list(spk.speaker_id[spk.l1_iso != "hin"]),
+         "native": list(spk.speaker_id[spk.l1_iso == "hin"]), "worst1": list(spk.speaker_id[spk.l1_iso == WORST1]),
+         "worst5": list(spk.speaker_id[spk.l1_iso.isin(WORST5)])}
+    for l1 in sorted(spk.l1_iso.unique()):
+        g[f"l1:{l1}"] = list(spk.speaker_id[spk.l1_iso == l1])
+    return g
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--fleurs", action="store_true", help="also apply the A weights to FLEURS Hindi test")
+    ap.add_argument("--mode", choices=["dev", "test"], default="dev",
+                    help="dev: half A only, split again into A1 (as A) and A2 (as B); half B is not read. "
+                         "test: the one evaluation on half B")
+    a = ap.parse_args()
+    out = Path("results/tta")
+    dec = {r["utt_id"]: r for r in read_jsonl(Path("results/decodes/lahaja-m3-rnnt.jsonl.gz"))}
+    refs = {u: r["ref_text"] for u, r in dec.items()}
+    split = pd.read_csv("results/tta/o5_split.csv", dtype={"speaker_id": str})
+    spk = pd.read_csv("results/speakers.csv", dtype={"speaker_id": str})[["speaker_id", "l1_iso"]]
+    spk = spk.merge(split[["speaker_id", "half"]], on="speaker_id")
+    if a.mode == "dev":
+        # within half A, the same per-L1 rule with another seed: A1 plays A, A2 plays B; B is dropped
+        from salproj.tta.o5_split import split as do_split
+
+        sub = do_split(spk[spk.half == "A"].drop(columns="half"), seed=2027)
+        spk = spk[spk.half == "A"].drop(columns="half").merge(sub[["speaker_id", "half"]], on="speaker_id")
+    df, greedy = load(a.tag, "lahaja")
+    keep_spk = set(spk.speaker_id)
+    df = df[df.utt_id.map(lambda u: dec[u]["speaker_id"] in keep_spk)]
+    have_llm = df.llm.notna().all()
+    feats_all = sorted({f for fs in SYSTEMS.values() for f in fs})
+    tab = Table(df, refs, feats_all)
+    utt_spk = np.array([dec[u]["speaker_id"] for u in tab.utts])
+    half = dict(zip(spk.speaker_id, spk.half))
+    utt_half = np.array([half[s] for s in utt_spk])
+    counts = np.diff(np.r_[tab.start, len(tab.df)])
+    srcs = tab.df.src.to_numpy()
+    # baseline: the row whose sources include the M3 RNN-T greedy output (equal to the locked decode)
+    base_rows = []
+    for u, st, n in zip(tab.utts, tab.start, counts, strict=True):
+        hit = [st + i for i in range(n) if "greedy_rnnt_m3" in srcs[st + i].split("|")]
+        if data.normalize_min(tab.df.text[hit[0]]) != data.normalize_min(dec[u]["hyp"]):
+            raise RuntimeError(f"{u}: RNN-T greedy differs from the locked decode")
+        base_rows.append(hit[0])
+    picks = {BASELINE: np.array(base_rows)}
+    weights = []
+    for name, fs in SYSTEMS.items():
+        if "llm" in fs and not have_llm:
+            continue
+        chosen = {}
+        for train in ("A", "B"):
+            w, c = tune(tab, fs, utt_half == train)
+            weights.append({"system": name, "tuned_on": train, "train_errors": c, **w})
+            chosen[train] = tab.pick(w)
+        picks[name] = np.where(utt_half == "B", chosen["A"], -1)                   # main test: A weights on B
+        picks[f"{name}@xfit"] = np.where(utt_half == "B", chosen["A"], chosen["B"])  # each half by the other
+    # cross-fitted systems: test rows from both directions; main systems use B rows only
+    rows, spk_rows = [], []
+    n_ref = np.array([tab.n_ref[u] for u in tab.utts])
+    G = groups(spk)
+    for key, p in picks.items():
+        for test_half in ("B", "all") if key == BASELINE else (("B",) if "@xfit" not in key else ("all",)):
+            sel = (utt_half == "B") if test_half == "B" else np.ones(len(tab.utts), bool)
+            if (p[sel] < 0).any():
+                raise RuntimeError(f"{key}: missing picks on {test_half}")
+            err = pd.Series(np.where(sel, tab.err[np.where(p >= 0, p, 0)], 0)).groupby(utt_spk).sum()
+            nw = pd.Series(np.where(sel, n_ref, 0)).groupby(utt_spk).sum()
+            berr = pd.Series(np.where(sel, tab.err[picks[BASELINE]], 0)).groupby(utt_spk).sum()
+            for gname, members in G.items():
+                m = [s for s in members if nw.get(s, 0) > 0]
+                if not m:
+                    continue
+                e, b, n = err[m].to_numpy(), berr[m].to_numpy(), nw[m].to_numpy()
+                wer, bwer = 100 * e.sum() / n.sum(), 100 * b.sum() / n.sum()
+                lo, hi, pv = bootstrap(e, b, n) if key != BASELINE else (0.0, 0.0, 1.0)
+                rows.append({"system": key, "test": test_half, "group": gname, "speakers": len(m),
+                             "words": int(n.sum()), "wer": round(wer, 2), "base_wer": round(bwer, 2),
+                             "delta": round(wer - bwer, 2), "rel": round(100 * (wer - bwer) / bwer, 1),
+                             "ci_lo": round(lo, 2), "ci_hi": round(hi, 2), "p_signflip": round(pv, 4)})
+            for s in nw.index:
+                if nw[s] > 0:
+                    spk_rows.append({"system": key, "test": test_half, "speaker_id": s, "words": int(nw[s]),
+                                     "errors": int(err[s]), "base_errors": int(berr[s])})
+    res = pd.DataFrame(rows)
+    res.to_csv(out / f"o5_{a.tag}_{a.mode}_wer.csv", index=False)
+    pd.DataFrame(spk_rows).to_csv(out / f"o5_{a.tag}_{a.mode}_speakers.csv", index=False)
+    pd.DataFrame(weights).to_csv(out / f"o5_{a.tag}_{a.mode}_weights.csv", index=False)
+    # best-to-worst gap over non-native L1s
+    gap = []
+    for (key, test), r in res[res.group.str.startswith("l1:") & (res.group != "l1:hin")].groupby(["system", "test"]):
+        gap.append({"system": key, "test": test, "best_l1": r.loc[r.wer.idxmin(), "group"],
+                    "worst_l1": r.loc[r.wer.idxmax(), "group"], "gap": round(r.wer.max() - r.wer.min(), 2)})
+    pd.DataFrame(gap).to_csv(out / f"o5_{a.tag}_{a.mode}_gap.csv", index=False)
+    with gzip.open(out / f"o5_{a.tag}_{a.mode}_hyps.jsonl.gz", "wt", encoding="utf-8") as f:
+        for i, u in enumerate(tab.utts):
+            rec = {"utt_id": u, "half": utt_half[i]}
+            for key in (BASELINE, PRIMARY, "lm_only"):
+                if key in picks and picks[key][i] >= 0:
+                    rec[key] = tab.df.text[picks[key][i]]
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    for p in ("wer", "speakers", "weights", "gap", "hyps"):
+        ext = "jsonl.gz" if p == "hyps" else "csv"
+        data.write_meta(out / f"o5_{a.tag}_{a.mode}_{p}.{ext}", step="o5_rerank", tag=a.tag, mode=a.mode,
+                        llm=bool(have_llm),
+                        grids=GRIDS, start=START, systems=SYSTEMS, primary=PRIMARY, baseline=BASELINE)
+    show = res[(res.group.isin(["all", "native", "worst1", "worst5", "non_native"]))]
+    print(show.to_string(index=False))
+    print(pd.DataFrame(gap).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
