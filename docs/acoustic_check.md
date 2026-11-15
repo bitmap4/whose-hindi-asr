@@ -1,6 +1,6 @@
 # Automatic phone check (W5): protocol
 
-Status: draft by W4, 2026-10-19 (as a listening study); changed on 2026-10-20 to a fully automatic check (`prereg/amendment-01.md`). **Not approved. Nobody samples or runs the check on the registered decodes before the lead approves this file.** The approval is a commit by the lead that changes the status line, made before `check-sample` runs on the registered decodes. The sampling code (`src/salproj/analysis/phonecheck.py`) is committed before that.
+Status: draft by W4, 2026-10-19 (as a listening study); changed on 2026-10-20 to a fully automatic check (`prereg/amendment-01.md`). **Run authorised by the lead on 2026-12-03** (instruction to complete every open proposal item). Lane tta runs it on branch `tta-m3`; the sample is drawn after this commit. Changes to the steps below are listed in §10. The sampling code (`src/salproj/analysis/phonecheck.py`) was committed before that.
 
 No person listens to, labels or annotates any item. Every step is a script.
 
@@ -75,3 +75,20 @@ python -m salproj.analysis check-segments --key outputs/phonecheck/check_key.csv
 - Approve or change: 300 + 30 fillers; equal contrast shares; 50/50 lack/have; cap 3 per speaker; the two recognisers; the measures in §5.
 - Not built yet: the recogniser step, the symbol mapping table and the acoustic measures (§4, §5). The aligner has not been run on LAHAJA audio yet.
 - Audio segments are LAHAJA data: they stay in `outputs/` (git-ignored) and are not shared outside the project.
+
+## 10. Changes made when the check was run (lane tta, 2026-12-03)
+
+Written before the recogniser runs on any item.
+
+- Run dir: a read-only copy of the registered analysis run (`~/sal-project/outputs/analysis/real`, the run
+  behind `results/analysis/decisions.json`), sampled locally where the git tags exist.
+- Symbol table: `results/tta/o4_symbol_map.csv`, committed before the recogniser runs. Recogniser
+  symbols with no Hindi counterpart are kept as raw symbols (category other). Two of them are reported
+  separately because the prereg describes them as the merged realisation: alveolar `t d` for
+  CORONAL_NE stop targets and plain `i u` for VLEN targets.
+- Acoustic measures: H1-H2 at the onset of the following vowel (BREATHY); F3 at the offset of the
+  preceding vowel minus F3 at its midpoint (CORONAL_NE stops); a closure before the frication
+  (CORONAL_NE affricates); vowel duration over the speaker's mean vowel duration and F1/F2 at the
+  midpoint (VLEN). The release-to-voicing interval (BREATHY) and VOT are not measured: both need burst
+  detection, which has no ground truth here.
+- Allosaurus runs from a package installed into node-local scratch for the job.
