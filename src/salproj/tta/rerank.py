@@ -181,6 +181,10 @@ def main() -> None:
         sub = do_split(spk[spk.half == "A"].drop(columns="half"), seed=2027)
         spk = spk[spk.half == "A"].drop(columns="half").merge(sub[["speaker_id", "half"]], on="speaker_id")
     df, _ = load(a.tag, "lahaja")
+    ent_p = Path("results/tta/o5_entity_words.txt")
+    if ent_p.exists():   # full gazetteer list (may be larger than the one the beam stage used)
+        ents = set(ent_p.read_text(encoding="utf-8").split())
+        df["nent"] = [sum(w in ents for w in t.split()) for t in df.text]
     keep_spk = set(spk.speaker_id)
     df = df[df.utt_id.map(lambda u: dec[u]["speaker_id"] in keep_spk)]
     have_llm = df.llm.notna().all()

@@ -90,6 +90,8 @@ def main() -> None:
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/tta/gazetteer.tsv.gz")
+    ap.add_argument("--only-cached", action="store_true",
+                    help="write the file from the cached categories only (no requests)")
     a = ap.parse_args()
     rows, counts = set(), {}
     parts = Path(a.out).parent / "gazetteer_parts"      # per-category cache, so a restart resumes
@@ -98,6 +100,8 @@ def main() -> None:
         pp = parts / f"{cat}.json"
         if pp.exists():
             got = json.loads(pp.read_text(encoding="utf-8"))
+        elif a.only_cached:
+            continue
         else:
             qids = sorted({q for s in qs for q in search(s)})
             got = {"items": len(qids), "labels": labels(qids)}

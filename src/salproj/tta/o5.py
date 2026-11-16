@@ -226,6 +226,8 @@ def cmd_beam(a) -> None:
             r = json.loads(line)
             greedy[r["utt_id"]] = r
     items = sorted(greedy.items(), key=lambda kv: -kv[1]["T"]["m3"])   # longest first for load balance
+    ents = entity_words(Path(a.gazetteer), read_unigrams())
+    (out_dir(a) / "entity_words.txt").write_text("\n".join(sorted(ents)) + "\n", encoding="utf-8")
     p = out_dir(a) / f"nbest-{a.shard}.jsonl.gz"
     res = {}
     with Pool(a.workers, initializer=_init_worker, initargs=(str(npz), vocab, a.gazetteer)) as pool:
@@ -281,9 +283,19 @@ def cmd_score(a) -> None:
     print(f"score {a.dataset} shard {a.shard}: {len(nb)} utts in {time.time() - t0:.0f} s")
 
 
+def cmd_entwords(a) -> None:
+    """The entity word list of a gazetteer (common LM words removed), for reranking and the entity
+    error rate when the gazetteer grew after the beam stage ran."""
+    ents = entity_words(Path(a.gazetteer), read_unigrams())
+    p = Path(a.out)
+    p.write_text("\n".join(sorted(ents)) + "\n", encoding="utf-8")
+    data.write_meta(p, step="o5_entwords", gazetteer=a.gazetteer, common_top=COMMON_TOP, n=len(ents))
+    print(f"{len(ents)} entity words -> {p}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["encode", "beam", "score"])
+    ap.add_argument("cmd", choices=["encode", "beam", "score", "entwords"])
     ap.add_argument("--dataset", choices=["lahaja", "fleurs"], default="lahaja")
     ap.add_argument("--parquet-dir", default="")
     ap.add_argument("--tag", required=True)
@@ -293,8 +305,9 @@ def main() -> None:
     ap.add_argument("--scratch", default=f"/ssd_scratch/{os.environ.get('USER', 'u')}/tta/o5")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--gazetteer", default="results/tta/gazetteer.tsv.gz")
+    ap.add_argument("--out", default="results/tta/o5_entity_words.txt")
     a = ap.parse_args()
-    {"encode": cmd_encode, "beam": cmd_beam, "score": cmd_score}[a.cmd](a)
+    {"encode": cmd_encode, "beam": cmd_beam, "score": cmd_score, "entwords": cmd_entwords}[a.cmd](a)
 
 
 if __name__ == "__main__":
