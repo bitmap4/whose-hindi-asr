@@ -1,0 +1,16 @@
+{
+  "git_sha": "db9362734abd5a55216029c2dec84a90b8d1d5bb",
+  "date_utc": "2026-12-03T15:52:42+00:00",
+  "step": "o3",
+  "mapping": {
+    "phonological": "segmental phonology",
+    "segmentation": "prosody",
+    "morphosyntactic": "morphosyntax",
+    "lexical": "lexicon",
+    "named_entity": "lexicon",
+    "homophone": "orthography",
+    "orthographic": "orthography",
+    "deletion": "no level (deletion)"
+  },
+  "source": "results/analysis/descriptives/o3_level_shares.csv"
+}
