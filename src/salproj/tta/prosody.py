@@ -41,19 +41,15 @@ def nfc(s: str) -> str:
 def cmd_align(a) -> None:
     import torch
     import torchaudio.functional as F
-    from transformers import AutoProcessor, Wav2Vec2ForCTC
 
     from salproj.analysis import meta as M
     from salproj.analysis.extract import norm_words
     from salproj.g2p import safe_phones_of
-    from salproj.tta.o4 import FRAME_S, P2R, RECOG
+    from salproj.tta.o4 import FRAME_S, P2R, RECOG, load_recogniser
 
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
-    proc = AutoProcessor.from_pretrained(RECOG)
-    model = Wav2Vec2ForCTC.from_pretrained(RECOG).to("cuda").eval()
-    vocab = {nfc(k): v for k, v in proc.tokenizer.get_vocab().items()}
-    blank = proc.tokenizer.pad_token_id
+    proc, model, vocab, _, blank = load_recogniser()
     meta = data.load_meta(a.parquet_dir).set_index("utt_id")
     ids = sorted(meta.index)[a.shard::a.nshards]
     rows, energy, skipped = [], [], []

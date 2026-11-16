@@ -170,19 +170,31 @@ def vowel_span(spans, owner, phones, ti: int, step: int):
     return None
 
 
+def load_recogniser():
+    """Feature extractor, model, vocabulary (NFC symbol -> id), inverse and blank id. The phoneme
+    tokenizer class needs `phonemizer` (espeak), which only maps text to phones; the recogniser's
+    symbols come from its vocab.json, so the tokenizer is not loaded."""
+    import json
+
+    from huggingface_hub import hf_hub_download
+    from transformers import Wav2Vec2FeatureExtractor, Wav2Vec2ForCTC
+
+    fe = Wav2Vec2FeatureExtractor.from_pretrained(RECOG)
+    model = Wav2Vec2ForCTC.from_pretrained(RECOG).to("cuda").eval()
+    with open(hf_hub_download(RECOG, "vocab.json"), encoding="utf-8") as f:
+        vocab = {nfc(k): v for k, v in json.load(f).items()}
+    inv = {v: k for k, v in vocab.items()}
+    return fe, model, vocab, inv, vocab["<pad>"]
+
+
 def cmd_recognise(a) -> None:
     import torch
     import torchaudio.functional as F
-    from transformers import AutoProcessor, Wav2Vec2ForCTC
 
     from salproj.g2p import safe_phones_of
 
     t0 = time.time()
-    proc = AutoProcessor.from_pretrained(RECOG)
-    model = Wav2Vec2ForCTC.from_pretrained(RECOG).to("cuda").eval()
-    vocab = {nfc(k): v for k, v in proc.tokenizer.get_vocab().items()}
-    inv = {v: k for k, v in vocab.items()}
-    blank = proc.tokenizer.pad_token_id
+    proc, model, vocab, inv, blank = load_recogniser()
     key = item_table()
     tim = pd.read_csv(OUT / "timings.csv")
     audio = dict(data.iter_audio(a.parquet_dir, set(key.utt_id)))
