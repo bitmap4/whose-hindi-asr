@@ -80,3 +80,7 @@ utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM
    frames, so the averaged posterior is dominated by blanks and doubled tokens. (b) is now M2 + LM. The
    models are still combined at the sequence level by the reranker (step 2). No weight was tuned on
    these utterances.
+2. 2026-12-03, before any O5 score. The Wikidata API throttled the gazetteer download, so the beam
+   stage's entity bonus uses the categories cached at launch (`results/tta/gazetteer_beam.tsv.gz`: states,
+   districts, tehsils, cities). The reranker's gazetteer-word feature and the entity error rate use the
+   full gazetteer (`results/tta/o5_entity_words.txt`) once it is complete.

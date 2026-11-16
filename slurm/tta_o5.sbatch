@@ -24,7 +24,7 @@ SCR=/ssd_scratch/$USER/tta
 mkdir -p "$SCR"
 ( flock 9; rsync -a "$HOME/sal-project/data/lahaja/data/" "$SCR/lahaja/" ) 9>"$SCR/.stage.lock"
 O=(--tag "$TAG" --dataset "$DS" --shard "$S" --nshards "$N" --limit "$LIMIT" --scratch "$SCR/o5"
-   --parquet-dir "$SCR/lahaja")
+   --parquet-dir "$SCR/lahaja" --gazetteer "${GAZ:-results/tta/gazetteer.tsv.gz}")
 echo "host=$(hostname) sha=$SALPROJ_GIT_SHA tag=$TAG dataset=$DS shard=$S/$N limit=$LIMIT"
 conda activate nemo
 OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK python -m salproj.tta.o5 encode "${O[@]}"
