@@ -252,9 +252,9 @@ def cmd_recognise(a) -> None:
             if ov > best_ov:
                 best, best_ov = sym, ov
         # neighbour vowel intervals for the acoustic measures (preceding and following vowel of target)
-        def ext(span, nxt):
-            """Phone interval from its first frame to the next phone's first frame (CTC spikes)."""
-            return span[0] * FRAME_S, (nxt if nxt is not None else span[1]) * FRAME_S
+        def ext(span, nxt, s0=s0):
+            """Phone interval (absolute seconds) from its first frame to the next phone's first frame."""
+            return s0 + span[0] * FRAME_S, s0 + (nxt if nxt is not None else span[1]) * FRAME_S
 
         nxt_start = spans[ti + 1].start if ti + 1 < len(spans) else None
         pv, fv = vowel_span(spans, owner, phones, ti, -1), vowel_span(spans, owner, phones, ti, +1)
@@ -263,10 +263,10 @@ def cmd_recognise(a) -> None:
                      "t_end": round(ext((sp.start, sp.end), nxt_start)[1], 3),
                      "fa_score": round(float(sp.score), 4), "recog_symbol": best,
                      "recog_phone": to_project(best),
-                     "prev_v_start": None if pv is None else pv[0] * FRAME_S,
-                     "prev_v_end": None if pv is None else pv[1] * FRAME_S,
-                     "next_v_start": None if fv is None else fv[0] * FRAME_S,
-                     "next_v_end": None if fv is None else fv[1] * FRAME_S,
+                     "prev_v_start": None if pv is None else round(s0 + pv[0] * FRAME_S, 3),
+                     "prev_v_end": None if pv is None else round(s0 + pv[1] * FRAME_S, 3),
+                     "next_v_start": None if fv is None else round(s0 + fv[0] * FRAME_S, 3),
+                     "next_v_end": None if fv is None else round(s0 + fv[1] * FRAME_S, 3),
                      "transcript": " ".join(inv[t] for t in flat)})
     out = OUT / "recognised.csv"
     pd.DataFrame(rows).to_csv(out, index=False)
