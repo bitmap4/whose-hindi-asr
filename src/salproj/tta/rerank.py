@@ -83,6 +83,51 @@ def load(tag: str, dataset: str, root: Path = Path("outputs/tta/o5")) -> tuple[p
     return pd.DataFrame(rows), greedy
 
 
+MONTHS_DAYS = ("जनवरी फ़रवरी फरवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर सितम्बर अक्टूबर अक्तूबर नवंबर नवम्बर "
+               "दिसंबर दिसम्बर सोमवार मंगलवार बुधवार गुरुवार बृहस्पतिवार शुक्रवार शनिवार रविवार चैत्र वैशाख ज्येष्ठ "
+               "आषाढ़ श्रावण सावन भाद्रपद भादों आश्विन कार्तिक मार्गशीर्ष अगहन पौष माघ फाल्गुन फागुन तारीख़ तारीख")
+
+
+def entity_vocab(ent_path: Path) -> tuple[set[str], set[str], set[str]]:
+    """(number words, date words, name words). Names: the gazetteer word list (common LM words removed)."""
+    import unicodedata
+
+    from salproj.normalize import _HINDI_0_99, _SCALES
+
+    nums = set(_HINDI_0_99) | {w for _, w in _SCALES} | {"हज़ार", "करोड़", "करोड", "डेढ़", "ढाई", "सवा", "साढ़े", "पौने"}
+    nums = {unicodedata.normalize("NFC", w) for x in nums for w in x.split()}
+    dates = {unicodedata.normalize("NFC", w) for w in MONTHS_DAYS.split()}
+    names = set(ent_path.read_text(encoding="utf-8").split()) if ent_path.exists() else set()
+    return nums, dates, names - nums - dates
+
+
+def entity_errors(ref: str, hyp: str, vocab: tuple[set[str], set[str], set[str]]) -> dict[str, int]:
+    """Reference entity tokens (numbers incl. digit strings, dates, names) and how many of them the
+    hypothesis does not match in the word alignment."""
+    r, h = data.normalize_min(ref).split(), data.normalize_min(hyp).split()
+    nums, dates, names = vocab
+    kind = []
+    for w in r:
+        if any(ch.isdigit() for ch in w) or w in nums:
+            kind.append("number")
+        elif w in dates:
+            kind.append("date")
+        elif w in names:
+            kind.append("name")
+        else:
+            kind.append("")
+    ok = [False] * len(r)
+    for op in Levenshtein.opcodes(r, h):
+        if op.tag == "equal":
+            for k in range(op.src_start, op.src_end):
+                ok[k] = True
+    out = {}
+    for c in ("number", "date", "name"):
+        idx = [k for k, x in enumerate(kind) if x == c]
+        out[f"n_{c}"], out[f"wrong_{c}"] = len(idx), sum(not ok[k] for k in idx)
+    return out
+
+
 def word_errors(ref: str, hyp: str) -> int:
     return Levenshtein.distance(data.normalize_min(ref).split(), data.normalize_min(hyp).split())
 
@@ -191,6 +236,7 @@ def main() -> None:
     feats_all = sorted({f for fs in SYSTEMS.values() for f in fs})
     tab = Table(df, refs, feats_all)
     utt_spk = np.array([dec[u]["speaker_id"] for u in tab.utts])
+    spk_l1 = dict(zip(spk.speaker_id, spk.l1_iso, strict=True))
     half = dict(zip(spk.speaker_id, spk.half))
     utt_half = np.array([half[s] for s in utt_spk])
     counts = np.diff(np.r_[tab.start, len(tab.df)])
@@ -203,7 +249,7 @@ def main() -> None:
             raise RuntimeError(f"{u}: RNN-T greedy differs from the locked decode")
         base_rows.append(hit[0])
     picks = {BASELINE: np.array(base_rows)}
-    weights = []
+    weights, w_A = [], {}
     for name, fs in SYSTEMS.items():
         if "llm" in fs and not have_llm:
             continue
@@ -212,6 +258,8 @@ def main() -> None:
             w, c = tune(tab, fs, utt_half == train)
             weights.append({"system": name, "tuned_on": train, "train_errors": c, **w})
             chosen[train] = tab.pick(w)
+            if train == "A":
+                w_A[name] = w
         picks[name] = np.where(utt_half == "B", chosen["A"], -1)                   # main test: A weights on B
         picks[f"{name}@xfit"] = np.where(utt_half == "B", chosen["A"], chosen["B"])  # each half by the other
     # cross-fitted systems: test rows from both directions; main systems use B rows only
@@ -263,6 +311,54 @@ def main() -> None:
         data.write_meta(out / f"o5_{a.tag}_{a.mode}_{p}.{ext}", step="o5_rerank", tag=a.tag, mode=a.mode,
                         llm=bool(have_llm),
                         grids=GRIDS, start=START, systems=SYSTEMS, primary=PRIMARY, baseline=BASELINE)
+    # entity error rate (proposal O5): numbers, dates and names, on the test half
+    ev = entity_vocab(Path("results/tta/o5_entity_words.txt"))
+    erows = []
+    test_sel = utt_half == "B"
+    for key in (BASELINE, "lm_only", PRIMARY):
+        if key not in picks:
+            continue
+        tot: dict[tuple[str, str], int] = {}
+        for i in np.flatnonzero(test_sel):
+            u = tab.utts[i]
+            e = entity_errors(refs[u], tab.df.text[picks[key][i]], ev)
+            l1 = "worst5" if spk_l1[utt_spk[i]] in WORST5 else "other"
+            for gname in ("all", l1):
+                for k2, v in e.items():
+                    tot[(gname, k2)] = tot.get((gname, k2), 0) + v
+        for gname in ("all", "worst5", "other"):
+            n = sum(tot.get((gname, f"n_{c}"), 0) for c in ("number", "date", "name"))
+            w = sum(tot.get((gname, f"wrong_{c}"), 0) for c in ("number", "date", "name"))
+            row = {"system": key, "group": gname, "entity_tokens": n, "entity_wrong": w,
+                   "entity_error_rate": round(100 * w / max(n, 1), 2)}
+            for c in ("number", "date", "name"):
+                row[f"n_{c}"] = tot.get((gname, f"n_{c}"), 0)
+                row[f"err_rate_{c}"] = round(100 * tot.get((gname, f"wrong_{c}"), 0) / max(row[f"n_{c}"], 1), 2)
+            erows.append(row)
+    ent = pd.DataFrame(erows)
+    ent.to_csv(out / f"o5_{a.tag}_{a.mode}_entity.csv", index=False)
+    data.write_meta(out / f"o5_{a.tag}_{a.mode}_entity.csv", step="o5_rerank_entity", tag=a.tag, mode=a.mode,
+                    names=str(Path("results/tta/o5_entity_words.txt")))
+    print(ent.to_string(index=False))
+    if a.fleurs:
+        fdf, fg = load(a.tag, "fleurs")
+        frefs = {u: r["ref"] for u, r in fg.items()}
+        ftab = Table(fdf, frefs, feats_all)
+        fsrc = ftab.df.src.to_numpy()
+        fcounts = np.diff(np.r_[ftab.start, len(ftab.df)])
+        fbase = np.array([st + next(i for i in range(n) if "greedy_rnnt_m3" in fsrc[st + i].split("|"))
+                          for st, n in zip(ftab.start, fcounts, strict=True)])
+        nref = sum(ftab.n_ref.values())
+        frows = [{"system": BASELINE, "dataset": "fleurs_hi_test", "utts": len(ftab.utts), "words": nref,
+                  "wer": round(100 * ftab.err[fbase].sum() / nref, 2)}]
+        for name, w in w_A.items():
+            frows.append({"system": name, "dataset": "fleurs_hi_test", "utts": len(ftab.utts), "words": nref,
+                          "wer": round(100 * ftab.err[ftab.pick(w)].sum() / nref, 2)})
+        fl = pd.DataFrame(frows)
+        fl.to_csv(out / f"o5_{a.tag}_{a.mode}_fleurs.csv", index=False)
+        data.write_meta(out / f"o5_{a.tag}_{a.mode}_fleurs.csv", step="o5_rerank_fleurs", tag=a.tag,
+                        mode=a.mode, weights="tuned on " + ("A1" if a.mode == "dev" else "A"))
+        print(fl.to_string(index=False))
     show = res[(res.group.isin(["all", "native", "worst1", "worst5", "non_native"]))]
     print(show.to_string(index=False))
     print(pd.DataFrame(gap).to_string(index=False))
