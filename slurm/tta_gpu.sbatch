@@ -12,6 +12,7 @@
 #SBATCH --time=02:00:00
 #SBATCH --job-name=tta-gpu
 #SBATCH --constraint=2080ti
+#SBATCH --exclude=gnode076
 #SBATCH --output=logs/%x-%j.out
 set -euo pipefail
 MOD=$1; shift

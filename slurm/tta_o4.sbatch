@@ -15,6 +15,7 @@
 #SBATCH --time=04:00:00
 #SBATCH --job-name=tta-o4
 #SBATCH --constraint=2080ti
+#SBATCH --exclude=gnode076
 #SBATCH --output=logs/%x-%A_%a.out
 set -euo pipefail
 STEP=$1

@@ -10,6 +10,7 @@
 #SBATCH --time=06:00:00
 #SBATCH --job-name=tta-llm
 #SBATCH --constraint=2080ti
+#SBATCH --exclude=gnode076
 #SBATCH --output=logs/%x-%A_%a.out
 set -euo pipefail
 TAG=$1; DS=$2
