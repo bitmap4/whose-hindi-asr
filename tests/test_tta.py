@@ -43,3 +43,57 @@ def test_nbest_matches_decoder_best_without_lm():
     assert nb[0][0] == best
     assert len({t for t, _ in nb}) == len(nb)
     assert all(nb[i][1] >= nb[i + 1][1] for i in range(len(nb) - 1))
+
+
+def _table():
+    from salproj.tta.rerank import Table
+
+    df = pd.DataFrame({
+        "utt_id": ["u1", "u1", "u2", "u2", "u2"], "k": [0, 1, 0, 1, 2],
+        "text": ["क ख", "क ग", "म", "म न", "न"],
+        "a": [1.0, 0.0, 0.0, 2.0, 1.0], "b": [0.0, 3.0, 1.0, 0.0, 0.0]})
+    refs = {"u1": "क ग", "u2": "म न"}
+    return Table(df, refs, ["a", "b"])
+
+
+def test_table_pick_errors_and_tune():
+    from salproj.tta import rerank as R
+
+    t = _table()
+    assert list(t.err) == [1, 0, 1, 0, 1]
+    assert list(t.pick({"a": 1.0, "b": 0.0})) == [0, 3]
+    assert list(t.pick({"a": 0.0, "b": 1.0})) == [1, 2]
+    old = dict(R.GRIDS)
+    R.GRIDS.update({"a": [0, 1.0], "b": [0, 0.25, 1.0]})
+    try:
+        w, c = R.tune(t, ["a", "b"], np.array([True, True]))
+    finally:
+        R.GRIDS.clear()
+        R.GRIDS.update(old)
+    assert c == 0 and list(t.pick(w)) == [1, 3]
+
+
+def test_mbr_prefers_consensus():
+    from salproj.tta.rerank import Table
+
+    df = pd.DataFrame({"utt_id": ["u"] * 4, "k": [0, 1, 2, 3], "text": ["म न प", "म न", "म न प", "क"],
+                       "a": [0.0, 0.0, 0.0, 0.5]})
+    t = Table(df, {"u": "म न प"}, ["a"])
+    assert list(t.pick({"a": 1.0})) == [3]            # MAP picks the top-scored outlier
+    assert list(t.pick_mbr({"a": 1.0}, 1.0)) == [0]   # MBR picks the consensus hypothesis
+
+
+def test_bootstrap_sign_flip_exact():
+    from salproj.tta.rerank import bootstrap
+
+    e = np.array([0, 0, 0, 0]); b = np.array([2, 2, 2, 2]); n = np.array([10, 10, 10, 10])
+    lo, hi, p = bootstrap(e, b, n)
+    assert lo == hi == -20.0 and abs(p - 2 / 16) < 1e-9
+
+
+def test_entity_errors_counts_unmatched_entities():
+    from salproj.tta.rerank import entity_errors
+
+    v = ({"पच्चीस"}, {"जनवरी"}, {"असम"})
+    out = entity_errors("पच्चीस जनवरी असम गया", "पचीस जनवरी आसाम गया", v)
+    assert out == {"n_number": 1, "wrong_number": 1, "n_date": 1, "wrong_date": 0, "n_name": 1, "wrong_name": 1}
