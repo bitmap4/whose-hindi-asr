@@ -51,6 +51,7 @@ SYSTEMS = {
     "full": LM_BASE + ["rnnt_m3", "ctc_m1", "ctc_m2", "ctc_m4", "rnnt_m1", "rnnt_m4", "nent", "llm"],
 }
 PRIMARY = "full"
+MBR_TEMPS = (0.25, 0.5, 1.0, 2.0, 4.0)
 BASELINE = "greedy_rnnt_m3"
 
 
@@ -143,6 +144,35 @@ class Table:
         self.err = np.array([word_errors(refs[u], t) for u, t in zip(df.utt_id, df.text, strict=True)])
         self.n_ref = {u: len(data.normalize_min(refs[u]).split()) for u in self.utts}
         self.X = {f: df[f].to_numpy(dtype=np.float64) for f in feats}
+
+    def pairwise(self) -> list[np.ndarray]:
+        """Word edit distance between every two hypotheses of each utterance (computed once)."""
+        if getattr(self, "_pw", None) is None:
+            words = [data.normalize_min(t).split() for t in self.df.text]
+            ends = np.r_[self.start[1:], len(self.df)]
+            self._pw = [np.array([[Levenshtein.distance(words[i], words[j]) for j in range(st, en)]
+                                  for i in range(st, en)], dtype=np.float32)
+                        for st, en in zip(self.start, ends, strict=True)]
+        return self._pw
+
+    def scores(self, w: dict[str, float]) -> np.ndarray:
+        s = np.zeros(len(self.df))
+        for f, v in w.items():
+            if v:
+                s += v * np.nan_to_num(self.X[f], nan=0.0)
+        return s
+
+    def pick_mbr(self, w: dict[str, float], temp: float) -> np.ndarray:
+        """Minimum Bayes risk: the hypothesis with the lowest expected word errors under
+        p(h) proportional to exp(score / temp) over the n-best list."""
+        s = self.scores(w)
+        out = np.empty(len(self.start), dtype=np.int64)
+        for u, (st, pw) in enumerate(zip(self.start, self.pairwise(), strict=True)):
+            x = s[st:st + len(pw)] / temp
+            p = np.exp(x - x.max())
+            p /= p.sum()
+            out[u] = st + int(np.argmin(pw @ p))
+        return out
 
     def pick(self, w: dict[str, float]) -> np.ndarray:
         """Row index of the chosen hypothesis of every utterance (first maximum on ties)."""
@@ -262,6 +292,27 @@ def main() -> None:
                 w_A[name] = w
         picks[name] = np.where(utt_half == "B", chosen["A"], -1)                   # main test: A weights on B
         picks[f"{name}@xfit"] = np.where(utt_half == "B", chosen["A"], chosen["B"])  # each half by the other
+    # MBR on top of the primary system's weights (or no_llm before the Sarvam-1 scores exist); the
+    # temperature is chosen on the training half
+    base = PRIMARY if PRIMARY in w_A else "no_llm"
+    mbr_A = None
+    if base in w_A:
+        chosen = {}
+        for train in ("A", "B"):
+            wt = {k: v for k, v in next(x for x in weights if x["system"] == base and x["tuned_on"] == train).items()
+                  if k not in ("system", "tuned_on", "train_errors")}
+            best = None
+            for temp in MBR_TEMPS:
+                c = int(tab.err[tab.pick_mbr(wt, temp)][utt_half == train].sum())
+                if best is None or c < best[0]:
+                    best = (c, temp)
+            weights.append({"system": f"{base}_mbr", "tuned_on": train, "train_errors": best[0],
+                            "mbr_temp": best[1], **wt})
+            chosen[train] = tab.pick_mbr(wt, best[1])
+            if train == "A":
+                mbr_A = (f"{base}_mbr", wt, best[1])
+        picks[f"{base}_mbr"] = np.where(utt_half == "B", chosen["A"], -1)
+        picks[f"{base}_mbr@xfit"] = np.where(utt_half == "B", chosen["A"], chosen["B"])
     # cross-fitted systems: test rows from both directions; main systems use B rows only
     rows, spk_rows = [], []
     n_ref = np.array([tab.n_ref[u] for u in tab.utts])
@@ -302,7 +353,7 @@ def main() -> None:
     with gzip.open(out / f"o5_{a.tag}_{a.mode}_hyps.jsonl.gz", "wt", encoding="utf-8") as f:
         for i, u in enumerate(tab.utts):
             rec = {"utt_id": u, "half": utt_half[i]}
-            for key in (BASELINE, PRIMARY, "lm_only"):
+            for key in (BASELINE, PRIMARY, f"{PRIMARY}_mbr", "no_llm_mbr", "lm_only"):
                 if key in picks and picks[key][i] >= 0:
                     rec[key] = tab.df.text[picks[key][i]]
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -315,7 +366,7 @@ def main() -> None:
     ev = entity_vocab(Path("results/tta/o5_entity_words.txt"))
     erows = []
     test_sel = utt_half == "B"
-    for key in (BASELINE, "lm_only", PRIMARY):
+    for key in (BASELINE, "lm_only", PRIMARY, f"{PRIMARY}_mbr", "no_llm_mbr"):
         if key not in picks:
             continue
         tot: dict[tuple[str, str], int] = {}
@@ -354,6 +405,9 @@ def main() -> None:
         for name, w in w_A.items():
             frows.append({"system": name, "dataset": "fleurs_hi_test", "utts": len(ftab.utts), "words": nref,
                           "wer": round(100 * ftab.err[ftab.pick(w)].sum() / nref, 2)})
+        if mbr_A is not None:
+            frows.append({"system": mbr_A[0], "dataset": "fleurs_hi_test", "utts": len(ftab.utts), "words": nref,
+                          "wer": round(100 * ftab.err[ftab.pick_mbr(mbr_A[1], mbr_A[2])].sum() / nref, 2)})
         fl = pd.DataFrame(frows)
         fl.to_csv(out / f"o5_{a.tag}_{a.mode}_fleurs.csv", index=False)
         data.write_meta(out / f"o5_{a.tag}_{a.mode}_fleurs.csv", step="o5_rerank_fleurs", tag=a.tag,
