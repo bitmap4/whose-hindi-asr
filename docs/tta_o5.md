@@ -84,3 +84,9 @@ utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM
    stage's entity bonus uses the categories cached at launch (`results/tta/gazetteer_beam.tsv.gz`: states,
    districts, tehsils, cities). The reranker's gazetteer-word feature and the entity error rate use the
    full gazetteer (`results/tta/o5_entity_words.txt`) once it is complete.
+3. 2026-12-03, before any O5 score. Added (a) a dev mode: every design choice is made on half A alone,
+   split again within each L1 (seed 2027) into A1 (tuning) and A2 (checking); half B is not read until
+   the one test; and (b) a minimum Bayes risk variant of the primary system (`full_mbr`): the n-best
+   hypothesis with the lowest expected word errors under p(h) proportional to exp(score / T), with the
+   reranker's weights and T from {0.25, 0.5, 1, 2, 4} chosen on the training half. Which of `full` and
+   `full_mbr` is the primary system is decided in dev mode and written here before the test.
