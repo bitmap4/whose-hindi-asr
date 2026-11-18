@@ -1,0 +1,15 @@
+{
+  "git_sha": "ccf8de246e46717cb52b160b92bee0dbce04f3ed",
+  "date_utc": "2026-12-03T15:59:57+00:00",
+  "step": "prosody_metrics",
+  "pause_s": 0.15,
+  "pause_db": 30.0,
+  "hop_s": 0.01,
+  "dravidian": [
+    "kan",
+    "mal",
+    "tam",
+    "tel"
+  ],
+  "run_dir": "outputs/tta/analysis_real"
+}
