@@ -80,7 +80,8 @@ def test_mbr_prefers_consensus():
                        "a": [0.0, 0.0, 0.0, 0.5]})
     t = Table(df, {"u": "म न प"}, ["a"])
     assert list(t.pick({"a": 1.0})) == [3]            # MAP picks the top-scored outlier
-    assert list(t.pick_mbr({"a": 1.0}, 1.0)) == [0]   # MBR picks the consensus hypothesis
+    # expected errors: "म न प" 5.95, "म न" 5.30, "क" 7.0 (in units of the unnormalised weights)
+    assert list(t.pick_mbr({"a": 1.0}, 1.0)) == [1]
 
 
 def test_bootstrap_sign_flip_exact():
