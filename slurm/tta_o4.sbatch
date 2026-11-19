@@ -3,8 +3,8 @@
 # salproj.tta.prosody). Usage (from ~/sal-project-tta):
 #   sbatch slurm/tta_o4.sbatch wordalign            # MMS word timings for outputs/tta/o4/align_utts.csv
 #   sbatch slurm/tta_o4.sbatch recognise            # espeak phone recogniser on the items
-#   sbatch slurm/tta_o4.sbatch allosaurus           # Allosaurus on the items
-#   sbatch slurm/tta_o4.sbatch measures             # Praat measures through Parselmouth
+#   sbatch --gres=none slurm/tta_o4.sbatch allosaurus   # Allosaurus on the items (CPU)
+#   sbatch --gres=none slurm/tta_o4.sbatch measures     # Praat measures through Parselmouth (CPU)
 #   sbatch --array=0-3 slurm/tta_o4.sbatch prosody  # phone alignment of all utterances, 4 shards
 #SBATCH --account=irel
 #SBATCH --qos=normal
@@ -41,10 +41,13 @@ case "$STEP" in
   recognise)
     HF_HOME="$SCR/hf" python -m salproj.tta.o4 recognise --parquet-dir "$SCR/lahaja" ;;
   allosaurus)
-    ( flock 9; pip install --quiet --target "$SCR/pylib/allo" allosaurus ) 9>"$SCR/pylib/.allo.lock"
+    # --no-deps: --target would otherwise download a second torch; the env provides torch, numpy, yaml, regex
+    ( flock 9; [ -d "$SCR/pylib/allo/allosaurus" ] || pip install --quiet --no-deps --target "$SCR/pylib/allo" \
+        allosaurus panphon editdistance unicodecsv munkres scipy resampy numba llvmlite ) 9>"$SCR/pylib/.allo.lock"
     PYTHONPATH="$PYTHONPATH:$SCR/pylib/allo" python -m salproj.tta.o4 allosaurus --parquet-dir "$SCR/lahaja" ;;
   measures)
-    ( flock 9; pip install --quiet --target "$SCR/pylib/pm" praat-parselmouth ) 9>"$SCR/pylib/.pm.lock"
+    ( flock 9; [ -d "$SCR/pylib/pm/parselmouth" ] || pip install --quiet --no-deps --target "$SCR/pylib/pm" \
+        praat-parselmouth ) 9>"$SCR/pylib/.pm.lock"
     PYTHONPATH="$PYTHONPATH:$SCR/pylib/pm" python -m salproj.tta.o4 measures --parquet-dir "$SCR/lahaja" ;;
   prosody)
     HF_HOME="$SCR/hf" python -m salproj.tta.prosody align --parquet-dir "$SCR/lahaja" \
