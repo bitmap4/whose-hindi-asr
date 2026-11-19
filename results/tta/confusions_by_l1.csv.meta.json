@@ -1,0 +1,8 @@
+{
+  "git_sha": "619faf1216f6b0b09f2adfc0f851ff541164903c",
+  "date_utc": "2026-12-03T16:03:13+00:00",
+  "step": "confusions_by_l1",
+  "source": "outputs/analysis/real passes/primary (read-only copy)",
+  "system": "lahaja-m3-ctc",
+  "alignment": "hyp_pairs (feature cost)"
+}
