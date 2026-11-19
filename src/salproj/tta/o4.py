@@ -322,51 +322,58 @@ def cmd_allosaurus(a) -> None:
 # ---------------------------------------------------------------------------
 # acoustic measures
 # ---------------------------------------------------------------------------
-def _formant(snd, t: float, n: int):
-    """Formant n (Hz) at time t (Burg, max 5500 Hz), or nan."""
-    fm = snd.to_formant_burg(max_number_of_formants=5, maximum_formant=5500)
-    v = fm.get_value_at_time(n, t)
-    return math.nan if v is None or math.isnan(v) else float(v)
+class Tracks:
+    """Praat analyses of one whole utterance (computed once), read inside short target windows. A
+    window shorter than an analysis frame would otherwise fail in Praat."""
 
+    def __init__(self, snd):
+        self.snd = snd
+        self.formant = snd.to_formant_burg(max_number_of_formants=5, maximum_formant=5500)
+        self.pitch = snd.to_pitch(time_step=0.005, pitch_floor=75, pitch_ceiling=500)
+        self.intensity = snd.to_intensity(minimum_pitch=100, time_step=0.005)
 
-def _h1h2(snd, t0: float, t1: float) -> float:
-    """H1-H2 (dB, uncorrected) over [t0, t1]: amplitudes at F0 and 2 F0 of the spectrum."""
-    import parselmouth
+    def formant_at(self, n: int, t: float) -> float:
+        v = self.formant.get_value_at_time(n, t)
+        return math.nan if v is None or math.isnan(v) else float(v)
 
-    part = snd.extract_part(from_time=t0, to_time=t1, preserve_times=False)
-    if part.get_total_duration() < 0.02:
-        return math.nan
-    pitch = part.to_pitch(time_step=0.005, pitch_floor=75, pitch_ceiling=500)
-    f0 = parselmouth.praat.call(pitch, "Get mean", 0, 0, "Hertz")
-    if not f0 or math.isnan(f0):
-        return math.nan
-    spec = part.to_spectrum()
-    freqs = np.array([spec.get_frequency_from_bin_number(b + 1) for b in range(spec.get_number_of_bins())])
-    power = np.array([spec.get_value_in_bin(b + 1) for b in range(spec.get_number_of_bins())])
-    db = 10 * np.log10(np.abs(power) ** 2 + 1e-20)
+    def f0(self, t0: float, t1: float) -> float:
+        xs = self.pitch.xs()
+        f = self.pitch.selected_array["frequency"]
+        sel = f[(xs >= t0) & (xs <= t1) & (f > 0)]
+        return float(sel.mean()) if len(sel) else math.nan
 
-    def peak(f):
-        m = (freqs > f * 0.8) & (freqs < f * 1.2)
-        return db[m].max() if m.any() else math.nan
+    def h1h2(self, t0: float, t1: float) -> float:
+        """H1-H2 (dB, uncorrected): spectrum amplitudes at F0 and 2 F0 over [t0, t1]."""
+        f0 = self.f0(t0 - 0.01, t1 + 0.01)
+        if math.isnan(f0):
+            return math.nan
+        part = self.snd.extract_part(from_time=t0, to_time=t1, preserve_times=False)
+        spec = part.to_spectrum()
+        nb = spec.get_number_of_bins()
+        freqs = np.array([spec.get_frequency_from_bin_number(b + 1) for b in range(nb)])
+        re, im = spec.values[0], spec.values[1]
+        db = 10 * np.log10(re ** 2 + im ** 2 + 1e-20)
 
-    return float(peak(f0) - peak(2 * f0))
+        def peak(f):
+            m = (freqs > f * 0.8) & (freqs < f * 1.2)
+            return db[m].max() if m.any() else math.nan
 
+        return float(peak(f0) - peak(2 * f0))
 
-def _closure(snd, t0: float, t1: float) -> float:
-    """1 if the first part of [t0, t1] has >= 20 ms whose intensity is 15 dB below the interval peak."""
-    if t1 - t0 < 0.03:
-        return math.nan
-    it = snd.extract_part(from_time=t0, to_time=t1, preserve_times=True).to_intensity(minimum_pitch=100,
-                                                                                         time_step=0.005)
-    v = it.values[0]
-    if len(v) < 4:
-        return math.nan
-    low = v < v.max() - 15
-    run = best = 0
-    for x in low[: max(4, len(low) // 2)]:
-        run = run + 1 if x else 0
-        best = max(best, run)
-    return float(best * 0.005 >= 0.02)
+    def closure(self, t0: float, t1: float) -> float:
+        """1 if the first half of [t0, t1] has >= 20 ms whose intensity is 15 dB below the window peak."""
+        xs = np.array(self.intensity.xs())
+        v = self.intensity.values[0]
+        sel = (xs >= t0) & (xs <= t1)
+        w = v[sel]
+        if len(w) < 4:
+            return math.nan
+        low = w < w.max() - 15
+        run = best = 0
+        for x in low[: max(4, len(low) // 2)]:
+            run = run + 1 if x else 0
+            best = max(best, run)
+        return float(best * 0.005 >= 0.02)
 
 
 def cmd_measures(a) -> None:
@@ -379,25 +386,32 @@ def cmd_measures(a) -> None:
     key = item_table().set_index("item")
     ok = rec[rec.status == "ok"].copy()
     ok["utt_id"] = ok.item.map(key.utt_id)
+    ok = ok.sort_values(["utt_id", "item"])
     audio = dict(data.iter_audio(a.parquet_dir, set(ok.utt_id)))
-    rows = []
+    rows, tracks = [], {}
     for r in ok.itertuples():
         k = key.loc[r.item]
-        snd = parselmouth.Sound(audio[r.utt_id].astype(np.float64), sampling_frequency=data.SAMPLE_RATE)
+        if r.utt_id not in tracks:
+            snd = parselmouth.Sound(audio[r.utt_id].astype(np.float64), sampling_frequency=data.SAMPLE_RATE)
+            tracks = {r.utt_id: Tracks(snd)}       # one utterance at a time (items are few per utterance)
+        tr = tracks[r.utt_id]
         m = {"item": r.item}
-        if k.contrast == "BREATHY" and pd.notna(r.next_v_start):
-            m["h1h2_db"] = _h1h2(snd, r.next_v_start, r.next_v_start + 0.03)
-        elif k.contrast == "CORONAL_NE":
-            if nfc(k.phone) in {nfc(x) for x in ("tʃ", "tʃʰ", "dʒ", "dʒʱ")}:
-                m["closure"] = _closure(snd, r.t_start, r.t_end)
-            elif pd.notna(r.prev_v_start):
-                mid = (r.prev_v_start + r.prev_v_end) / 2
-                off = max(r.prev_v_end - 0.01, mid)
-                m["f3_off_minus_mid_hz"] = _formant(snd, off, 3) - _formant(snd, mid, 3)
-        elif k.contrast == "VLEN" and hp.is_vowel(k.phone):
-            mid = (r.t_start + r.t_end) / 2
-            m["vowel_dur_s"] = r.t_end - r.t_start
-            m["f1_hz"], m["f2_hz"] = _formant(snd, mid, 1), _formant(snd, mid, 2)
+        try:
+            if k.contrast == "BREATHY" and pd.notna(r.next_v_start):
+                m["h1h2_db"] = tr.h1h2(r.next_v_start, r.next_v_start + 0.03)
+            elif k.contrast == "CORONAL_NE":
+                if nfc(k.phone) in {nfc(x) for x in ("tʃ", "tʃʰ", "dʒ", "dʒʱ")}:
+                    m["closure"] = tr.closure(r.t_start, r.t_end)
+                elif pd.notna(r.prev_v_start):
+                    mid = (r.prev_v_start + r.prev_v_end) / 2
+                    off = max(r.prev_v_end - 0.01, mid)
+                    m["f3_off_minus_mid_hz"] = tr.formant_at(3, off) - tr.formant_at(3, mid)
+            elif k.contrast == "VLEN" and hp.is_vowel(k.phone):
+                mid = (r.t_start + r.t_end) / 2
+                m["vowel_dur_s"] = r.t_end - r.t_start
+                m["f1_hz"], m["f2_hz"] = tr.formant_at(1, mid), tr.formant_at(2, mid)
+        except parselmouth.PraatError as e:      # a failed measure is counted, never imputed
+            m["error"] = str(e)[:80]
         rows.append(m)
     o = OUT / "measures.csv"
     pd.DataFrame(rows).to_csv(o, index=False)

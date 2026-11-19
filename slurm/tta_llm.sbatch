@@ -28,4 +28,8 @@ export LD_LIBRARY_PATH
 S=${SLURM_ARRAY_TASK_ID:-0}
 echo "host=$(hostname) sha=$SALPROJ_GIT_SHA tag=$TAG dataset=$DS shard=$S"
 ( flock 9; python -c "from huggingface_hub import snapshot_download as s; print(s('sarvamai/sarvam-1'))" ) 9>"$HF_HOME/.dl.lock"
+# the Sarvam-1 tokenizer config needs sentencepiece; install it (no dependencies) into scratch
+PYL=/ssd_scratch/$USER/tta/pylib/spm
+( flock 9; [ -d "$PYL/sentencepiece" ] || pip install --quiet --no-deps --target "$PYL" sentencepiece ) 9>"$HF_HOME/.spm.lock"
+export PYTHONPATH="$PYTHONPATH:$PYL"
 python -m salproj.tta.llm --tag "$TAG" --dataset "$DS" --shard "$S"
