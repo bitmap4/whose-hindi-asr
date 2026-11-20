@@ -1,0 +1,12 @@
+system,dataset,utts,words,wer
+greedy_rnnt_m3,fleurs_hi_test,418,10314,11.51
+lm_only,fleurs_hi_test,418,10314,10.33
+lm_rnnt,fleurs_hi_test,418,10314,10.24
+exposure_m2,fleurs_hi_test,418,10314,10.87
+extra_hindi_m1m4,fleurs_hi_test,418,10314,11.1
+all_models,fleurs_hi_test,418,10314,10.97
+no_m2,fleurs_hi_test,418,10314,10.7
+no_entity,fleurs_hi_test,418,10314,11.04
+no_llm,fleurs_hi_test,418,10314,10.89
+full,fleurs_hi_test,418,10314,10.42
+full_mbr,fleurs_hi_test,418,10314,10.42

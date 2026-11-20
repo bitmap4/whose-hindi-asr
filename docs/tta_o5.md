@@ -95,3 +95,8 @@ utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM
    (`results/tta/gazetteer.tsv.gz`) has the other eight categories only: states, districts, tehsils,
    cities, rivers, banks, parties, government programmes. "Names" in the entity error rate are
    therefore place and organisation names.
+5. 2026-12-03, dev result (A1 tunes, A2 checks; `results/tta/o5_o5v1_dev_*`), written before the half-B
+   test. `full_mbr` changed A2 all-speaker WER by -0.03 points against `full` (11.54 against 11.57) and
+   Assamese WER by +0.09. The rule fixed here: MBR is adopted only if it lowers A2 all-speaker WER by at
+   least 0.1 points. It does not, so the primary system for the test is `full`. Everything else is
+   unchanged.
