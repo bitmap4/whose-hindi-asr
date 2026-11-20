@@ -90,3 +90,8 @@ utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM
    hypothesis with the lowest expected word errors under p(h) proportional to exp(score / T), with the
    reranker's weights and T from {0.25, 0.5, 1, 2, 4} chosen on the training half. Which of `full` and
    `full_mbr` is the primary system is decided in dev mode and written here before the test.
+4. 2026-12-03, before the dev choice of the primary system and before any half-B score. The Wikidata
+   API kept throttling the person category (people with Indian citizenship), so the final gazetteer
+   (`results/tta/gazetteer.tsv.gz`) has the other eight categories only: states, districts, tehsils,
+   cities, rivers, banks, parties, government programmes. "Names" in the entity error rate are
+   therefore place and organisation names.

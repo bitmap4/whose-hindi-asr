@@ -1,0 +1,80 @@
+{
+  "git_sha": "958eac8cead2fc0587c898cb23b3e6cd7569cc30",
+  "date_utc": "2026-12-03T16:43:54+00:00",
+  "step": "gazetteer",
+  "source": "Wikidata action API, Hindi labels",
+  "retrieved_utc": "2026-12-03T16:43:54Z",
+  "counts": {
+    "state": {
+      "items": 14,
+      "with_hi_label": 11
+    },
+    "district": {
+      "items": 831,
+      "with_hi_label": 778
+    },
+    "tehsil": {
+      "items": 38,
+      "with_hi_label": 3
+    },
+    "city": {
+      "items": 1647,
+      "with_hi_label": 1530
+    },
+    "river": {
+      "items": 5730,
+      "with_hi_label": 504
+    },
+    "bank": {
+      "items": 69,
+      "with_hi_label": 35
+    },
+    "party": {
+      "items": 1289,
+      "with_hi_label": 183
+    },
+    "programme": {
+      "items": 45,
+      "with_hi_label": 13
+    }
+  },
+  "queries": {
+    "state": [
+      "haswbstatement:P31=Q131541",
+      "haswbstatement:P31=Q467745"
+    ],
+    "district": [
+      "haswbstatement:P31=Q1149652"
+    ],
+    "tehsil": [
+      "haswbstatement:P31=Q817477"
+    ],
+    "city": [
+      "haswbstatement:P31=Q515 haswbstatement:P17=Q668",
+      "haswbstatement:P31=Q3957 haswbstatement:P17=Q668",
+      "haswbstatement:P31=Q1549591 haswbstatement:P17=Q668",
+      "haswbstatement:P31=Q200250 haswbstatement:P17=Q668"
+    ],
+    "river": [
+      "haswbstatement:P31=Q4022 haswbstatement:P17=Q668"
+    ],
+    "bank": [
+      "haswbstatement:P31=Q22687 haswbstatement:P17=Q668",
+      "haswbstatement:P31=Q837171 haswbstatement:P17=Q668",
+      "haswbstatement:P31=Q848507 haswbstatement:P17=Q668"
+    ],
+    "party": [
+      "haswbstatement:P31=Q7278 haswbstatement:P17=Q668"
+    ],
+    "programme": [
+      "haswbstatement:P31=Q22222786 haswbstatement:P17=Q668",
+      "haswbstatement:P31=Q1125595 haswbstatement:P17=Q668"
+    ],
+    "person": [
+      "haswbstatement:P106=Q82955 haswbstatement:P27=Q668",
+      "haswbstatement:P106=Q33999 haswbstatement:P27=Q668",
+      "haswbstatement:P106=Q12299841 haswbstatement:P27=Q668",
+      "haswbstatement:P106=Q177220 haswbstatement:P27=Q668"
+    ]
+  }
+}
