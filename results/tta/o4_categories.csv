@@ -1,0 +1,109 @@
+contrast,group,recogniser,category,n,k,share,ci_lo,ci_hi
+BREATHY,error_have,espeak,standard,46,0,0.0,-0.0,0.077
+BREATHY,error_have,espeak,predicted substitute,46,22,0.478,0.341,0.619
+BREATHY,error_have,espeak,other,46,21,0.457,0.322,0.598
+BREATHY,error_have,espeak,deleted,46,3,0.065,0.022,0.175
+BREATHY,error_have,allosaurus,standard,46,0,0.0,-0.0,0.077
+BREATHY,error_have,allosaurus,predicted substitute,46,14,0.304,0.191,0.448
+BREATHY,error_have,allosaurus,other,46,30,0.652,0.508,0.773
+BREATHY,error_have,allosaurus,deleted,46,2,0.043,0.012,0.145
+BREATHY,error_have,espeak,"merged form (alveolar t d, plain i u)",46,0,0.0,-0.0,0.077
+BREATHY,error_lack,espeak,standard,10,0,0.0,-0.0,0.278
+BREATHY,error_lack,espeak,predicted substitute,10,6,0.6,0.313,0.832
+BREATHY,error_lack,espeak,other,10,2,0.2,0.057,0.51
+BREATHY,error_lack,espeak,deleted,10,2,0.2,0.057,0.51
+BREATHY,error_lack,allosaurus,standard,10,0,0.0,-0.0,0.278
+BREATHY,error_lack,allosaurus,predicted substitute,10,1,0.1,0.018,0.404
+BREATHY,error_lack,allosaurus,other,10,6,0.6,0.313,0.832
+BREATHY,error_lack,allosaurus,deleted,10,3,0.3,0.108,0.603
+BREATHY,error_lack,espeak,"merged form (alveolar t d, plain i u)",10,0,0.0,-0.0,0.278
+BREATHY,filler,espeak,standard,10,0,0.0,-0.0,0.278
+BREATHY,filler,espeak,predicted substitute,10,8,0.8,0.49,0.943
+BREATHY,filler,espeak,other,10,2,0.2,0.057,0.51
+BREATHY,filler,espeak,deleted,10,0,0.0,-0.0,0.278
+BREATHY,filler,allosaurus,standard,10,0,0.0,-0.0,0.278
+BREATHY,filler,allosaurus,predicted substitute,10,3,0.3,0.108,0.603
+BREATHY,filler,allosaurus,other,10,7,0.7,0.397,0.892
+BREATHY,filler,allosaurus,deleted,10,0,0.0,-0.0,0.278
+BREATHY,filler,espeak,"merged form (alveolar t d, plain i u)",10,0,0.0,-0.0,0.278
+BREATHY,native,espeak,standard,1,0,0.0,0.0,0.793
+BREATHY,native,espeak,predicted substitute,1,1,1.0,0.207,1.0
+BREATHY,native,espeak,other,1,0,0.0,0.0,0.793
+BREATHY,native,espeak,deleted,1,0,0.0,0.0,0.793
+BREATHY,native,allosaurus,standard,1,0,0.0,0.0,0.793
+BREATHY,native,allosaurus,predicted substitute,1,0,0.0,0.0,0.793
+BREATHY,native,allosaurus,other,1,1,1.0,0.207,1.0
+BREATHY,native,allosaurus,deleted,1,0,0.0,0.0,0.793
+BREATHY,native,espeak,"merged form (alveolar t d, plain i u)",1,0,0.0,0.0,0.793
+CORONAL_NE,error_have,espeak,standard,50,5,0.1,0.043,0.214
+CORONAL_NE,error_have,espeak,predicted substitute,50,6,0.12,0.056,0.238
+CORONAL_NE,error_have,espeak,other,50,37,0.74,0.604,0.841
+CORONAL_NE,error_have,espeak,deleted,50,2,0.04,0.011,0.135
+CORONAL_NE,error_have,allosaurus,standard,50,2,0.04,0.011,0.135
+CORONAL_NE,error_have,allosaurus,predicted substitute,50,4,0.08,0.032,0.188
+CORONAL_NE,error_have,allosaurus,other,50,39,0.78,0.648,0.872
+CORONAL_NE,error_have,allosaurus,deleted,50,5,0.1,0.043,0.214
+CORONAL_NE,error_have,espeak,"merged form (alveolar t d, plain i u)",50,25,0.5,0.366,0.634
+CORONAL_NE,error_lack,espeak,standard,36,3,0.083,0.029,0.218
+CORONAL_NE,error_lack,espeak,predicted substitute,36,2,0.056,0.015,0.181
+CORONAL_NE,error_lack,espeak,other,36,31,0.861,0.713,0.939
+CORONAL_NE,error_lack,espeak,deleted,36,0,0.0,0.0,0.096
+CORONAL_NE,error_lack,allosaurus,standard,36,2,0.056,0.015,0.181
+CORONAL_NE,error_lack,allosaurus,predicted substitute,36,2,0.056,0.015,0.181
+CORONAL_NE,error_lack,allosaurus,other,36,30,0.833,0.681,0.921
+CORONAL_NE,error_lack,allosaurus,deleted,36,2,0.056,0.015,0.181
+CORONAL_NE,error_lack,espeak,"merged form (alveolar t d, plain i u)",36,22,0.611,0.449,0.752
+CORONAL_NE,filler,espeak,standard,10,0,0.0,-0.0,0.278
+CORONAL_NE,filler,espeak,predicted substitute,10,0,0.0,-0.0,0.278
+CORONAL_NE,filler,espeak,other,10,10,1.0,0.722,1.0
+CORONAL_NE,filler,espeak,deleted,10,0,0.0,-0.0,0.278
+CORONAL_NE,filler,allosaurus,standard,10,1,0.1,0.018,0.404
+CORONAL_NE,filler,allosaurus,predicted substitute,10,0,0.0,-0.0,0.278
+CORONAL_NE,filler,allosaurus,other,10,6,0.6,0.313,0.832
+CORONAL_NE,filler,allosaurus,deleted,10,3,0.3,0.108,0.603
+CORONAL_NE,filler,espeak,"merged form (alveolar t d, plain i u)",10,9,0.9,0.596,0.982
+CORONAL_NE,native,espeak,standard,11,1,0.091,0.016,0.377
+CORONAL_NE,native,espeak,predicted substitute,11,0,0.0,0.0,0.259
+CORONAL_NE,native,espeak,other,11,8,0.727,0.434,0.903
+CORONAL_NE,native,espeak,deleted,11,2,0.182,0.051,0.477
+CORONAL_NE,native,allosaurus,standard,11,0,0.0,0.0,0.259
+CORONAL_NE,native,allosaurus,predicted substitute,11,0,0.0,0.0,0.259
+CORONAL_NE,native,allosaurus,other,11,9,0.818,0.523,0.949
+CORONAL_NE,native,allosaurus,deleted,11,2,0.182,0.051,0.477
+CORONAL_NE,native,espeak,"merged form (alveolar t d, plain i u)",11,5,0.455,0.213,0.72
+VLEN,error_have,espeak,standard,50,5,0.1,0.043,0.214
+VLEN,error_have,espeak,predicted substitute,50,5,0.1,0.043,0.214
+VLEN,error_have,espeak,other,50,35,0.7,0.562,0.809
+VLEN,error_have,espeak,deleted,50,5,0.1,0.043,0.214
+VLEN,error_have,allosaurus,standard,50,3,0.06,0.021,0.162
+VLEN,error_have,allosaurus,predicted substitute,50,2,0.04,0.011,0.135
+VLEN,error_have,allosaurus,other,50,39,0.78,0.648,0.872
+VLEN,error_have,allosaurus,deleted,50,6,0.12,0.056,0.238
+VLEN,error_have,espeak,"merged form (alveolar t d, plain i u)",50,17,0.34,0.224,0.478
+VLEN,error_lack,espeak,standard,50,1,0.02,0.004,0.105
+VLEN,error_lack,espeak,predicted substitute,50,5,0.1,0.043,0.214
+VLEN,error_lack,espeak,other,50,37,0.74,0.604,0.841
+VLEN,error_lack,espeak,deleted,50,7,0.14,0.07,0.262
+VLEN,error_lack,allosaurus,standard,50,3,0.06,0.021,0.162
+VLEN,error_lack,allosaurus,predicted substitute,50,3,0.06,0.021,0.162
+VLEN,error_lack,allosaurus,other,50,39,0.78,0.648,0.872
+VLEN,error_lack,allosaurus,deleted,50,5,0.1,0.043,0.214
+VLEN,error_lack,espeak,"merged form (alveolar t d, plain i u)",50,24,0.48,0.348,0.615
+VLEN,filler,espeak,standard,10,3,0.3,0.108,0.603
+VLEN,filler,espeak,predicted substitute,10,0,0.0,-0.0,0.278
+VLEN,filler,espeak,other,10,6,0.6,0.313,0.832
+VLEN,filler,espeak,deleted,10,1,0.1,0.018,0.404
+VLEN,filler,allosaurus,standard,10,2,0.2,0.057,0.51
+VLEN,filler,allosaurus,predicted substitute,10,1,0.1,0.018,0.404
+VLEN,filler,allosaurus,other,10,7,0.7,0.397,0.892
+VLEN,filler,allosaurus,deleted,10,0,0.0,-0.0,0.278
+VLEN,filler,espeak,"merged form (alveolar t d, plain i u)",10,3,0.3,0.108,0.603
+VLEN,native,espeak,standard,7,1,0.143,0.026,0.513
+VLEN,native,espeak,predicted substitute,7,0,0.0,0.0,0.354
+VLEN,native,espeak,other,7,5,0.714,0.359,0.918
+VLEN,native,espeak,deleted,7,1,0.143,0.026,0.513
+VLEN,native,allosaurus,standard,7,0,0.0,0.0,0.354
+VLEN,native,allosaurus,predicted substitute,7,0,0.0,0.0,0.354
+VLEN,native,allosaurus,other,7,5,0.714,0.359,0.918
+VLEN,native,allosaurus,deleted,7,2,0.286,0.082,0.641
+VLEN,native,espeak,"merged form (alveolar t d, plain i u)",7,3,0.429,0.158,0.75

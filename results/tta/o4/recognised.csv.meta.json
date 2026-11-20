@@ -1,0 +1,9 @@
+{
+  "git_sha": "958eac8cead2fc0587c898cb23b3e6cd7569cc30",
+  "date_utc": "2026-12-03T16:43:30+00:00",
+  "step": "o4_recognise",
+  "model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+  "revision": "2c733782da5604684829819a5eb744c193fe9398",
+  "n_items": 291,
+  "seconds": 49.3
+}

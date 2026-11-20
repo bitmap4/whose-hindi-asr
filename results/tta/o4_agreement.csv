@@ -1,0 +1,13 @@
+contrast,group,n,same_category
+BREATHY,error_have,46,0.674
+BREATHY,error_lack,10,0.5
+BREATHY,filler,10,0.5
+BREATHY,native,1,0.0
+CORONAL_NE,error_have,50,0.64
+CORONAL_NE,error_lack,36,0.75
+CORONAL_NE,filler,10,0.6
+CORONAL_NE,native,11,0.727
+VLEN,error_have,50,0.62
+VLEN,error_lack,50,0.66
+VLEN,filler,10,0.5
+VLEN,native,7,0.429

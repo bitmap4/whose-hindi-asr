@@ -474,8 +474,10 @@ def cmd_tables(a) -> None:
     cats.to_csv("results/tta/o4_categories.csv", index=False)
     meas_cols = [c for c in ("h1h2_db", "f3_off_minus_mid_hz", "closure", "vowel_dur_s", "f1_hz", "f2_hz") if c in ok]
     affr = {nfc(x) for x in ("tʃ", "tʃʰ", "dʒ", "dʒʱ")}
-    ok["target"] = np.where(ok.contrast != "VLEN", np.where(ok.phone.map(nfc).isin(affr), "affricate", "stop"),
-                            np.where(ok.phone.map(nfc).isin({nfc(x) for x in ("iː", "uː", "ĩː", "ũː")}), "long", "short"))
+    ok["target"] = np.where(ok.contrast == "BREATHY", "all",
+                            np.where(ok.contrast != "VLEN", np.where(ok.phone.map(nfc).isin(affr), "affricate", "stop"),
+                                     np.where(ok.phone.map(nfc).isin({nfc(x) for x in ("iː", "uː", "ĩː", "ũː")}),
+                                              "long", "short")))
     applies = {"h1h2_db": ok.contrast == "BREATHY",
                "f3_off_minus_mid_hz": (ok.contrast == "CORONAL_NE") & (ok.target == "stop"),
                "closure": (ok.contrast == "CORONAL_NE") & (ok.target == "affricate"),
@@ -487,7 +489,7 @@ def cmd_tables(a) -> None:
             if len(xa) == 0:
                 continue
             v = xa[col].dropna()
-            mrows.append({"contrast": c, "group": g, "target": tgt if c != "BREATHY" else "all",
+            mrows.append({"contrast": c, "group": g, "target": tgt,
                           "measure": col, "n": len(v), "n_failed": int(xa[col].isna().sum()),
                           "median": round(float(v.median()), 3) if len(v) else math.nan,
                           "q1": round(float(v.quantile(0.25)), 3) if len(v) else math.nan,

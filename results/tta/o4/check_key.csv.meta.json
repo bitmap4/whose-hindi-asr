@@ -1,0 +1,46 @@
+{
+  "date_utc": "2026-12-03T15:50:45+00:00",
+  "git": {
+    "sha": "825f008e755b8b30ffdb13964562e7d49f72cf21",
+    "describe": "prereg-v2-decodes-44-g825f008",
+    "tags": {
+      "prereg-v2": "4394a02818070844ad30620b2c991d2497fc106b",
+      "prereg-v2-decodes": "e49545810c98cf58abdd5cfd68676f0bf39c5ac8"
+    },
+    "dirty": false,
+    "source": "git"
+  },
+  "versions": {
+    "python": "3.11.13",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "host": "Shivs-MacBook-Air",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pyarrow": "26.0.0",
+    "salproj": "0.1.0"
+  },
+  "prereg_sha256": {
+    "contrasts.csv": "6fb356cb4dfae0e3f7efcaf1951064fe23c13f67d15cf600663630d6aec9c6b6",
+    "decode_lock.csv": "e4bffa3dcae1280fe06bd77bddee151397520cb789847ebcd665da35a98752a5",
+    "distances.csv": "a2f8ee48a48675c234fe4c3913ee6fd0d53389e46b8e8996c99c6bcd4e2836d1",
+    "groups.csv": "15faa92645607590ca7aaa670c465b1715b3c87a2fecc347d8ddebb4f331147a",
+    "inventories_nonphoible.csv": "f8e4ab0d439a38dbaa08b00ef745e3f0b2cc150962921550c76fc1055be5a966",
+    "inventories_selected.csv": "d4feedd8e5224733515d7de619d8868401d8e6881b5b0ef1913c6d198ccc16d4",
+    "overrides.csv": "fca19a60e4e17c753ef7b398c8944d359e57783eea28aaad38a6dd6188e9e544",
+    "power.csv": "8cff73caa13484da0aa4621ab0816d0771a8e1c91fef368914f81430cebc7134",
+    "predictions.csv": "244d4e9d3a87c0c152998090de4d7591ccd3c794362ba79fa5666c67f73aaa5b",
+    "schwa_coding.csv": "b8b2324ccb8a18480d9dab1ecaa144e2df426eb587a0b1b28c1b0dd47506b77c",
+    "standardisation_pairs.csv": "45fc5bf67c97f9066ed7e1c23927196b8a88a2771f8634756ce985134bf0780f",
+    "substitutions.csv": "ea7bcea8f97dc5ff4bc6f1d306edfca6367cea67f04fe8e8b71147ccf22132bb",
+    "text_verbatim_pairs.csv": "9053f8902b89961f46b3b308597181d6fb383d90b680903b43a369e4de05c8b9",
+    "word_freq.csv": "5b5f22076db9a062f5e2460472594f9c7d18087e4a9ffc45d5fb00dc5dc62fb3"
+  },
+  "decode_sha256": {
+    "lahaja-m3-ctc.jsonl.gz": "7d1b87b0ebd73fdc3ec9499b217d404300ad41a34e2c8946a0a7ad16dad521ea",
+    "lahaja-m3-rnnt.jsonl.gz": "81a016a6e9f36d862f50768cc709ea98f4af64c17f54215cb4d7ed9901b2b93e",
+    "mms-1b-all.jsonl.gz": "ab74eaa96634924dec5683b38c2edcb15ec0d6894fc6afcffa5482008826be10",
+    "whisper-large-v3.jsonl.gz": "535c6e46fa0d2506393f82a6d1bb521dc695a14cbe75440955428cafa9a996ef"
+  },
+  "simulated": false,
+  "lock": "/Users/bitmap4/Desktop/iiit/4-1/SAL/project-tta/prereg/decode_lock.csv"
+}
