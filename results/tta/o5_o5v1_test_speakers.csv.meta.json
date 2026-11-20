@@ -1,0 +1,224 @@
+{
+  "git_sha": "73ba4ef59dcaed778d64b66cc556b6270fd8c2cb",
+  "date_utc": "2026-12-03T16:45:59+00:00",
+  "step": "o5_rerank",
+  "tag": "o5v1",
+  "mode": "test",
+  "llm": true,
+  "grids": {
+    "ctc_m3": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "rnnt_m3": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "ctc_m1": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "ctc_m2": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "ctc_m4": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "rnnt_m1": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "rnnt_m4": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "lm": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.7,
+      1.0,
+      1.5
+    ],
+    "nw": [
+      -2,
+      -1,
+      -0.5,
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      3,
+      4
+    ],
+    "noov": [
+      -5,
+      -3,
+      -2,
+      -1,
+      -0.5,
+      0
+    ],
+    "nent": [
+      0,
+      0.5,
+      1,
+      2,
+      3
+    ],
+    "llm": [
+      0,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.7,
+      1.0
+    ]
+  },
+  "start": {
+    "ctc_m3": 1.0,
+    "lm": 0.5,
+    "nw": 1.0
+  },
+  "systems": {
+    "lm_only": [
+      "ctc_m3",
+      "lm",
+      "nw",
+      "noov"
+    ],
+    "lm_rnnt": [
+      "ctc_m3",
+      "lm",
+      "nw",
+      "noov",
+      "rnnt_m3"
+    ],
+    "exposure_m2": [
+      "ctc_m3",
+      "lm",
+      "nw",
+      "noov",
+      "rnnt_m3",
+      "ctc_m2"
+    ],
+    "extra_hindi_m1m4": [
+      "ctc_m3",
+      "lm",
+      "nw",
+      "noov",
+      "rnnt_m3",
+      "ctc_m1",
+      "ctc_m4",
+      "rnnt_m1",
+      "rnnt_m4"
+    ],
+    "all_models": [
+      "ctc_m3",
+      "lm",
+      "nw",
+      "noov",
+      "rnnt_m3",
+      "ctc_m1",
+      "ctc_m2",
+      "ctc_m4",
+      "rnnt_m1",
+      "rnnt_m4"
+    ],
+    "no_m2": [
+      "ctc_m3",
+      "lm",
+      "nw",
+      "noov",
+      "rnnt_m3",
+      "ctc_m1",
+      "ctc_m4",
+      "rnnt_m1",
+      "rnnt_m4",
+      "nent",
+      "llm"
+    ],
+    "no_entity": [
+      "ctc_m3",
+      "lm",
+      "nw",
+      "noov",
+      "rnnt_m3",
+      "ctc_m1",
+      "ctc_m2",
+      "ctc_m4",
+      "rnnt_m1",
+      "rnnt_m4",
+      "llm"
+    ],
+    "no_llm": [
+      "ctc_m3",
+      "lm",
+      "nw",
+      "noov",
+      "rnnt_m3",
+      "ctc_m1",
+      "ctc_m2",
+      "ctc_m4",
+      "rnnt_m1",
+      "rnnt_m4",
+      "nent"
+    ],
+    "full": [
+      "ctc_m3",
+      "lm",
+      "nw",
+      "noov",
+      "rnnt_m3",
+      "ctc_m1",
+      "ctc_m2",
+      "ctc_m4",
+      "rnnt_m1",
+      "rnnt_m4",
+      "nent",
+      "llm"
+    ]
+  },
+  "primary": "full",
+  "baseline": "greedy_rnnt_m3"
+}

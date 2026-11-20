@@ -1,0 +1,8 @@
+{
+  "git_sha": "73ba4ef59dcaed778d64b66cc556b6270fd8c2cb",
+  "date_utc": "2026-12-03T16:46:03+00:00",
+  "step": "o5_rerank_fleurs",
+  "tag": "o5v1",
+  "mode": "test",
+  "weights": "tuned on A"
+}
