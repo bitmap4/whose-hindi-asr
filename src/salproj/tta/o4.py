@@ -165,7 +165,9 @@ def vowel_span(spans, owner, phones, ti: int, step: int):
     while 0 <= q < len(spans) and owner[q][0] == owner[ti][0]:
         kk, jj = owner[q]
         if hp.is_vowel(phones[kk][jj]):
-            return spans[q].start, spans[q].end
+            # CTC spikes: the vowel runs to the first frame of the next phone
+            end = spans[q + 1].start if q + 1 < len(spans) else spans[q].end
+            return spans[q].start, max(end, spans[q].end)
         q += step
     return None
 
@@ -471,15 +473,25 @@ def cmd_tables(a) -> None:
     cats = pd.DataFrame(rows)
     cats.to_csv("results/tta/o4_categories.csv", index=False)
     meas_cols = [c for c in ("h1h2_db", "f3_off_minus_mid_hz", "closure", "vowel_dur_s", "f1_hz", "f2_hz") if c in ok]
+    affr = {nfc(x) for x in ("tʃ", "tʃʰ", "dʒ", "dʒʱ")}
+    ok["target"] = np.where(ok.contrast != "VLEN", np.where(ok.phone.map(nfc).isin(affr), "affricate", "stop"),
+                            np.where(ok.phone.map(nfc).isin({nfc(x) for x in ("iː", "uː", "ĩː", "ũː")}), "long", "short"))
+    applies = {"h1h2_db": ok.contrast == "BREATHY",
+               "f3_off_minus_mid_hz": (ok.contrast == "CORONAL_NE") & (ok.target == "stop"),
+               "closure": (ok.contrast == "CORONAL_NE") & (ok.target == "affricate"),
+               "vowel_dur_s": ok.contrast == "VLEN", "f1_hz": ok.contrast == "VLEN", "f2_hz": ok.contrast == "VLEN"}
     mrows = []
-    for (c, g), x in ok.groupby(["contrast", "group"]):
+    for (c, g, tgt), x in ok.groupby(["contrast", "group", "target"]):
         for col in meas_cols:
-            v = x[col].dropna()
-            if len(v) == 0:
+            xa = x[applies[col].loc[x.index]]
+            if len(xa) == 0:
                 continue
-            mrows.append({"contrast": c, "group": g, "measure": col, "n": len(v), "n_failed": int(x[col].isna().sum()),
-                          "median": round(float(v.median()), 3), "q1": round(float(v.quantile(0.25)), 3),
-                          "q3": round(float(v.quantile(0.75)), 3)})
+            v = xa[col].dropna()
+            mrows.append({"contrast": c, "group": g, "target": tgt if c != "BREATHY" else "all",
+                          "measure": col, "n": len(v), "n_failed": int(xa[col].isna().sum()),
+                          "median": round(float(v.median()), 3) if len(v) else math.nan,
+                          "q1": round(float(v.quantile(0.25)), 3) if len(v) else math.nan,
+                          "q3": round(float(v.quantile(0.75)), 3) if len(v) else math.nan})
     pd.DataFrame(mrows).to_csv("results/tta/o4_measures.csv", index=False)
     agree = []
     if "cat_allo" in ok:
