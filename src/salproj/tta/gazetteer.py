@@ -7,9 +7,12 @@ Hindi (`hi`) label are kept. No LAHAJA text is used to build it.
 
 Items come from the Wikidata action API (CirrusSearch `haswbstatement`, at most 10,000 items per query)
 and labels from `wbgetentities`. The SPARQL service was rate-limited to one request per minute on
-2026-12-03, so it is not used.
+2026-12-03, so it is not used. The action API kept throttling the person category, so on 2026-12-04
+that category came from the QLever SPARQL endpoint over the same Wikidata statements (`--persons`).
 
   python -m salproj.tta.gazetteer --out results/tta/gazetteer.tsv.gz      # needs internet
+  python -m salproj.tta.gazetteer --persons --base results/tta/gazetteer.tsv.gz \
+      --out results/tta/gazetteer_v2.tsv.gz                                # base file + persons
 """
 
 from __future__ import annotations
@@ -38,6 +41,31 @@ QUERIES: dict[str, list[str]] = {
     # politician, actor, cricketer, singer
     "person": [f"haswbstatement:P106={c} {CIT}" for c in ("Q82955", "Q33999", "Q12299841", "Q177220")],
 }
+
+
+QLEVER = "https://qlever.dev/api/wikidata"
+OCCUPATIONS = ("Q82955", "Q33999", "Q12299841", "Q177220")   # politician, actor, cricketer, singer
+PREFIX = ("PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> "
+          "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> ")
+
+
+def sparql(q: str) -> list[dict]:
+    body = urllib.parse.urlencode({"query": PREFIX + q}).encode()
+    req = urllib.request.Request(QLEVER, data=body, headers={"User-Agent": AGENT,
+                                                              "Accept": "application/sparql-results+json"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return json.load(r)["results"]["bindings"]
+
+
+def persons() -> dict:
+    """People with Indian citizenship (P27 = Q668) in the four occupations (P106), as in QUERIES."""
+    occ = " ".join(f"wd:{c}" for c in OCCUPATIONS)
+    where = f"VALUES ?occ {{ {occ} }} ?p wdt:P27 wd:Q668 ; wdt:P106 ?occ ."
+    n = int(sparql(f"SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE {{ {where} }}")[0]["n"]["value"])
+    lab = {}
+    for b in sparql(f'SELECT DISTINCT ?p ?l WHERE {{ {where} ?p rdfs:label ?l . FILTER(LANG(?l) = "hi") }}'):
+        lab[b["p"]["value"].rsplit("/", 1)[1]] = b["l"]["value"]
+    return {"items": n, "labels": lab}
 
 
 def get(params: dict) -> dict:
@@ -92,7 +120,27 @@ def main() -> None:
     ap.add_argument("--out", default="results/tta/gazetteer.tsv.gz")
     ap.add_argument("--only-cached", action="store_true",
                     help="write the file from the cached categories only (no requests)")
+    ap.add_argument("--persons", action="store_true",
+                    help="add the person category from QLever to the rows of --base")
+    ap.add_argument("--base", default="results/tta/gazetteer.tsv.gz")
     a = ap.parse_args()
+    if a.persons:
+        with gzip.open(a.base, "rt", encoding="utf-8") as f:
+            next(f)
+            rows = {tuple(line.rstrip("\n").split("\t")) for line in f}
+        rows = {r for r in rows if r[0] != "person"}
+        got = persons()
+        rows |= {("person", q, v.strip()) for q, v in got["labels"].items()}
+        with gzip.open(a.out, "wt", encoding="utf-8") as f:
+            f.write("category\tqid\tlabel\n")
+            for r in sorted(rows):
+                f.write("\t".join(r) + "\n")
+        data.write_meta(a.out, step="gazetteer", base=a.base, person_source=QLEVER + " (Wikidata SPARQL)",
+                        retrieved_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                        person={"items": got["items"], "with_hi_label": len(got["labels"])},
+                        occupations=OCCUPATIONS)
+        print(f"person: {got['items']} items, {len(got['labels'])} with a Hindi label; {len(rows)} rows -> {a.out}")
+        return
     rows, counts = set(), {}
     parts = Path(a.out).parent / "gazetteer_parts"      # per-category cache, so a restart resumes
     parts.mkdir(exist_ok=True)

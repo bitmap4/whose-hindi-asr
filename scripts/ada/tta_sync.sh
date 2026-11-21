@@ -11,7 +11,7 @@ cd "$root"
 sha=$(git rev-parse HEAD)
 $SSH "$ADA" 'mkdir -p ~/sal-project-tta/logs ~/sal-project-tta/outputs ~/sal-project-tta/.incoming'
 paths=(src slurm scripts pyproject.toml results/speakers.csv)
-for p in results/tta/o5_split.csv results/tta/gazetteer.tsv.gz results/tta/gazetteer_beam.tsv.gz results/decodes/lahaja-m3-rnnt.jsonl.gz; do
+for p in results/tta/o5_split.csv results/tta/gazetteer.tsv.gz results/tta/gazetteer_beam.tsv.gz results/tta/gazetteer_v2.tsv.gz results/decodes/lahaja-m3-rnnt.jsonl.gz; do
   git cat-file -e "HEAD:$p" 2>/dev/null && paths+=("$p")
 done
 git archive HEAD "${paths[@]}" | $SSH "$ADA" \

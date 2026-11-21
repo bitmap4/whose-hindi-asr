@@ -1,0 +1,18 @@
+{
+  "git_sha": "2eca00b66de9d8d47c2ebf9eb40221349b1d0286-dirty",
+  "date_utc": "2026-12-03T20:06:49+00:00",
+  "step": "gazetteer",
+  "base": "results/tta/gazetteer.tsv.gz",
+  "person_source": "https://qlever.dev/api/wikidata (Wikidata SPARQL)",
+  "retrieved_utc": "2026-12-03T20:06:49Z",
+  "person": {
+    "items": 48687,
+    "with_hi_label": 11057
+  },
+  "occupations": [
+    "Q82955",
+    "Q33999",
+    "Q12299841",
+    "Q177220"
+  ]
+}
