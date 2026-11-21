@@ -1,0 +1,8 @@
+{
+  "git_sha": "273ae5d2c92d0a1634c71879cbb0d7523920c0a2-dirty",
+  "date_utc": "2026-12-03T20:08:48+00:00",
+  "step": "o5_entity_only",
+  "tag": "o5v1",
+  "mode": "test",
+  "names": "results/tta/o5_entity_words_v2.txt"
+}

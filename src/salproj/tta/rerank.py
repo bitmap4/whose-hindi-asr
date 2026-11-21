@@ -238,7 +238,49 @@ def groups(spk: pd.DataFrame) -> dict[str, list[str]]:
 NATIVE_NAME = {"fleurs": "fleurs_hi_test", "indicvoices": "indicvoices_hi_valid"}
 
 
-def apply_native(tag: str, mode: str, ds: str) -> pd.DataFrame:
+def entity_table(utts: list[str], texts: dict[str, list[str]], refs: dict[str, str], l1s: list[str],
+                 ent_path: Path) -> pd.DataFrame:
+    """Entity error rate (numbers, dates, names) per system, for all test utterances and for the worst-5
+    L1s against the other L1s."""
+    ev = entity_vocab(ent_path)
+    erows = []
+    for key, hyps in texts.items():
+        tot: dict[tuple[str, str], int] = {}
+        for u, h, l1 in zip(utts, hyps, l1s, strict=True):
+            e = entity_errors(refs[u], h, ev)
+            for gname in ("all", "worst5" if l1 in WORST5 else "other"):
+                for k2, v in e.items():
+                    tot[(gname, k2)] = tot.get((gname, k2), 0) + v
+        for gname in ("all", "worst5", "other"):
+            n = sum(tot.get((gname, f"n_{c}"), 0) for c in ("number", "date", "name"))
+            w = sum(tot.get((gname, f"wrong_{c}"), 0) for c in ("number", "date", "name"))
+            row = {"system": key, "group": gname, "entity_tokens": n, "entity_wrong": w,
+                   "entity_error_rate": round(100 * w / max(n, 1), 2)}
+            for c in ("number", "date", "name"):
+                row[f"n_{c}"] = tot.get((gname, f"n_{c}"), 0)
+                row[f"err_rate_{c}"] = round(100 * tot.get((gname, f"wrong_{c}"), 0) / max(row[f"n_{c}"], 1), 2)
+            erows.append(row)
+    return pd.DataFrame(erows)
+
+
+def entity_only(tag: str, mode: str, ent_path: Path) -> pd.DataFrame:
+    """Entity error rate of the saved test-half hypotheses (o5_<tag>_<mode>_hyps.jsonl.gz) with another
+    name list; no reranking. Output: o5_<tag>_<mode>_entity_<list stem>.csv."""
+    dec = {r["utt_id"]: r for r in read_jsonl(Path("results/decodes/lahaja-m3-rnnt.jsonl.gz"))}
+    spk = pd.read_csv("results/speakers.csv", dtype={"speaker_id": str})
+    l1 = dict(zip(spk.speaker_id, spk.l1_iso, strict=True))
+    hy = [r for r in read_jsonl(Path("results/tta") / f"o5_{tag}_{mode}_hyps.jsonl.gz") if r["half"] == "B"]
+    keys = [k for k in (BASELINE, "lm_only", PRIMARY, f"{PRIMARY}_mbr", "no_llm_mbr") if all(k in r for r in hy)]
+    ent = entity_table([r["utt_id"] for r in hy], {k: [r[k] for r in hy] for k in keys},
+                       {u: r["ref_text"] for u, r in dec.items()},
+                       [l1[dec[r["utt_id"]]["speaker_id"]] for r in hy], ent_path)
+    p = Path("results/tta") / f"o5_{tag}_{mode}_entity_{ent_path.stem}.csv"
+    ent.to_csv(p, index=False)
+    data.write_meta(p, step="o5_entity_only", tag=tag, mode=mode, names=str(ent_path))
+    return ent
+
+
+def apply_native(tag: str, mode: str, ds: str, ent_p: Path) -> pd.DataFrame:
     """Native Hindi check: the weights tuned on A (A1 in dev mode), read from
     results/tta/o5_<tag>_<mode>_weights.csv, applied unchanged to FLEURS Hindi test or IndicVoices Hindi
     valid. The gazetteer-word count is recomputed with the same word list as on LAHAJA. CI: bootstrap
@@ -246,7 +288,6 @@ def apply_native(tag: str, mode: str, ds: str) -> pd.DataFrame:
     wt = pd.read_csv(Path("results/tta") / f"o5_{tag}_{mode}_weights.csv")
     wt = wt[wt.tuned_on == "A"]
     df, g = load(tag, ds)
-    ent_p = Path("results/tta/o5_entity_words.txt")
     ents = set(ent_p.read_text(encoding="utf-8").split())
     df["nent"] = [sum(w in ents for w in t.split()) for t in df.text]
     refs = {u: r["ref"] for u, r in g.items()}
@@ -291,12 +332,19 @@ def main() -> None:
     ap.add_argument("--fleurs", action="store_true", help="also apply the A weights to FLEURS Hindi test")
     ap.add_argument("--native-only", choices=["fleurs", "indicvoices"],
                     help="only apply the saved A weights of --mode to this native Hindi set (LAHAJA not read)")
+    ap.add_argument("--entity-only", action="store_true",
+                    help="only recompute the entity error rate of the saved test hypotheses with --entity-words")
+    ap.add_argument("--entity-words", default="results/tta/o5_entity_words.txt",
+                    help="name list for the gazetteer-word feature and the entity error rate")
     ap.add_argument("--mode", choices=["dev", "test"], default="dev",
                     help="dev: half A only, split again into A1 (as A) and A2 (as B); half B is not read. "
                          "test: the one evaluation on half B")
     a = ap.parse_args()
     if a.native_only:
-        print(apply_native(a.tag, a.mode, a.native_only).to_string(index=False))
+        print(apply_native(a.tag, a.mode, a.native_only, Path(a.entity_words)).to_string(index=False))
+        return
+    if a.entity_only:
+        print(entity_only(a.tag, a.mode, Path(a.entity_words)).to_string(index=False))
         return
     out = Path("results/tta")
     dec = {r["utt_id"]: r for r in read_jsonl(Path("results/decodes/lahaja-m3-rnnt.jsonl.gz"))}
@@ -311,7 +359,7 @@ def main() -> None:
         sub = do_split(spk[spk.half == "A"].drop(columns="half"), seed=2027)
         spk = spk[spk.half == "A"].drop(columns="half").merge(sub[["speaker_id", "half"]], on="speaker_id")
     df, _ = load(a.tag, "lahaja")
-    ent_p = Path("results/tta/o5_entity_words.txt")
+    ent_p = Path(a.entity_words)
     if ent_p.exists():   # full gazetteer list (may be larger than the one the beam stage used)
         ents = set(ent_p.read_text(encoding="utf-8").split())
         df["nent"] = [sum(w in ents for w in t.split()) for t in df.text]
@@ -415,36 +463,17 @@ def main() -> None:
                         llm=bool(have_llm),
                         grids=GRIDS, start=START, systems=SYSTEMS, primary=PRIMARY, baseline=BASELINE)
     # entity error rate (proposal O5): numbers, dates and names, on the test half
-    ev = entity_vocab(Path("results/tta/o5_entity_words.txt"))
-    erows = []
     test_sel = utt_half == "B"
-    for key in (BASELINE, "lm_only", PRIMARY, f"{PRIMARY}_mbr", "no_llm_mbr"):
-        if key not in picks:
-            continue
-        tot: dict[tuple[str, str], int] = {}
-        for i in np.flatnonzero(test_sel):
-            u = tab.utts[i]
-            e = entity_errors(refs[u], tab.df.text[picks[key][i]], ev)
-            l1 = "worst5" if spk_l1[utt_spk[i]] in WORST5 else "other"
-            for gname in ("all", l1):
-                for k2, v in e.items():
-                    tot[(gname, k2)] = tot.get((gname, k2), 0) + v
-        for gname in ("all", "worst5", "other"):
-            n = sum(tot.get((gname, f"n_{c}"), 0) for c in ("number", "date", "name"))
-            w = sum(tot.get((gname, f"wrong_{c}"), 0) for c in ("number", "date", "name"))
-            row = {"system": key, "group": gname, "entity_tokens": n, "entity_wrong": w,
-                   "entity_error_rate": round(100 * w / max(n, 1), 2)}
-            for c in ("number", "date", "name"):
-                row[f"n_{c}"] = tot.get((gname, f"n_{c}"), 0)
-                row[f"err_rate_{c}"] = round(100 * tot.get((gname, f"wrong_{c}"), 0) / max(row[f"n_{c}"], 1), 2)
-            erows.append(row)
-    ent = pd.DataFrame(erows)
+    texts = {key: [tab.df.text[picks[key][i]] for i in np.flatnonzero(test_sel)]
+             for key in (BASELINE, "lm_only", PRIMARY, f"{PRIMARY}_mbr", "no_llm_mbr") if key in picks}
+    ent = entity_table([tab.utts[i] for i in np.flatnonzero(test_sel)], texts, refs,
+                       [spk_l1[utt_spk[i]] for i in np.flatnonzero(test_sel)], Path(a.entity_words))
     ent.to_csv(out / f"o5_{a.tag}_{a.mode}_entity.csv", index=False)
     data.write_meta(out / f"o5_{a.tag}_{a.mode}_entity.csv", step="o5_rerank_entity", tag=a.tag, mode=a.mode,
-                    names=str(Path("results/tta/o5_entity_words.txt")))
+                    names=a.entity_words)
     print(ent.to_string(index=False))
     for ds in (["fleurs"] if a.fleurs else []):
-        print(apply_native(a.tag, a.mode, ds).to_string(index=False))
+        print(apply_native(a.tag, a.mode, ds, Path(a.entity_words)).to_string(index=False))
     show = res[(res.group.isin(["all", "native", "worst1", "worst5", "non_native"]))]
     print(show.to_string(index=False))
     print(pd.DataFrame(gap).to_string(index=False))

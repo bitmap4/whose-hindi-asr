@@ -1,0 +1,8 @@
+{
+  "git_sha": "273ae5d2c92d0a1634c71879cbb0d7523920c0a2",
+  "date_utc": "2026-12-03T20:07:43+00:00",
+  "step": "o5_entwords",
+  "gazetteer": "results/tta/gazetteer_v2.tsv.gz",
+  "common_top": 3000,
+  "n": 10631
+}

@@ -100,3 +100,21 @@ utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM
    Assamese WER by +0.09. The rule fixed here: MBR is adopted only if it lowers A2 all-speaker WER by at
    least 0.1 points. It does not, so the primary system for the test is `full`. Everything else is
    unchanged.
+6. 2026-12-04, after the half-B test of `o5v1`. Access to IndicVoices was granted, so the native Hindi
+   check the proposal named is added: IndicVoices Hindi valid split (5,530 utterances, `text` reference,
+   empty references dropped), decoded by the same pipeline (`--dataset indicvoices`) and reranked with
+   the weights already tuned on A (`results/tta/o5_o5v1_test_weights.csv`, read from file; nothing is
+   tuned on it). CI: speaker bootstrap of the WER difference. FLEURS stays as a second native check.
+   The FLEURS check now recounts gazetteer words with the same list as LAHAJA (before, it used the list
+   of the beam stage); its WER did not change.
+7. 2026-12-04, after the half-B test of `o5v1`, before any score of `o5v2`. The person category was
+   obtained from the QLever SPARQL endpoint over the same Wikidata statements (11,057 people with a
+   Hindi label; `results/tta/gazetteer_v2.tsv.gz`, nine categories; 10,631 entity words in
+   `results/tta/o5_entity_words_v2.txt`). Two uses:
+   (a) the entity error rate of the `o5v1` test hypotheses is recomputed with the nine-category name
+       list (no decoding or reranking change; `results/tta/o5_o5v1_test_entity_o5_entity_words_v2.csv`);
+   (b) `o5v2`: the same system with the nine-category gazetteer in both the beam stage's entity bonus
+       (this also ends deviation 2) and the gazetteer-word feature. Same generators, features, grids,
+       tuning and dev rule (A1 tunes, A2 checks), then one test on B. Because half B was already seen
+       through `o5v1`, `o5v1` stays the primary O5 result and `o5v2` is reported next to it as the
+       complete entity-biasing variant.
