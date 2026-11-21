@@ -235,14 +235,69 @@ def groups(spk: pd.DataFrame) -> dict[str, list[str]]:
     return g
 
 
+NATIVE_NAME = {"fleurs": "fleurs_hi_test", "indicvoices": "indicvoices_hi_valid"}
+
+
+def apply_native(tag: str, mode: str, ds: str) -> pd.DataFrame:
+    """Native Hindi check: the weights tuned on A (A1 in dev mode), read from
+    results/tta/o5_<tag>_<mode>_weights.csv, applied unchanged to FLEURS Hindi test or IndicVoices Hindi
+    valid. The gazetteer-word count is recomputed with the same word list as on LAHAJA. CI: bootstrap
+    of the WER difference over speakers (IndicVoices) or utterances (FLEURS has no speaker ids)."""
+    wt = pd.read_csv(Path("results/tta") / f"o5_{tag}_{mode}_weights.csv")
+    wt = wt[wt.tuned_on == "A"]
+    df, g = load(tag, ds)
+    ent_p = Path("results/tta/o5_entity_words.txt")
+    ents = set(ent_p.read_text(encoding="utf-8").split())
+    df["nent"] = [sum(w in ents for w in t.split()) for t in df.text]
+    refs = {u: r["ref"] for u, r in g.items()}
+    tab = Table(df, refs, sorted({f for fs in SYSTEMS.values() for f in fs}))
+    src = tab.df.src.to_numpy()
+    counts = np.diff(np.r_[tab.start, len(tab.df)])
+    base = np.array([st + next(i for i in range(n) if "greedy_rnnt_m3" in src[st + i].split("|"))
+                     for st, n in zip(tab.start, counts, strict=True)])
+    unit = np.array([g[u].get("speaker_id", u) for u in tab.utts])
+    n_ref = np.array([tab.n_ref[u] for u in tab.utts])
+    nw = pd.Series(n_ref).groupby(unit).sum()
+    berr = pd.Series(tab.err[base]).groupby(unit).sum()
+    picks = {BASELINE: base}
+    for r in wt.itertuples():
+        fs = SYSTEMS[r.system.removesuffix("_mbr")]
+        w = {f: float(getattr(r, f)) for f in fs}
+        mbr = r.system.endswith("_mbr")
+        picks[r.system] = tab.pick_mbr(w, float(r.mbr_temp)) if mbr else tab.pick(w)
+    rows = []
+    for key, p in picks.items():
+        err = pd.Series(tab.err[p]).groupby(unit).sum()
+        e, b, n = err[nw.index].to_numpy(), berr[nw.index].to_numpy(), nw.to_numpy()
+        lo, hi, pv = bootstrap(e, b, n) if key != BASELINE else (0.0, 0.0, 1.0)
+        wer, bwer = 100 * e.sum() / n.sum(), 100 * b.sum() / n.sum()
+        rows.append({"system": key, "dataset": NATIVE_NAME[ds], "utts": len(tab.utts), "units": len(nw),
+                     "unit": "speaker" if "speaker_id" in g[tab.utts[0]] else "utterance",
+                     "words": int(n.sum()), "wer": round(wer, 2), "base_wer": round(bwer, 2),
+                     "rel": round(100 * (wer - bwer) / bwer, 1), "ci_lo": round(lo, 2), "ci_hi": round(hi, 2),
+                     "p_signflip": round(pv, 4)})
+    out = pd.DataFrame(rows)
+    p = Path("results/tta") / f"o5_{tag}_{mode}_{ds}.csv"
+    out.to_csv(p, index=False)
+    data.write_meta(p, step="o5_native_check", tag=tag, mode=mode, dataset=NATIVE_NAME[ds],
+                    weights=f"results/tta/o5_{tag}_{mode}_weights.csv, tuned on " + ("A1" if mode == "dev" else "A"),
+                    names=str(ent_p))
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True)
     ap.add_argument("--fleurs", action="store_true", help="also apply the A weights to FLEURS Hindi test")
+    ap.add_argument("--native-only", choices=["fleurs", "indicvoices"],
+                    help="only apply the saved A weights of --mode to this native Hindi set (LAHAJA not read)")
     ap.add_argument("--mode", choices=["dev", "test"], default="dev",
                     help="dev: half A only, split again into A1 (as A) and A2 (as B); half B is not read. "
                          "test: the one evaluation on half B")
     a = ap.parse_args()
+    if a.native_only:
+        print(apply_native(a.tag, a.mode, a.native_only).to_string(index=False))
+        return
     out = Path("results/tta")
     dec = {r["utt_id"]: r for r in read_jsonl(Path("results/decodes/lahaja-m3-rnnt.jsonl.gz"))}
     refs = {u: r["ref_text"] for u, r in dec.items()}
@@ -295,7 +350,6 @@ def main() -> None:
     # MBR on top of the primary system's weights (or no_llm before the Sarvam-1 scores exist); the
     # temperature is chosen on the training half
     base = PRIMARY if PRIMARY in w_A else "no_llm"
-    mbr_A = None
     if base in w_A:
         chosen = {}
         for train in ("A", "B"):
@@ -309,8 +363,6 @@ def main() -> None:
             weights.append({"system": f"{base}_mbr", "tuned_on": train, "train_errors": best[0],
                             "mbr_temp": best[1], **wt})
             chosen[train] = tab.pick_mbr(wt, best[1])
-            if train == "A":
-                mbr_A = (f"{base}_mbr", wt, best[1])
         picks[f"{base}_mbr"] = np.where(utt_half == "B", chosen["A"], -1)
         picks[f"{base}_mbr@xfit"] = np.where(utt_half == "B", chosen["A"], chosen["B"])
     # cross-fitted systems: test rows from both directions; main systems use B rows only
@@ -391,28 +443,8 @@ def main() -> None:
     data.write_meta(out / f"o5_{a.tag}_{a.mode}_entity.csv", step="o5_rerank_entity", tag=a.tag, mode=a.mode,
                     names=str(Path("results/tta/o5_entity_words.txt")))
     print(ent.to_string(index=False))
-    if a.fleurs:
-        fdf, fg = load(a.tag, "fleurs")
-        frefs = {u: r["ref"] for u, r in fg.items()}
-        ftab = Table(fdf, frefs, feats_all)
-        fsrc = ftab.df.src.to_numpy()
-        fcounts = np.diff(np.r_[ftab.start, len(ftab.df)])
-        fbase = np.array([st + next(i for i in range(n) if "greedy_rnnt_m3" in fsrc[st + i].split("|"))
-                          for st, n in zip(ftab.start, fcounts, strict=True)])
-        nref = sum(ftab.n_ref.values())
-        frows = [{"system": BASELINE, "dataset": "fleurs_hi_test", "utts": len(ftab.utts), "words": nref,
-                  "wer": round(100 * ftab.err[fbase].sum() / nref, 2)}]
-        for name, w in w_A.items():
-            frows.append({"system": name, "dataset": "fleurs_hi_test", "utts": len(ftab.utts), "words": nref,
-                          "wer": round(100 * ftab.err[ftab.pick(w)].sum() / nref, 2)})
-        if mbr_A is not None:
-            frows.append({"system": mbr_A[0], "dataset": "fleurs_hi_test", "utts": len(ftab.utts), "words": nref,
-                          "wer": round(100 * ftab.err[ftab.pick_mbr(mbr_A[1], mbr_A[2])].sum() / nref, 2)})
-        fl = pd.DataFrame(frows)
-        fl.to_csv(out / f"o5_{a.tag}_{a.mode}_fleurs.csv", index=False)
-        data.write_meta(out / f"o5_{a.tag}_{a.mode}_fleurs.csv", step="o5_rerank_fleurs", tag=a.tag,
-                        mode=a.mode, weights="tuned on " + ("A1" if a.mode == "dev" else "A"))
-        print(fl.to_string(index=False))
+    for ds in (["fleurs"] if a.fleurs else []):
+        print(apply_native(a.tag, a.mode, ds).to_string(index=False))
     show = res[(res.group.isin(["all", "native", "worst1", "worst5", "non_native"]))]
     print(show.to_string(index=False))
     print(pd.DataFrame(gap).to_string(index=False))

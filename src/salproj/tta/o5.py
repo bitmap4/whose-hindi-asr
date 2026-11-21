@@ -36,6 +36,7 @@ ENT_BONUS = 2.0          # natural-log bonus per gazetteer word in the entity ge
 COMMON_TOP = 3000        # gazetteer words among the most frequent LM words get no bonus
 LM_DIR = Path.home() / "sal-project/outputs/lm/hiwiki"
 FLEURS_DIR = Path.home() / "sal-project/data/fleurs/hi_in"
+IV_FILE = "valid-00000-of-00001.parquet"   # IndicVoices Hindi valid split (ai4bharat/IndicVoices, hindi/)
 
 
 # ---------------------------------------------------------------------------
@@ -50,9 +51,26 @@ def fleurs_items() -> list[tuple[str, str, Path]]:
     return sorted(out)
 
 
+_IV: dict = {}
+
+
+def iv_items(parquet_dir: str) -> dict[str, tuple[str, str, int]]:
+    """IndicVoices Hindi valid: utt_id -> (reference `text` after normalize_min, speaker_id, row).
+    Rows with an empty reference are dropped (no words to score)."""
+    if parquet_dir not in _IV:
+        import pyarrow.parquet as pq
+
+        t = pq.read_table(Path(parquet_dir) / IV_FILE, columns=["text", "speaker_id"]).to_pandas()
+        _IV[parquet_dir] = {f"iv_valid_{i:05d}": (data.normalize_min(r.text), r.speaker_id, i)
+                            for i, r in enumerate(t.itertuples()) if data.normalize_min(r.text)}
+    return _IV[parquet_dir]
+
+
 def shard_ids(a) -> list[str]:
     if a.dataset == "fleurs":
         ids = [u for u, _, _ in fleurs_items()]
+    elif a.dataset == "indicvoices":
+        ids = sorted(iv_items(a.parquet_dir))
     else:
         ids = sorted(data.load_meta(a.parquet_dir).utt_id)
     ids = ids[a.shard::a.nshards]
@@ -70,6 +88,26 @@ def load_audio(a, ids: list[str]) -> dict[str, np.ndarray]:
             if sr != data.SAMPLE_RATE:
                 raise RuntimeError(f"{u}: sample rate {sr}")
             out[u] = wav if wav.ndim == 1 else wav.mean(1)
+        return out
+    if a.dataset == "indicvoices":
+        import io
+
+        import pyarrow.parquet as pq
+        import soundfile as sf
+
+        want = {iv_items(a.parquet_dir)[u][2]: u for u in ids}
+        out, row = {}, 0
+        pf = pq.ParquetFile(Path(a.parquet_dir) / IV_FILE)
+        for batch in pf.iter_batches(columns=["audio_filepath"], batch_size=64):
+            for x in batch.column(0).to_pylist():
+                if row in want:
+                    wav, sr = sf.read(io.BytesIO(x["bytes"]), dtype="float32")
+                    if sr != data.SAMPLE_RATE:
+                        raise RuntimeError(f"{want[row]}: sample rate {sr}")
+                    out[want[row]] = wav if wav.ndim == 1 else wav.mean(1)
+                row += 1
+        if len(out) != len(ids):
+            raise RuntimeError(f"indicvoices: {len(ids) - len(out)} utterances without audio")
         return out
     return dict(data.iter_audio(a.parquet_dir, set(ids)))
 
@@ -108,7 +146,12 @@ def cmd_encode(a) -> None:
         if M.vocab(nets[n]) != voc:
             raise RuntimeError(f"{n}: Hindi vocabulary differs from M3")
     arrays, greedy = {}, {}
-    refs = {u: r for u, r, _ in fleurs_items()} if a.dataset == "fleurs" else {}
+    refs, spk = {}, {}
+    if a.dataset == "fleurs":
+        refs = {u: r for u, r, _ in fleurs_items()}
+    elif a.dataset == "indicvoices":
+        iv = iv_items(a.parquet_dir)
+        refs, spk = {u: v[0] for u, v in iv.items()}, {u: v[1] for u, v in iv.items()}
     for u in ids:
         g, T = {}, {}
         for n, m in nets.items():
@@ -120,8 +163,10 @@ def cmd_encode(a) -> None:
             if m.has_rnnt:
                 g[f"rnnt_{n}"] = M.greedy_rnnt(m, enc, elen)
         greedy[u] = {"utt_id": u, "T": T, **g}
-        if u in refs:
-            greedy[u]["ref"] = refs[u]    # FLEURS references are public; LAHAJA ones stay in results/decodes
+        if u in refs:   # FLEURS and IndicVoices references are public; LAHAJA ones stay in results/decodes
+            greedy[u]["ref"] = refs[u]
+        if u in spk:
+            greedy[u]["speaker_id"] = spk[u]
     np.savez(scratch(a) / f"lp-{a.shard}.npz", **arrays)
     (scratch(a) / "vocab.json").write_text(json.dumps(voc, ensure_ascii=False), encoding="utf-8")
     p = out_dir(a) / f"greedy-{a.shard}.jsonl.gz"
@@ -296,7 +341,7 @@ def cmd_entwords(a) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["encode", "beam", "score", "entwords"])
-    ap.add_argument("--dataset", choices=["lahaja", "fleurs"], default="lahaja")
+    ap.add_argument("--dataset", choices=["lahaja", "fleurs", "indicvoices"], default="lahaja")
     ap.add_argument("--parquet-dir", default="")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--shard", type=int, default=0)

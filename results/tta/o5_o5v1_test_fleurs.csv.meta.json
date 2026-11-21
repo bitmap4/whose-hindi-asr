@@ -1,8 +1,10 @@
 {
-  "git_sha": "73ba4ef59dcaed778d64b66cc556b6270fd8c2cb",
-  "date_utc": "2026-12-03T16:46:03+00:00",
-  "step": "o5_rerank_fleurs",
+  "git_sha": "bae8549b5fa0c3b57b762a9038152eedc007691d-dirty",
+  "date_utc": "2026-12-03T20:05:35+00:00",
+  "step": "o5_native_check",
   "tag": "o5v1",
   "mode": "test",
-  "weights": "tuned on A"
+  "dataset": "fleurs_hi_test",
+  "weights": "results/tta/o5_o5v1_test_weights.csv, tuned on A",
+  "names": "results/tta/o5_entity_words.txt"
 }

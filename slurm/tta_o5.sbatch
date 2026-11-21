@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Lane tta, O5 (docs/tta_o5.md): one array task = one shard: encode (GPU), beam (CPU pool), score (GPU).
 # Usage (Ada, from ~/sal-project-tta):
-#   sbatch --array=0-<N-1>%4 slurm/tta_o5.sbatch <tag> <N> <lahaja|fleurs> [limit]
+#   sbatch --array=0-<N-1>%4 slurm/tta_o5.sbatch <tag> <N> <lahaja|fleurs|indicvoices> [limit]
+# IndicVoices (gated) is downloaded per node into scratch with the account's saved Hugging Face login
+# (HF_TOKEN_PATH points at the token file; the token is never printed or copied).
 # Log-prob arrays stay on node-local scratch and are deleted at the end; only text returns to outputs/.
 #SBATCH --account=irel
 #SBATCH --qos=normal
@@ -23,9 +25,19 @@ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 S=${SLURM_ARRAY_TASK_ID:-0}
 SCR=/ssd_scratch/$USER/tta
 mkdir -p "$SCR"
-( flock 9; rsync -a "$HOME/sal-project/data/lahaja/data/" "$SCR/lahaja/" ) 9>"$SCR/.stage.lock"
+PQ=$SCR/lahaja
+if [ "$DS" = indicvoices ]; then
+  PQ=$SCR/indicvoices/hindi
+  conda activate sal
+  ( flock 9; [ -f "$PQ/valid-00000-of-00001.parquet" ] || HF_HOME=$SCR/hf HF_TOKEN_PATH=$HOME/.cache/huggingface/token \
+      hf download ai4bharat/IndicVoices hindi/valid-00000-of-00001.parquet --repo-type dataset \
+      --local-dir "$SCR/indicvoices" > /dev/null ) 9>"$SCR/.iv.lock"
+  conda deactivate
+else
+  ( flock 9; rsync -a "$HOME/sal-project/data/lahaja/data/" "$SCR/lahaja/" ) 9>"$SCR/.stage.lock"
+fi
 O=(--tag "$TAG" --dataset "$DS" --shard "$S" --nshards "$N" --limit "$LIMIT" --scratch "$SCR/o5"
-   --parquet-dir "$SCR/lahaja" --gazetteer "${GAZ:-results/tta/gazetteer.tsv.gz}")
+   --parquet-dir "$PQ" --gazetteer "${GAZ:-results/tta/gazetteer.tsv.gz}")
 echo "host=$(hostname) sha=$SALPROJ_GIT_SHA tag=$TAG dataset=$DS shard=$S/$N limit=$LIMIT"
 conda activate nemo
 OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK python -m salproj.tta.o5 encode "${O[@]}"
