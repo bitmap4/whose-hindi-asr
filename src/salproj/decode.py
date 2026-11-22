@@ -427,7 +427,7 @@ def cmd_lock(args) -> None:
                      "created_utc": meta["date_utc"]})
     pd.DataFrame(rows).to_csv(args.out, index=False)
     print(f"wrote {args.out} ({len(rows)} files) at "
-          f"{datetime.datetime.now(datetime.UTC).isoformat(timespec='seconds')}")
+          f"{datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}")
 
 
 def _jiwer_version() -> str:

@@ -195,7 +195,7 @@ def write_meta(out_path: str | Path, **fields) -> Path:
     import json
 
     meta = {"git_sha": git_sha(),
-            "date_utc": datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"),
+            "date_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             **fields}
     p = Path(str(out_path) + ".meta.json")
     p.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
