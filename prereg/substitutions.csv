@@ -1,0 +1,248 @@
+# generated_by=scripts/phonology/derive_predictions.py git_sha=c71be0ec21a8de48cf84ed4f2c5bc5cc4548dc33 date=2026-10-19
+# phoible=https://github.com/phoible/dev tag=v2.0 commit=862bec9af5db42e3c9ceedeaa378bf4c6fa0ec8b sha256=cc19b7a15b7614f6c10d359cb62fbbf8692da46aef53feb1de09a561e336b618
+# rule: graded = mean lack over inventories (lack per inventory = mean of core-only and all-segment scores); status = lack if graded > 0.5, have if < 0.5, tie if = 0.5; seed: none (deterministic)
+l1_code,contrast,target,predicted_hyp_phones
+asm,CORONAL_NE,t̪,ʈ
+asm,CORONAL_NE,ʈ,t̪
+asm,CORONAL_NE,d̪,ɖ
+asm,CORONAL_NE,ɖ,d̪
+asm,CORONAL_NE,t̪ʰ,ʈʰ
+asm,CORONAL_NE,ʈʰ,t̪ʰ
+asm,CORONAL_NE,d̪ʱ,ɖʱ
+asm,CORONAL_NE,ɖʱ,d̪ʱ
+asm,CORONAL_NE,tʃ,s
+asm,CORONAL_NE,tʃʰ,s
+asm,CORONAL_NE,dʒ,z
+asm,CORONAL_NE,dʒʱ,z
+asm,SIB_SH,ʃ,s
+asm,SIB_SH,ʂ,s
+asm,FLAP,ɽ,r ɖ
+asm,FLAP,ɽʱ,r ɖ ɖʱ ɽ
+asm,VLEN,ɪ,iː
+asm,VLEN,iː,ɪ
+asm,VLEN,ʊ,uː
+asm,VLEN,uː,ʊ
+asm,VLEN,ɪ̃,ĩː
+asm,VLEN,ĩː,ɪ̃
+asm,VLEN,ʊ̃,ũː
+asm,VLEN,ũː,ʊ̃
+asm,DENT_RETRO,t̪,ʈ
+asm,DENT_RETRO,ʈ,t̪
+asm,DENT_RETRO,d̪,ɖ
+asm,DENT_RETRO,ɖ,d̪
+asm,DENT_RETRO,t̪ʰ,ʈʰ
+asm,DENT_RETRO,ʈʰ,t̪ʰ
+asm,DENT_RETRO,d̪ʱ,ɖʱ
+asm,DENT_RETRO,ɖʱ,d̪ʱ
+asm,AFFRIC,tʃ,s
+asm,AFFRIC,tʃʰ,s
+asm,AFFRIC,dʒ,z
+asm,AFFRIC,dʒʱ,z
+asm,F,f,p pʰ
+ben,VLEN,ɪ,iː
+ben,VLEN,iː,ɪ
+ben,VLEN,ʊ,uː
+ben,VLEN,uː,ʊ
+ben,VLEN,ɪ̃,ĩː
+ben,VLEN,ĩː,ɪ̃
+ben,VLEN,ʊ̃,ũː
+ben,VLEN,ũː,ʊ̃
+ben,Z,z,dʒ
+ben,F,f,p pʰ
+ben,SIB_S,s,ʃ
+brx,CORONAL_NE,t̪,ʈ
+brx,CORONAL_NE,ʈ,t̪
+brx,CORONAL_NE,d̪,ɖ
+brx,CORONAL_NE,ɖ,d̪
+brx,CORONAL_NE,t̪ʰ,ʈʰ
+brx,CORONAL_NE,ʈʰ,t̪ʰ
+brx,CORONAL_NE,d̪ʱ,ɖʱ
+brx,CORONAL_NE,ɖʱ,d̪ʱ
+brx,CORONAL_NE,tʃ,s
+brx,CORONAL_NE,tʃʰ,s
+brx,CORONAL_NE,dʒ,z
+brx,CORONAL_NE,dʒʱ,z
+brx,BREATHY,bʱ,b
+brx,BREATHY,d̪ʱ,d̪
+brx,BREATHY,ɖʱ,ɖ
+brx,BREATHY,dʒʱ,dʒ
+brx,BREATHY,ɡʱ,ɡ
+brx,SIB_SH,ʃ,s
+brx,SIB_SH,ʂ,s
+brx,FLAP,ɽ,r ɖ
+brx,FLAP,ɽʱ,r ɖ ɖʱ ɽ
+brx,VLEN,ɪ,iː
+brx,VLEN,iː,ɪ
+brx,VLEN,ʊ,uː
+brx,VLEN,uː,ʊ
+brx,VLEN,ɪ̃,ĩː
+brx,VLEN,ĩː,ɪ̃
+brx,VLEN,ʊ̃,ũː
+brx,VLEN,ũː,ʊ̃
+brx,DENT_RETRO,t̪,ʈ
+brx,DENT_RETRO,ʈ,t̪
+brx,DENT_RETRO,d̪,ɖ
+brx,DENT_RETRO,ɖ,d̪
+brx,DENT_RETRO,t̪ʰ,ʈʰ
+brx,DENT_RETRO,ʈʰ,t̪ʰ
+brx,DENT_RETRO,d̪ʱ,ɖʱ
+brx,DENT_RETRO,ɖʱ,d̪ʱ
+brx,AFFRIC,tʃ,s
+brx,AFFRIC,tʃʰ,s
+brx,AFFRIC,dʒ,z
+brx,AFFRIC,dʒʱ,z
+brx,F,f,p pʰ
+brx,NASAL_LEX,ãː,aː
+brx,NASAL_LEX,ẽː,eː
+brx,NASAL_LEX,ĩː,iː
+brx,NASAL_LEX,õː,oː
+brx,NASAL_LEX,ũː,uː
+brx,NASAL_LEX,ɔ̃ː,ɔː
+brx,NASAL_LEX,ə̃,ə
+brx,NASAL_LEX,ɛ̃ː,ɛː
+brx,NASAL_LEX,ɪ̃,ɪ
+brx,NASAL_LEX,ʊ̃,ʊ
+dgo,BREATHY,bʱ,b p
+dgo,BREATHY,d̪ʱ,d̪ t̪
+dgo,BREATHY,ɖʱ,ɖ ʈ
+dgo,BREATHY,dʒʱ,dʒ tʃ
+dgo,BREATHY,ɡʱ,k ɡ
+dgo,Z,z,dʒ
+dgo,F,f,p pʰ
+guj,VLEN,ɪ,iː
+guj,VLEN,iː,ɪ
+guj,VLEN,ʊ,uː
+guj,VLEN,uː,ʊ
+guj,VLEN,ɪ̃,ĩː
+guj,VLEN,ĩː,ɪ̃
+guj,VLEN,ʊ̃,ũː
+guj,VLEN,ũː,ʊ̃
+guj,Z,z,dʒ
+kan,FLAP,ɽ,r ɖ
+kan,FLAP,ɽʱ,r ɖ ɖʱ ɽ
+kan,NASAL_LEX,ãː,aː
+kan,NASAL_LEX,ẽː,eː
+kan,NASAL_LEX,ĩː,iː
+kan,NASAL_LEX,õː,oː
+kan,NASAL_LEX,ũː,uː
+kan,NASAL_LEX,ɔ̃ː,ɔː
+kan,NASAL_LEX,ə̃,ə
+kan,NASAL_LEX,ɛ̃ː,ɛː
+kan,NASAL_LEX,ɪ̃,ɪ
+kan,NASAL_LEX,ʊ̃,ʊ
+kas,BREATHY,bʱ,b
+kas,BREATHY,d̪ʱ,d̪
+kas,BREATHY,ɖʱ,ɖ
+kas,BREATHY,dʒʱ,dʒ
+kas,BREATHY,ɡʱ,ɡ
+kas,FLAP,ɽ,r ɖ
+kas,FLAP,ɽʱ,r ɖ ɖʱ ɽ
+kas,F,f,p pʰ
+gom,FLAP,ɽ,r ɖ
+gom,FLAP,ɽʱ,r ɖ ɖʱ ɽ
+gom,F,f,p pʰ
+mai,VLEN,ɪ,iː
+mai,VLEN,iː,ɪ
+mai,VLEN,ʊ,uː
+mai,VLEN,uː,ʊ
+mai,VLEN,ɪ̃,ĩː
+mai,VLEN,ĩː,ɪ̃
+mai,VLEN,ʊ̃,ũː
+mai,VLEN,ũː,ʊ̃
+mai,Z,z,dʒ
+mai,F,f,p pʰ
+mal,Z,z,dʒ
+mal,NASAL_LEX,ãː,aː
+mal,NASAL_LEX,ẽː,eː
+mal,NASAL_LEX,ĩː,iː
+mal,NASAL_LEX,õː,oː
+mal,NASAL_LEX,ũː,uː
+mal,NASAL_LEX,ɔ̃ː,ɔː
+mal,NASAL_LEX,ə̃,ə
+mal,NASAL_LEX,ɛ̃ː,ɛː
+mal,NASAL_LEX,ɪ̃,ɪ
+mal,NASAL_LEX,ʊ̃,ʊ
+mar,FLAP,ɽ,r ɖ
+mar,FLAP,ɽʱ,r ɖ ɖʱ ɽ
+mar,VLEN,ɪ,iː
+mar,VLEN,iː,ɪ
+mar,VLEN,ʊ,uː
+mar,VLEN,uː,ʊ
+mar,VLEN,ɪ̃,ĩː
+mar,VLEN,ĩː,ɪ̃
+mar,VLEN,ʊ̃,ũː
+mar,VLEN,ũː,ʊ̃
+mar,NASAL_LEX,ãː,aː
+mar,NASAL_LEX,ẽː,eː
+mar,NASAL_LEX,ĩː,iː
+mar,NASAL_LEX,õː,oː
+mar,NASAL_LEX,ũː,uː
+mar,NASAL_LEX,ɔ̃ː,ɔː
+mar,NASAL_LEX,ə̃,ə
+mar,NASAL_LEX,ɛ̃ː,ɛː
+mar,NASAL_LEX,ɪ̃,ɪ
+mar,NASAL_LEX,ʊ̃,ʊ
+npi,SIB_SH,ʃ,s
+npi,SIB_SH,ʂ,s
+npi,VLEN,ɪ,iː
+npi,VLEN,iː,ɪ
+npi,VLEN,ʊ,uː
+npi,VLEN,uː,ʊ
+npi,VLEN,ɪ̃,ĩː
+npi,VLEN,ĩː,ɪ̃
+npi,VLEN,ʊ̃,ũː
+npi,VLEN,ũː,ʊ̃
+npi,Z,z,dʒ
+npi,F,f,p pʰ
+ory,SIB_SH,ʃ,s
+ory,SIB_SH,ʂ,s
+ory,VLEN,ɪ,iː
+ory,VLEN,iː,ɪ
+ory,VLEN,ʊ,uː
+ory,VLEN,uː,ʊ
+ory,VLEN,ɪ̃,ĩː
+ory,VLEN,ĩː,ɪ̃
+ory,VLEN,ʊ̃,ũː
+ory,VLEN,ũː,ʊ̃
+ory,Z,z,dʒ
+ory,F,f,p pʰ
+pan,BREATHY,bʱ,b p
+pan,BREATHY,d̪ʱ,d̪ t̪
+pan,BREATHY,ɖʱ,ɖ ʈ
+pan,BREATHY,dʒʱ,dʒ tʃ
+pan,BREATHY,ɡʱ,k ɡ
+tam,BREATHY,bʱ,b
+tam,BREATHY,d̪ʱ,d̪
+tam,BREATHY,ɖʱ,ɖ
+tam,BREATHY,dʒʱ,dʒ
+tam,BREATHY,ɡʱ,ɡ
+tam,SIB_SH,ʃ,s tʃ
+tam,SIB_SH,ʂ,s tʃ
+tam,Z,z,dʒ
+tam,F,f,p pʰ
+tam,NASAL_LEX,ãː,aː
+tam,NASAL_LEX,ẽː,eː
+tam,NASAL_LEX,ĩː,iː
+tam,NASAL_LEX,õː,oː
+tam,NASAL_LEX,ũː,uː
+tam,NASAL_LEX,ɔ̃ː,ɔː
+tam,NASAL_LEX,ə̃,ə
+tam,NASAL_LEX,ɛ̃ː,ɛː
+tam,NASAL_LEX,ɪ̃,ɪ
+tam,NASAL_LEX,ʊ̃,ʊ
+tam,ASP,pʰ,p
+tam,ASP,t̪ʰ,t̪
+tam,ASP,ʈʰ,ʈ
+tam,ASP,tʃʰ,tʃ
+tam,ASP,kʰ,k
+tel,Z,z,dʒ
+tel,NASAL_LEX,ãː,aː
+tel,NASAL_LEX,ẽː,eː
+tel,NASAL_LEX,ĩː,iː
+tel,NASAL_LEX,õː,oː
+tel,NASAL_LEX,ũː,uː
+tel,NASAL_LEX,ɔ̃ː,ɔː
+tel,NASAL_LEX,ə̃,ə
+tel,NASAL_LEX,ɛ̃ː,ɛː
+tel,NASAL_LEX,ɪ̃,ɪ
+tel,NASAL_LEX,ʊ̃,ʊ

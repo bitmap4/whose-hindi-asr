@@ -1,0 +1,8 @@
+{
+  "git_sha": "ecfed0783ddea7197966b0155ef8016c59d89ede",
+  "date_utc": "2026-11-21T22:29:54+00:00",
+  "script": "python -m salproj.merger_score score",
+  "tag": "mms_a05_b10_o15",
+  "normalisation": "salproj.data.normalize_min",
+  "n_utts": 6152
+}

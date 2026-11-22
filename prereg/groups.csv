@@ -1,0 +1,19 @@
+# generated_by=scripts/phonology/derive_predictions.py git_sha=c71be0ec21a8de48cf84ed4f2c5bc5cc4548dc33 date=2026-10-19
+# phoible=https://github.com/phoible/dev tag=v2.0 commit=862bec9af5db42e3c9ceedeaa378bf4c6fa0ec8b sha256=cc19b7a15b7614f6c10d359cb62fbbf8692da46aef53feb1de09a561e336b618
+# rule: graded = mean lack over inventories (lack per inventory = mean of core-only and all-segment scores); status = lack if graded > 0.5, have if < 0.5, tie if = 0.5; seed: none (deterministic)
+contrast,candidate,l1_lack,n_l1_lack,n_speakers_lack,l1_have,n_l1_have,n_speakers_have,l1_tie,n_l1_tie,n_speakers_tie,power,confirmatory,why_not
+CORONAL_NE,1,asm brx,2,12,ben dgo guj kan kas gom mai mal mar npi ory pan snd tam tel urd,16,110,,0,0,0.64,1,
+BREATHY,1,brx dgo kas pan tam,5,31,asm ben guj kan mai mar npi ory snd tel urd,11,73,gom mal,2,18,0.56,1,
+SIB_SH,1,asm brx npi ory tam,5,30,ben dgo guj kan kas mal mar pan snd tel urd,11,79,gom mai,2,13,0.495,0,power 0.49 < 0.5
+FLAP,1,asm brx kan kas gom mar,6,40,ben dgo mal npi ory pan snd tam tel urd,10,72,guj mai,2,10,0.285,0,power 0.28 < 0.5
+VLEN,1,asm ben brx guj mai mar npi ory,8,51,dgo kan kas mal pan snd tam tel urd,9,64,gom,1,7,0.92,1,
+SCHWA_FINAL,1,mal snd tam tel,4,33,asm ben dgo mar npi pan,6,40,brx guj kan kas gom mai ory urd,8,49,0.475,0,power 0.47 < 0.5
+DENT_RETRO,0,asm brx,2,12,ben dgo guj kan kas gom mai mal mar npi ory pan snd tam tel urd,16,110,,0,0,,0,not a candidate; power not computed
+AFFRIC,0,asm brx,2,12,ben dgo guj kan kas gom mai mal mar npi ory pan snd tam tel urd,16,110,,0,0,,0,not a candidate; power not computed
+Z,0,ben dgo guj mai mal npi ory tam tel,9,67,asm brx kas mar pan snd urd,7,40,kan gom,2,15,,0,not a candidate; power not computed
+F,0,asm ben brx dgo kas gom mai npi ory tam,10,66,kan mar pan snd tel urd,6,41,guj mal,2,15,,0,not a candidate; power not computed
+NASAL_LEX,0,brx kan mal mar tam tel,6,48,asm ben dgo guj kas npi ory pan urd,9,56,gom mai snd,3,18,,0,not a candidate; power not computed
+SIB_S,0,ben,1,10,asm brx dgo guj kan kas gom mai mal mar npi ory pan snd tam tel,16,109,urd,1,3,,0,not a candidate; < 2 L1s lack; power not computed
+ASP,0,tam,1,5,asm ben brx dgo guj kan kas mai mar npi ory pan snd tel urd,15,99,gom mal,2,18,,0,not a candidate; < 2 L1s lack; < 10 lacking speakers; power not computed
+VOICING,0,,0,0,asm ben brx dgo guj kan kas gom mai mal mar npi ory pan snd tam tel urd,18,122,,0,0,,0,not a candidate; < 2 L1s lack; < 10 lacking speakers; power not computed
+V_B,0,,0,0,asm ben brx dgo guj kan kas gom mal mar ory pan snd tam tel urd,16,111,mai npi,2,11,,0,not a candidate; < 2 L1s lack; < 10 lacking speakers; power not computed

@@ -1,0 +1,13 @@
+{
+  "git_sha": "ecfed0783ddea7197966b0155ef8016c59d89ede",
+  "date_utc": "2026-11-21T20:40:00+00:00",
+  "script": "python -m salproj.merger_detect detect",
+  "z_threshold": 2.0,
+  "min_frames": 20,
+  "contrasts": {
+    "CORONAL_NE": "dent_retro",
+    "SIB_SH": "sib",
+    "BREATHY": "breathy",
+    "VLEN": "vlen"
+  }
+}
