@@ -1,0 +1,10 @@
+{
+  "git_sha": "71e13c26ee1f256c8553cf17f9ea97a215933772-dirty",
+  "date_utc": "2026-12-03T20:54:40+00:00",
+  "step": "o5_native_check",
+  "tag": "o5v1",
+  "mode": "test",
+  "dataset": "indicvoices_hi_valid",
+  "weights": "results/tta/o5_o5v1_test_weights.csv, tuned on A",
+  "names": "results/tta/o5_entity_words.txt"
+}

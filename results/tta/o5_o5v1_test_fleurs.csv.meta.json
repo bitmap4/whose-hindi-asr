@@ -1,6 +1,6 @@
 {
-  "git_sha": "bae8549b5fa0c3b57b762a9038152eedc007691d-dirty",
-  "date_utc": "2026-12-03T20:05:35+00:00",
+  "git_sha": "71e13c26ee1f256c8553cf17f9ea97a215933772-dirty",
+  "date_utc": "2026-12-03T20:54:44+00:00",
   "step": "o5_native_check",
   "tag": "o5v1",
   "mode": "test",

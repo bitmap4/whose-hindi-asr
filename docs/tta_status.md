@@ -16,7 +16,7 @@ stated. No model parameter was changed anywhere (lead's constraint of 2026-12-03
 | O5 mitigation | done, target met | see below | `docs/tta_o5.md`, `results/tta/o5_o5v1_*` |
 | O5 with the study's L1 results (deviations 8, 9) | done, no gain | L1 confusion channel: weight 0 on A, no change; distance-adaptive weights (H2 distance): non-native +0.07 points on B (CI -0.01 to 0.16). L1-specific phone errors are about 1.3% of non-native phone errors | `results/tta/o5_o5v1_*_l1aware.csv`, `src/salproj/tta/l1chan.py` |
 | Entity error rate | done | 9.48% to 5.35% on half B | `results/tta/o5_o5v1_test_entity.csv` |
-| Native Hindi check | done with FLEURS | 11.51 to 10.61; IndicVoices needs a Hugging Face login (not available on Ada) | `results/tta/o5_o5v1_test_fleurs.csv` |
+| Native Hindi check | done | IndicVoices Hindi valid (5,530 utterances, 514 speakers): 17.63 to 15.60 (-11.5%, CI of the difference -2.35 to -1.74 points); FLEURS Hindi test: 11.51 to 10.61 | `results/tta/o5_o5v1_test_indicvoices.csv`, `results/tta/o5_o5v1_test_fleurs.csv` |
 | Transfer-rule augmentation | not run | needs training; the gate did not select it | |
 | O6 release | bundle built locally, not published | atlas, 100,127 tagged tokens, O5 system | `src/salproj/tta/release.py`, `outputs/tta/release/` |
 
@@ -32,7 +32,8 @@ Sarvam-1 and an entity-word count. Weights from half A. Baseline: M3 RNN-T greed
 | Worst-5 L1s (16 speakers) | 16.23 | 13.29 | -18.1% | [-4.45, -1.89] |
 | All (70 speakers) | 13.97 | 11.28 | -19.3% | [-3.26, -2.26] |
 | Native LAHAJA (5 speakers) | 11.92 | 10.76 | -9.8% | [-2.26, 0.10] |
-| FLEURS Hindi test (native) | 11.51 | 10.61 | -7.8% | |
+| FLEURS Hindi test (native) | 11.51 | 10.61 | -7.8% | [-1.53, -0.33] (utterances) |
+| IndicVoices Hindi valid (native, 514 speakers) | 17.63 | 15.60 | -11.5% | [-2.35, -1.74] |
 
 Cross-fitted over all 132 speakers: all 14.35 to 11.57 (-19.4%), Assamese 21.00 to 15.13 (-28.0%,
 sign-flip p = 0.031 over 6 speakers), best-to-worst L1 gap 11.38 to 8.44 points.

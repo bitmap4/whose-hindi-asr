@@ -349,6 +349,9 @@ def apply_native(tag: str, mode: str, ds: str, ent_p: Path) -> pd.DataFrame:
     wt = pd.read_csv(Path("results/tta") / f"o5_{tag}_{mode}_weights.csv")
     wt = wt[wt.tuned_on == "A"]
     df, g = load(tag, ds)
+    for f in DIST:   # native Hindi speakers: distance 0, so the distance terms vanish
+        df[f] = 0.0
+        df[CONTROL[f]] = 0.0
     ents = set(ent_p.read_text(encoding="utf-8").split())
     df["nent"] = [sum(w in ents for w in t.split()) for t in df.text]
     refs = {u: r["ref"] for u, r in g.items()}

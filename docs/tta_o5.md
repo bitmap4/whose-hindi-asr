@@ -106,7 +106,9 @@ utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM
    the weights already tuned on A (`results/tta/o5_o5v1_test_weights.csv`, read from file; nothing is
    tuned on it). CI: speaker bootstrap of the WER difference. FLEURS stays as a second native check.
    The FLEURS check now recounts gazetteer words with the same list as LAHAJA (before, it used the list
-   of the beam stage); its WER did not change.
+   of the beam stage); its WER did not change. Result (`results/tta/o5_o5v1_test_indicvoices.csv`):
+   `full` 17.63 to 15.60 (-11.5%; speaker bootstrap CI of the difference -2.35 to -1.74 points; 514
+   speakers, 88,337 words).
 7. 2026-12-04, after the half-B test of `o5v1`, before any score of `o5v2`. The person category was
    obtained from the QLever SPARQL endpoint over the same Wikidata statements (11,057 people with a
    Hindi label; `results/tta/gazetteer_v2.tsv.gz`, nine categories; 10,631 entity words in

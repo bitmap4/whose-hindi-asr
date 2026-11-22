@@ -9,4 +9,7 @@ no_m2,fleurs_hi_test,418,418,utterance,10314,10.35,11.51,-10.1,-1.8,-0.57,0.0
 no_entity,fleurs_hi_test,418,418,utterance,10314,10.61,11.51,-7.8,-1.53,-0.33,0.0023
 no_llm,fleurs_hi_test,418,418,utterance,10314,11.19,11.51,-2.8,-0.96,0.26,0.3382
 full,fleurs_hi_test,418,418,utterance,10314,10.61,11.51,-7.8,-1.53,-0.33,0.0023
+full_chan,fleurs_hi_test,418,418,utterance,10314,10.61,11.51,-7.8,-1.53,-0.33,0.0023
+full_chan_l1,fleurs_hi_test,418,418,utterance,10314,10.61,11.51,-7.8,-1.53,-0.33,0.0023
+full_dist,fleurs_hi_test,418,418,utterance,10314,10.97,11.51,-4.7,-1.2,0.05,0.092
 full_mbr,fleurs_hi_test,418,418,utterance,10314,10.61,11.51,-7.8,-1.53,-0.33,0.0023
