@@ -125,10 +125,20 @@ def _decode_mms(cfg, utts, device, batch_size):
 
 
 def load_nemo(cfg, device):
-    """Restore a LAHAJA NeMo checkpoint after checking its sha256; deterministic preprocessing."""
-    import hashlib
+    """Restore a LAHAJA NeMo checkpoint after checking its sha256; deterministic preprocessing.
 
-    from nemo.collections.asr.models import ASRModel
+    The checkpoints come from AI4Bharat's NeMo fork: a one-language "multilingual" tokenizer config and
+    a per-language joint output layer (`joint.joint_net.2.hi`). With one language this is the standard
+    hybrid model, so the config is rewritten to the upstream form and the layer is renamed; the state
+    dict must then load with strict=True.
+    """
+    import hashlib
+    import tarfile
+    import tempfile
+
+    import torch
+    from nemo.collections.asr.models import EncDecHybridRNNTCTCBPEModel
+    from omegaconf import OmegaConf, open_dict
 
     path = Path(cfg["path"])
     want = cfg["revision"].removeprefix("sha256:")
@@ -138,7 +148,27 @@ def load_nemo(cfg, device):
             h.update(chunk)
     if h.hexdigest() != want:
         raise RuntimeError(f"{path}: sha256 {h.hexdigest()} != {want}")
-    model = ASRModel.restore_from(str(path), map_location=device).eval()
+    with tempfile.TemporaryDirectory() as tmp:
+        with tarfile.open(path) as tf:
+            tf.extractall(tmp)
+        conf = OmegaConf.load(f"{tmp}/model_config.yaml")
+        tok = conf.tokenizer.langs.hi
+        local = lambda v: f"{tmp}/{v.removeprefix('nemo:')}"
+        with open_dict(conf):
+            conf.tokenizer = {"dir": None, "type": tok.type, "model_path": local(tok.model_path),
+                              "vocab_path": local(tok.vocab_path),
+                              "spe_tokenizer_vocab": local(tok.spe_tokenizer_vocab)}
+            for k in ("train_ds", "validation_ds", "test_ds"):
+                conf.pop(k, None)
+            conf.decoder.pop("multisoftmax", None)
+            conf.aux_ctc.decoder.pop("multisoftmax", None)
+            conf.joint.pop("multilingual", None)
+            conf.joint.pop("language_keys", None)
+        model = EncDecHybridRNNTCTCBPEModel(cfg=conf)
+        sd = torch.load(f"{tmp}/model_weights.ckpt", map_location="cpu")
+    sd = {k.replace("joint.joint_net.2.hi.", "joint.joint_net.2."): v for k, v in sd.items()}
+    model.load_state_dict(sd, strict=True)
+    model = model.to(device).eval()
     model.preprocessor.featurizer.dither = cfg["params"]["dither"]
     model.preprocessor.featurizer.pad_to = cfg["params"]["pad_to"]
     return model

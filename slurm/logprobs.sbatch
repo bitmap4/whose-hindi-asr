@@ -14,6 +14,7 @@
 #SBATCH --constraint=2080ti
 #SBATCH --output=logs/%x-%A_%a.out
 set -euo pipefail
+export PYTHONNOUSERSITE=1
 NSHARDS=$1; LIMIT=${2:-0}; shift $(( $# < 2 ? $# : 2 ))
 cd "$HOME/sal-project"
 source "$HOME/miniconda3/etc/profile.d/conda.sh"
