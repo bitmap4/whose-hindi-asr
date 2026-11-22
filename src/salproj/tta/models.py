@@ -2,7 +2,7 @@
 
 M1: Conformer-L trained on IndicVoices Hindi. M2: the multilingual model, IndicVoices in 22 languages,
 one 256-token block per language (Hindi is block 6). M3: all Hindi data (the paper's best model, our
-baseline). M4: Hindi Vistaar mix. M1, M3 and M4 share one Hindi SentencePiece model (checked by md5).
+baseline). M4: IndicVoices Hindi plus synthetic English-Hindi code-mixed speech. M1, M3 and M4 share one Hindi SentencePiece model (checked by md5).
 All four use 4x subsampling of 10 ms frames, so their CTC frames line up.
 
 No parameter is changed. The checkpoints are the shared read-only files in ~/sal-project/data.

@@ -39,7 +39,7 @@ A chooses the system and its weights. B tests it once.
 | Proposal mitigation | Decode-time version | Status |
 |---|---|---|
 | L1 exposure (20 h of L1 speech in fine-tuning) | Add the paper's multilingual model M2 (trained on IndicVoices in 22 languages, including the speakers' L1s) as a scorer next to M3. No training. | run |
-| Control: 20 h of extra Hindi | Add the paper's Hindi-only models M1 (IndicVoices Hindi) and M4 (Vistaar Hindi mix) instead | run |
+| Control: 20 h of extra Hindi | Add the paper's Hindi models M1 (IndicVoices Hindi, 65 h) and M4 (the same 65 h plus 65 h of synthetic English-Hindi code-mixed speech) instead | run |
 | Entity biasing | Word bonus for gazetteer words in the beam search and an entity-count feature in reranking | run |
 | Transfer-rule augmentation with TTS | Needs training. The gate did not select it (0 of 3 contrasts). | not run |
 
