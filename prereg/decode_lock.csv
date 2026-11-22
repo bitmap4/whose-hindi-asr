@@ -1,3 +1,5 @@
 file,sha256,model_id,revision,n_utts,created_utc
 results/decodes/whisper-large-v3.jsonl.gz,535c6e46fa0d2506393f82a6d1bb521dc695a14cbe75440955428cafa9a996ef,openai/whisper-large-v3,06f233fe06e710322aca913c1bc4249a0d71fce1,6152,2026-10-20T19:16:52+00:00
 results/decodes/mms-1b-all.jsonl.gz,ab74eaa96634924dec5683b38c2edcb15ec0d6894fc6afcffa5482008826be10,facebook/mms-1b-all,3d33597edbdaaba14a8e858e2c8caa76e3cec0cd,6152,2026-10-20T19:16:56+00:00
+results/decodes/lahaja-m3-ctc.jsonl.gz,7d1b87b0ebd73fdc3ec9499b217d404300ad41a34e2c8946a0a7ad16dad521ea,https://lahaja.objectstore.e2enetworks.net/m3.nemo,sha256:f9b9d4f03e2f4191749cd18d9f9c7a5e06cb057d660b928b180b85de54705c52,6152,2026-11-22T01:04:22+00:00
+results/decodes/lahaja-m3-rnnt.jsonl.gz,81a016a6e9f36d862f50768cc709ea98f4af64c17f54215cb4d7ed9901b2b93e,https://lahaja.objectstore.e2enetworks.net/m3.nemo,sha256:f9b9d4f03e2f4191749cd18d9f9c7a5e06cb057d660b928b180b85de54705c52,6152,2026-11-22T01:04:27+00:00
