@@ -35,6 +35,8 @@ GRIDS = {
     "noov": [-5, -3, -2, -1, -0.5, 0],
     "nent": [0, 0.5, 1, 2, 3],
     "llm": [0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 1.0],
+    "chan_pool": [0, 0.05, 0.1, 0.25, 0.5, 1.0],
+    "chan_l1": [0, 0.25, 0.5, 1.0, 2.0, 3.0],
 }
 START = {"ctc_m3": 1.0, "lm": 0.5, "nw": 1.0}
 LM_BASE = ["ctc_m3", "lm", "nw", "noov"]
@@ -49,7 +51,13 @@ SYSTEMS = {
     "no_entity": LM_BASE + ["rnnt_m3", "ctc_m1", "ctc_m2", "ctc_m4", "rnnt_m1", "rnnt_m4", "llm"],
     "no_llm": LM_BASE + ["rnnt_m3", "ctc_m1", "ctc_m2", "ctc_m4", "rnnt_m1", "rnnt_m4", "nent"],
     "full": LM_BASE + ["rnnt_m3", "ctc_m1", "ctc_m2", "ctc_m4", "rnnt_m1", "rnnt_m4", "nent", "llm"],
+    # deviation 8: phonological channel from the confusion matrices, without and with the speaker's L1
+    "full_chan": LM_BASE + ["rnnt_m3", "ctc_m1", "ctc_m2", "ctc_m4", "rnnt_m1", "rnnt_m4", "nent", "llm",
+                            "chan_pool"],
+    "full_chan_l1": LM_BASE + ["rnnt_m3", "ctc_m1", "ctc_m2", "ctc_m4", "rnnt_m1", "rnnt_m4", "nent", "llm",
+                               "chan_pool", "chan_l1"],
 }
+CHAN = ("chan_pool", "chan_l1", "chan_wrong")
 PRIMARY = "full"
 MBR_TEMPS = (0.25, 0.5, 1.0, 2.0, 4.0)
 BASELINE = "greedy_rnnt_m3"
@@ -60,8 +68,9 @@ def read_jsonl(p: Path) -> list[dict]:
         return [json.loads(line) for line in f]
 
 
-def load(tag: str, dataset: str, root: Path = Path("outputs/tta/o5")) -> tuple[pd.DataFrame, dict]:
-    """One row per (utterance, hypothesis) with all features; and the greedy records by utterance."""
+def load(tag: str, dataset: str, root: Path = Path("outputs/tta/o5"), chan: str = "") -> tuple[pd.DataFrame, dict]:
+    """One row per (utterance, hypothesis) with all features; and the greedy records by utterance.
+    chan: dev or test, the L1 channel features of that mode (salproj.tta.l1chan), if present."""
     d = root / tag / dataset
     greedy, rows = {}, []
     for p in sorted(d.glob("nbest-*.jsonl.gz")):
@@ -71,6 +80,8 @@ def load(tag: str, dataset: str, root: Path = Path("outputs/tta/o5")) -> tuple[p
         ft = {r["utt_id"]: r for r in read_jsonl(d / f"feats-{s}.jsonl.gz")}
         llm_p = d / f"llm-{s}.jsonl.gz"
         llm = {r["utt_id"]: r for r in read_jsonl(llm_p)} if llm_p.exists() else {}
+        ch_p = d / f"chan-{chan}-{s}.jsonl.gz"
+        ch = {r["utt_id"]: r for r in read_jsonl(ch_p)} if chan and ch_p.exists() else {}
         for r in read_jsonl(p):
             u = r["utt_id"]
             f = ft[u]
@@ -80,6 +91,8 @@ def load(tag: str, dataset: str, root: Path = Path("outputs/tta/o5")) -> tuple[p
                 for key in ("ctc_m1", "ctc_m2", "ctc_m3", "ctc_m4", "rnnt_m1", "rnnt_m3", "rnnt_m4"):
                     row[key] = f[key][k]
                 row["llm"] = llm[u]["llm"][k] if u in llm else np.nan
+                for key in CHAN:
+                    row[key] = ch[u][key][k] if u in ch else np.nan
                 rows.append(row)
     return pd.DataFrame(rows), greedy
 
@@ -358,7 +371,7 @@ def main() -> None:
 
         sub = do_split(spk[spk.half == "A"].drop(columns="half"), seed=2027)
         spk = spk[spk.half == "A"].drop(columns="half").merge(sub[["speaker_id", "half"]], on="speaker_id")
-    df, _ = load(a.tag, "lahaja")
+    df, _ = load(a.tag, "lahaja", chan=a.mode)
     ent_p = Path(a.entity_words)
     if ent_p.exists():   # full gazetteer list (may be larger than the one the beam stage used)
         ents = set(ent_p.read_text(encoding="utf-8").split())
@@ -366,7 +379,8 @@ def main() -> None:
     keep_spk = set(spk.speaker_id)
     df = df[df.utt_id.map(lambda u: dec[u]["speaker_id"] in keep_spk)]
     have_llm = df.llm.notna().all()
-    feats_all = sorted({f for fs in SYSTEMS.values() for f in fs})
+    have_chan = df.chan_l1.notna().all()
+    feats_all = sorted({f for fs in SYSTEMS.values() for f in fs} | set(CHAN))
     tab = Table(df, refs, feats_all)
     utt_spk = np.array([dec[u]["speaker_id"] for u in tab.utts])
     spk_l1 = dict(zip(spk.speaker_id, spk.l1_iso, strict=True))
@@ -384,17 +398,22 @@ def main() -> None:
     picks = {BASELINE: np.array(base_rows)}
     weights, w_A = [], {}
     for name, fs in SYSTEMS.items():
-        if "llm" in fs and not have_llm:
+        if ("llm" in fs and not have_llm) or ("chan_pool" in fs and not have_chan):
             continue
-        chosen = {}
+        chosen, wrong = {}, {}
         for train in ("A", "B"):
             w, c = tune(tab, fs, utt_half == train)
             weights.append({"system": name, "tuned_on": train, "train_errors": c, **w})
             chosen[train] = tab.pick(w)
+            if "chan_l1" in w:   # control: the same weights with another L1's channel
+                wrong[train] = tab.pick({("chan_wrong" if f == "chan_l1" else f): v for f, v in w.items()})
             if train == "A":
                 w_A[name] = w
         picks[name] = np.where(utt_half == "B", chosen["A"], -1)                   # main test: A weights on B
         picks[f"{name}@xfit"] = np.where(utt_half == "B", chosen["A"], chosen["B"])  # each half by the other
+        if wrong:
+            picks[f"{name}_wrongl1"] = np.where(utt_half == "B", wrong["A"], -1)
+            picks[f"{name}_wrongl1@xfit"] = np.where(utt_half == "B", wrong["A"], wrong["B"])
     # MBR on top of the primary system's weights (or no_llm before the Sarvam-1 scores exist); the
     # temperature is chosen on the training half
     base = PRIMARY if PRIMARY in w_A else "no_llm"

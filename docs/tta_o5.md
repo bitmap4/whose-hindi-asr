@@ -118,3 +118,26 @@ utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM
        tuning and dev rule (A1 tunes, A2 checks), then one test on B. Because half B was already seen
        through `o5v1`, `o5v1` stays the primary O5 result and `o5v2` is reported next to it as the
        complete entity-biasing variant.
+8. 2026-12-04, before any score of the systems below (dev or test). An L1-aware component that uses the
+   study's own results, because `o5v1` treats every speaker the same. Basis: the per-L1 phone
+   confusion matrices of plan step 2 (registered primary pass, M3 CTC errors) replicate across speakers:
+   the correlation of per-L1 confusion lifts (L1 rate over pooled rate, 60 substitution types with at
+   least 30 errors) between half-A and half-B speakers of the same L1 is 0.149, against 0.059 when L1
+   labels are shuffled across speakers (p = 0.024, 500 shuffles). The replicated cells match known
+   transfer: Bengali ə to oː, Assamese n and ɳ, Odia ʃ to s, Tamil and Kashmiri dʒ to z. This check and
+   an n-best oracle (best candidate per utterance: 5.82% WER for non-native speakers on B, against
+   11.30% chosen by `full`) used half-B baseline errors and candidate lists, not any system's choices.
+   Component (`salproj.tta.l1chan`): a phonological channel P(M3 output phone | reference phone, L1)
+   from the confusion counts of training speakers only (A in test mode, A1 in dev mode; a training
+   speaker's own features use counts without that speaker), the L1 channel shrunk toward the pooled
+   one (K = 100 phones). Features for each candidate: `chan_pool`, log P(M3 greedy CTC output |
+   candidate) under the pooled channel, and `chan_l1`, the same under the speaker's L1 channel minus
+   `chan_pool`. The speaker's L1 is taken from the LAHAJA metadata (a user who states their first
+   language). Systems: `full_chan` (`full` + `chan_pool`, L1-blind) and `full_chan_l1` (+ `chan_l1`),
+   tuned as before; control `full_chan_l1_wrongl1`: the A weights of `full_chan_l1` with each speaker
+   scored under another L1's channel (random, seed 0).
+   Test of the L1 information: `full_chan_l1` against `full_chan` on non-native B speakers (speaker
+   bootstrap CI and sign-flip test of the WER difference); secondary: worst-5, Assamese, native, and
+   `full_chan_l1` against the wrong-L1 control. The L1 channel counts as helping only if the
+   non-native CI lies below 0 and the wrong-L1 control is worse than `full_chan_l1`. Dev mode runs
+   first (A1 tunes, A2 checks); K and the grids are fixed here and not changed after the dev result.
