@@ -37,6 +37,9 @@ GRIDS = {
     "llm": [0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 1.0],
     "chan_pool": [0, 0.05, 0.1, 0.25, 0.5, 1.0],
     "chan_l1": [0, 0.25, 0.5, 1.0, 2.0, 3.0],
+    "lm_d": [-0.3, -0.15, 0, 0.15, 0.3, 0.5, 0.8],
+    "llm_d": [-0.3, -0.15, 0, 0.15, 0.3, 0.5, 0.8],
+    "m2_d": [-0.5, -0.25, 0, 0.25, 0.5, 1.0],
 }
 START = {"ctc_m3": 1.0, "lm": 0.5, "nw": 1.0}
 LM_BASE = ["ctc_m3", "lm", "nw", "noov"]
@@ -56,8 +59,30 @@ SYSTEMS = {
                             "chan_pool"],
     "full_chan_l1": LM_BASE + ["rnnt_m3", "ctc_m1", "ctc_m2", "ctc_m4", "rnnt_m1", "rnnt_m4", "nent", "llm",
                                "chan_pool", "chan_l1"],
+    # deviation 9: LM, Sarvam-1 and M2 weights that grow with the L1's phonological distance from Hindi
+    "full_dist": LM_BASE + ["rnnt_m3", "ctc_m1", "ctc_m2", "ctc_m4", "rnnt_m1", "rnnt_m4", "nent", "llm",
+                            "lm_d", "llm_d", "m2_d"],
 }
 CHAN = ("chan_pool", "chan_l1", "chan_wrong")
+DIST = {"lm_d": "lm", "llm_d": "llm", "m2_d": "ctc_m2"}
+CONTROL = {"chan_l1": "chan_wrong", "lm_d": "lm_dw", "llm_d": "llm_dw", "m2_d": "m2_dw"}   # another L1's value
+DIST_COL = "d_contrast_graded_candidates"   # the registered primary distance of H2
+
+
+def l1_distance(l1s: list[str], seed: int = 0) -> tuple[dict[str, float], dict[str, float]]:
+    """Per L1: H2's primary phonological distance from Hindi, scaled to [0, 1] by the largest value,
+    Hindi set to 0 (the reference); and the control, the distances permuted among the non-native L1s
+    with no L1 keeping its own value (seed 0)."""
+    t = pd.read_csv("results/analysis/h2_l1_table.csv").set_index("l1")[DIST_COL]
+    d = {x: (0.0 if x == "hin" else float(t[x]) / float(t.max())) for x in l1s}
+    nn = sorted(x for x in l1s if x != "hin")
+    rng = np.random.default_rng(seed)
+    while True:
+        perm = rng.permutation(nn)
+        if all(a != b for a, b in zip(nn, perm, strict=True)):
+            break
+    dw = {**{a: d[b] for a, b in zip(nn, perm, strict=True)}, "hin": 0.0}
+    return d, dw
 PRIMARY = "full"
 MBR_TEMPS = (0.25, 0.5, 1.0, 2.0, 4.0)
 BASELINE = "greedy_rnnt_m3"
@@ -377,10 +402,17 @@ def main() -> None:
         ents = set(ent_p.read_text(encoding="utf-8").split())
         df["nent"] = [sum(w in ents for w in t.split()) for t in df.text]
     keep_spk = set(spk.speaker_id)
-    df = df[df.utt_id.map(lambda u: dec[u]["speaker_id"] in keep_spk)]
+    df = df[df.utt_id.map(lambda u: dec[u]["speaker_id"] in keep_spk)].copy()
+    d_of, dw_of = l1_distance(sorted(spk.l1_iso.unique()))
+    l1_by_spk = dict(zip(spk.speaker_id, spk.l1_iso, strict=True))
+    du = df.utt_id.map(lambda u: d_of[l1_by_spk[dec[u]["speaker_id"]]])
+    dwu = df.utt_id.map(lambda u: dw_of[l1_by_spk[dec[u]["speaker_id"]]])
+    for f, base_f in DIST.items():
+        df[f] = df[base_f] * du
+        df[CONTROL[f]] = df[base_f] * dwu
     have_llm = df.llm.notna().all()
     have_chan = df.chan_l1.notna().all()
-    feats_all = sorted({f for fs in SYSTEMS.values() for f in fs} | set(CHAN))
+    feats_all = sorted({f for fs in SYSTEMS.values() for f in fs} | set(CHAN) | set(CONTROL.values()))
     tab = Table(df, refs, feats_all)
     utt_spk = np.array([dec[u]["speaker_id"] for u in tab.utts])
     spk_l1 = dict(zip(spk.speaker_id, spk.l1_iso, strict=True))
@@ -405,8 +437,8 @@ def main() -> None:
             w, c = tune(tab, fs, utt_half == train)
             weights.append({"system": name, "tuned_on": train, "train_errors": c, **w})
             chosen[train] = tab.pick(w)
-            if "chan_l1" in w:   # control: the same weights with another L1's channel
-                wrong[train] = tab.pick({("chan_wrong" if f == "chan_l1" else f): v for f, v in w.items()})
+            if any(f in CONTROL for f in w):   # control: the same weights with another L1's values
+                wrong[train] = tab.pick({CONTROL.get(f, f): v for f, v in w.items()})
             if train == "A":
                 w_A[name] = w
         picks[name] = np.where(utt_half == "B", chosen["A"], -1)                   # main test: A weights on B

@@ -141,3 +141,19 @@ utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM
    `full_chan_l1` against the wrong-L1 control. The L1 channel counts as helping only if the
    non-native CI lies below 0 and the wrong-L1 control is worse than `full_chan_l1`. Dev mode runs
    first (A1 tunes, A2 checks); K and the grids are fixed here and not changed after the dev result.
+   Dev result of deviation 8 (A1 tunes, A2 checks; written before its test): non-native A2 WER 11.68
+   for `full_chan_l1`, 11.67 for `full_chan` and `full`, 11.71 for the wrong-L1 control. Ceiling check
+   on the confusion counts: of the B non-native speakers' phone substitutions, 8.2% are in excess of
+   the pooled rate in the cells A speakers of the same L1 show as typical (rate above 1.5 times pooled),
+   and 6.8% in the cells of a random other L1, so about 1.3% of phone errors are L1-specific.
+9. 2026-12-04, before any score of `full_dist`. A second L1-aware component, from H2 instead of the
+   confusion cells: the L1's phonological distance from Hindi (H2's registered primary measure,
+   `d_contrast_graded_candidates` in `results/analysis/h2_l1_table.csv`, computed from PHOIBLE
+   inventories without ASR data), scaled to [0, 1] by its largest value, Hindi set to 0. The weights of
+   the 4-gram LM, Sarvam-1 and M2 become w + w_d x d (features `lm_d`, `llm_d`, `m2_d` = feature x d),
+   so the weighting can shift toward context and toward the multilingual model as the L1 gets further
+   from Hindi. Native speakers (d = 0) are decoded exactly as by `full`. System `full_dist` = `full` +
+   the three terms, tuned as before. Control `full_dist_wrongl1`: the A weights of `full_dist` with the
+   distances permuted among non-native L1s (no L1 keeps its own; seed 0). Same test and rule as in
+   deviation 8, with `full` as the L1-blind reference: helps only if the non-native CI of the
+   difference to `full` lies below 0 and the control is worse than `full_dist`. Grids fixed here.
