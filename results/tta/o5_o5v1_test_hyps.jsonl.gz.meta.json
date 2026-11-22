@@ -1,6 +1,6 @@
 {
-  "git_sha": "73ba4ef59dcaed778d64b66cc556b6270fd8c2cb",
-  "date_utc": "2026-12-03T16:46:00+00:00",
+  "git_sha": "3401a53af794e2b89eb212fc3a83fdd0ad022f6f-dirty",
+  "date_utc": "2026-12-03T20:47:24+00:00",
   "step": "o5_rerank",
   "tag": "o5v1",
   "mode": "test",
@@ -113,6 +113,48 @@
       0.5,
       0.7,
       1.0
+    ],
+    "chan_pool": [
+      0,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "chan_l1": [
+      0,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "lm_d": [
+      -0.3,
+      -0.15,
+      0,
+      0.15,
+      0.3,
+      0.5,
+      0.8
+    ],
+    "llm_d": [
+      -0.3,
+      -0.15,
+      0,
+      0.15,
+      0.3,
+      0.5,
+      0.8
+    ],
+    "m2_d": [
+      -0.5,
+      -0.25,
+      0,
+      0.25,
+      0.5,
+      1.0
     ]
   },
   "start": {
@@ -217,6 +259,54 @@
       "rnnt_m4",
       "nent",
       "llm"
+    ],
+    "full_chan": [
+      "ctc_m3",
+      "lm",
+      "nw",
+      "noov",
+      "rnnt_m3",
+      "ctc_m1",
+      "ctc_m2",
+      "ctc_m4",
+      "rnnt_m1",
+      "rnnt_m4",
+      "nent",
+      "llm",
+      "chan_pool"
+    ],
+    "full_chan_l1": [
+      "ctc_m3",
+      "lm",
+      "nw",
+      "noov",
+      "rnnt_m3",
+      "ctc_m1",
+      "ctc_m2",
+      "ctc_m4",
+      "rnnt_m1",
+      "rnnt_m4",
+      "nent",
+      "llm",
+      "chan_pool",
+      "chan_l1"
+    ],
+    "full_dist": [
+      "ctc_m3",
+      "lm",
+      "nw",
+      "noov",
+      "rnnt_m3",
+      "ctc_m1",
+      "ctc_m2",
+      "ctc_m4",
+      "rnnt_m1",
+      "rnnt_m4",
+      "nent",
+      "llm",
+      "lm_d",
+      "llm_d",
+      "m2_d"
     ]
   },
   "primary": "full",

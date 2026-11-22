@@ -14,6 +14,7 @@ stated. No model parameter was changed anywhere (lead's constraint of 2026-12-03
 | H3 gender agreement (exploratory) | done earlier | counterpart rate about 2x for L1s without grammatical gender | `results/analysis/h3/` |
 | Plan step 8: prosody | done | no rhythm metric relates to split and merge errors (Spearman abs rho at most 0.14, all CIs include 0); Dravidian-L1 speakers speak 0.39 vowels/s slower; natives have the most splits and merges | `results/tta/prosody_*.csv` |
 | O5 mitigation | done, target met | see below | `docs/tta_o5.md`, `results/tta/o5_o5v1_*` |
+| O5 with the study's L1 results (deviations 8, 9) | done, no gain | L1 confusion channel: weight 0 on A, no change; distance-adaptive weights (H2 distance): non-native +0.07 points on B (CI -0.01 to 0.16). L1-specific phone errors are about 1.3% of non-native phone errors | `results/tta/o5_o5v1_*_l1aware.csv`, `src/salproj/tta/l1chan.py` |
 | Entity error rate | done | 9.48% to 5.35% on half B | `results/tta/o5_o5v1_test_entity.csv` |
 | Native Hindi check | done with FLEURS | 11.51 to 10.61; IndicVoices needs a Hugging Face login (not available on Ada) | `results/tta/o5_o5v1_test_fleurs.csv` |
 | Transfer-rule augmentation | not run | needs training; the gate did not select it | |

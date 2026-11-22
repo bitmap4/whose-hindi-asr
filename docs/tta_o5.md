@@ -157,3 +157,9 @@ utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM
    distances permuted among non-native L1s (no L1 keeps its own; seed 0). Same test and rule as in
    deviation 8, with `full` as the L1-blind reference: helps only if the non-native CI of the
    difference to `full` lies below 0 and the control is worse than `full_dist`. Grids fixed here.
+   Results of deviations 8 and 9 (`results/tta/o5_o5v1_{dev,test}_l1aware.csv`). Dev: `full_dist`
+   against `full`, non-native A2 +0.19 points (CI 0.06 to 0.32). Its tuned base weights differ from
+   those of `full`, so native speakers change too (d = 0 removes only the distance terms). Test (B):
+   tuning on A gave `chan_pool` and `chan_l1` weight 0, so `full_chan` and `full_chan_l1` equal `full`;
+   `full_dist` against `full`: non-native +0.07 (CI -0.01 to 0.16), Assamese -0.44 (3 speakers), native
+   -0.19 (5 speakers). Neither component meets its rule: the speaker's L1 did not improve decoding.

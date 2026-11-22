@@ -7,6 +7,16 @@ extra_hindi_m1m4,B,l1:snd,l1:asm,9.67
 extra_hindi_m1m4@xfit,all,l1:snd,l1:asm,9.38
 full,B,l1:pan,l1:kas,8.5
 full@xfit,all,l1:snd,l1:asm,8.44
+full_chan,B,l1:pan,l1:kas,8.5
+full_chan@xfit,all,l1:snd,l1:asm,8.44
+full_chan_l1,B,l1:pan,l1:kas,8.5
+full_chan_l1@xfit,all,l1:snd,l1:asm,8.44
+full_chan_l1_wrongl1,B,l1:pan,l1:kas,8.5
+full_chan_l1_wrongl1@xfit,all,l1:snd,l1:asm,8.44
+full_dist,B,l1:pan,l1:kas,8.36
+full_dist@xfit,all,l1:snd,l1:asm,8.09
+full_dist_wrongl1,B,l1:pan,l1:kas,8.28
+full_dist_wrongl1@xfit,all,l1:snd,l1:asm,8.2
 full_mbr,B,l1:pan,l1:kas,8.5
 full_mbr@xfit,all,l1:snd,l1:asm,8.33
 greedy_rnnt_m3,B,l1:pan,l1:asm,13.13

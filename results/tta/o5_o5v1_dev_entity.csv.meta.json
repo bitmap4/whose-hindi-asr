@@ -1,6 +1,6 @@
 {
-  "git_sha": "7721bd791d1fee2b386fde095ffa5814b750706e",
-  "date_utc": "2026-12-03T16:45:05+00:00",
+  "git_sha": "3401a53af794e2b89eb212fc3a83fdd0ad022f6f-dirty",
+  "date_utc": "2026-12-03T20:46:17+00:00",
   "step": "o5_rerank_entity",
   "tag": "o5v1",
   "mode": "dev",

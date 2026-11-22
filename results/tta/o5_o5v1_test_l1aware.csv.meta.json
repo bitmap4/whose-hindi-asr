@@ -1,0 +1,30 @@
+{
+  "git_sha": "3401a53af794e2b89eb212fc3a83fdd0ad022f6f-dirty",
+  "date_utc": "2026-12-03T20:47:24+00:00",
+  "step": "o5_l1aware",
+  "tag": "o5v1",
+  "mode": "test",
+  "pairs": [
+    [
+      "full_chan",
+      "full"
+    ],
+    [
+      "full_chan_l1",
+      "full_chan"
+    ],
+    [
+      "full_chan_l1_wrongl1",
+      "full_chan_l1"
+    ],
+    [
+      "full_dist",
+      "full"
+    ],
+    [
+      "full_dist_wrongl1",
+      "full_dist"
+    ]
+  ],
+  "test": "B (A2 in dev mode)"
+}

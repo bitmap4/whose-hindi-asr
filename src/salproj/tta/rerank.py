@@ -274,6 +274,29 @@ def groups(spk: pd.DataFrame) -> dict[str, list[str]]:
 
 
 NATIVE_NAME = {"fleurs": "fleurs_hi_test", "indicvoices": "indicvoices_hi_valid"}
+PAIRS = [("full_chan", "full"), ("full_chan_l1", "full_chan"), ("full_chan_l1_wrongl1", "full_chan_l1"),
+         ("full_dist", "full"), ("full_dist_wrongl1", "full_dist")]
+
+
+def paired(spk_rows: pd.DataFrame, spk: pd.DataFrame, test: str = "B") -> pd.DataFrame:
+    """WER difference of system a against system b (deviations 8 and 9), per speaker group, with the
+    speaker bootstrap CI and sign-flip test."""
+    G = groups(spk)
+    rows = []
+    for a, b in PAIRS:
+        x = spk_rows[(spk_rows.system == a) & (spk_rows.test == test)].set_index("speaker_id")
+        y = spk_rows[(spk_rows.system == b) & (spk_rows.test == test)].set_index("speaker_id")
+        if x.empty or y.empty:
+            continue
+        for gname in ("all", "non_native", "native", "worst5", "worst1"):
+            m = [s for s in G[gname] if s in x.index]
+            e, f, n = x.errors[m].to_numpy(), y.errors[m].to_numpy(), x.words[m].to_numpy()
+            lo, hi, pv = bootstrap(e, f, n)
+            rows.append({"system": a, "against": b, "group": gname, "speakers": len(m),
+                         "wer": round(100 * e.sum() / n.sum(), 2), "wer_against": round(100 * f.sum() / n.sum(), 2),
+                         "delta": round(100 * (e.sum() - f.sum()) / n.sum(), 2), "ci_lo": round(lo, 2),
+                         "ci_hi": round(hi, 2), "p_signflip": round(pv, 4)})
+    return pd.DataFrame(rows)
 
 
 def entity_table(utts: list[str], texts: dict[str, list[str]], refs: dict[str, str], l1s: list[str],
@@ -494,6 +517,11 @@ def main() -> None:
     res = pd.DataFrame(rows)
     res.to_csv(out / f"o5_{a.tag}_{a.mode}_wer.csv", index=False)
     pd.DataFrame(spk_rows).to_csv(out / f"o5_{a.tag}_{a.mode}_speakers.csv", index=False)
+    pr = paired(pd.DataFrame(spk_rows), spk)
+    pr.to_csv(out / f"o5_{a.tag}_{a.mode}_l1aware.csv", index=False)
+    data.write_meta(out / f"o5_{a.tag}_{a.mode}_l1aware.csv", step="o5_l1aware", tag=a.tag, mode=a.mode,
+                    pairs=PAIRS, test="B (A2 in dev mode)")
+    print(pr.to_string(index=False))
     pd.DataFrame(weights).to_csv(out / f"o5_{a.tag}_{a.mode}_weights.csv", index=False)
     # best-to-worst gap over non-native L1s
     gap = []
