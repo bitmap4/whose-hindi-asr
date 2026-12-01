@@ -1,0 +1,6 @@
+group,words,baseline_wer,primary_wer,oracle_wer,mean_candidates
+all,50350,13.97,11.28,5.72,30.6
+native,2064,11.92,10.76,3.34,28.1
+non_native,48286,14.06,11.3,5.82,30.8
+worst1,1816,23.4,15.58,9.86,33.1
+worst5,13637,16.23,13.29,7.82,32.3

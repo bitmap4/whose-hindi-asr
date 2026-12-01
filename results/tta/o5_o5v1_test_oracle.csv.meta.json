@@ -1,0 +1,9 @@
+{
+  "git_sha": "a702896f770c7083663b2c42c6bbe2dce35495ba",
+  "date_utc": "2026-12-03T21:31:54+00:00",
+  "step": "o5_oracle",
+  "tag": "o5v1",
+  "half": "B",
+  "primary": "full",
+  "baseline": "greedy_rnnt_m3"
+}
