@@ -159,6 +159,13 @@ utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM
    distances permuted among non-native L1s (no L1 keeps its own; seed 0). Same test and rule as in
    deviation 8, with `full` as the L1-blind reference: helps only if the non-native CI of the
    difference to `full` lies below 0 and the control is worse than `full_dist`. Grids fixed here.
+   Correction (2026-12-04, after the test): the replication check above counted, for each substitution
+   type, the speakers with that error instead of the errors. The committed script
+   (`python -m salproj.tta.l1specific`, `results/tta/l1_confusion_replication*.csv`) counts errors: 75
+   types with at least 30 errors, correlation 0.175 against 0.088 with shuffled L1 labels (p = 0.004).
+   The most replicated cells: Assamese ʈ to t̪ and ə to ɔ, Telugu ʊ to ə, Tamil k to kʰ, Odia ʃ to s. The
+   ceiling is unchanged (`results/tta/l1_specific_ceiling.csv`: 8.19% against 6.84%, 1.35% L1-specific).
+   Nothing in the design of deviations 8 and 9 depended on this check.
    Results of deviations 8 and 9 (`results/tta/o5_o5v1_{dev,test}_l1aware.csv`). Dev: `full_dist`
    against `full`, non-native A2 +0.19 points (CI 0.06 to 0.32). Its tuned base weights differ from
    those of `full`, so native speakers change too (d = 0 removes only the distance terms). Test (B):
