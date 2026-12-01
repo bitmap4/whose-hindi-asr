@@ -1,0 +1,8 @@
+{
+  "git_sha": "a3405139d820f97f299887d9b0dbd3bd3a1e9b00",
+  "date_utc": "2026-12-03T21:32:38+00:00",
+  "step": "o5_rerank_entity",
+  "tag": "o5v2",
+  "mode": "dev",
+  "names": "results/tta/o5_entity_words_v2.txt"
+}

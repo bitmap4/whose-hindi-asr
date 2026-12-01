@@ -120,6 +120,12 @@ utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM
        tuning and dev rule (A1 tunes, A2 checks), then one test on B. Because half B was already seen
        through `o5v1`, `o5v1` stays the primary O5 result and `o5v2` is reported next to it as the
        complete entity-biasing variant.
+   Result (`results/tta/o5_o5v2_*`). Dev (A2): `full` 11.60 against 11.57 for `o5v1`. Test (B): all
+   11.29 (`o5v1` 11.28), Assamese 15.53 (15.58), worst-5 13.28 (13.29), native 10.61 (10.76); FLEURS
+   10.60 (10.61); cross-fitted all 11.56 (11.57). Entity error rate on B with the nine-category list:
+   7.30% against 7.62% for `o5v1` and 11.80% for the baseline; names 19.16% against 20.90% and 26.85%.
+   Person names change WER by at most 0.15 points in any group and lower the name error rate by 1.7
+   points.
 8. 2026-12-04, before any score of the systems below (dev or test). An L1-aware component that uses the
    study's own results, because `o5v1` treats every speaker the same. Basis: the per-L1 phone
    confusion matrices of plan step 2 (registered primary pass, M3 CTC errors) replicate across speakers:

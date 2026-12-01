@@ -1,0 +1,10 @@
+{
+  "git_sha": "a3405139d820f97f299887d9b0dbd3bd3a1e9b00",
+  "date_utc": "2026-12-03T21:33:30+00:00",
+  "step": "o5_native_check",
+  "tag": "o5v2",
+  "mode": "test",
+  "dataset": "fleurs_hi_test",
+  "weights": "results/tta/o5_o5v2_test_weights.csv, tuned on A",
+  "names": "results/tta/o5_entity_words_v2.txt"
+}
