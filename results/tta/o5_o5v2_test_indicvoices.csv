@@ -1,0 +1,13 @@
+system,dataset,utts,units,unit,words,wer,base_wer,rel,ci_lo,ci_hi,p_signflip
+greedy_rnnt_m3,indicvoices_hi_valid,5530,514,speaker,88337,17.63,17.63,0.0,0.0,0.0,1.0
+lm_only,indicvoices_hi_valid,5530,514,speaker,88337,17.34,17.63,-1.6,-0.49,-0.1,0.0034
+lm_rnnt,indicvoices_hi_valid,5530,514,speaker,88337,17.26,17.63,-2.1,-0.56,-0.18,0.0
+exposure_m2,indicvoices_hi_valid,5530,514,speaker,88337,15.71,17.63,-10.9,-2.26,-1.61,0.0
+extra_hindi_m1m4,indicvoices_hi_valid,5530,514,speaker,88337,16.44,17.63,-6.7,-1.47,-0.93,0.0
+all_models,indicvoices_hi_valid,5530,514,speaker,88337,15.75,17.63,-10.6,-2.18,-1.59,0.0
+no_m2,indicvoices_hi_valid,5530,514,speaker,88337,16.23,17.63,-7.9,-1.69,-1.13,0.0
+no_entity,indicvoices_hi_valid,5530,514,speaker,88337,15.6,17.63,-11.5,-2.35,-1.74,0.0
+no_llm,indicvoices_hi_valid,5530,514,speaker,88337,15.75,17.63,-10.7,-2.19,-1.59,0.0
+full,indicvoices_hi_valid,5530,514,speaker,88337,15.6,17.63,-11.5,-2.35,-1.73,0.0
+full_dist,indicvoices_hi_valid,5530,514,speaker,88337,15.6,17.63,-11.5,-2.35,-1.73,0.0
+full_mbr,indicvoices_hi_valid,5530,514,speaker,88337,15.6,17.63,-11.5,-2.35,-1.73,0.0

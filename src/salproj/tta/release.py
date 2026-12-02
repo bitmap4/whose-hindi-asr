@@ -39,7 +39,8 @@ Abhyudit Singh and Archit Choudhary, IIIT Hyderabad.
 - `o5_system/`: the decode-time mitigation (no model parameter changed): `config.json` (generators,
   features, reranker weights chosen on half A, MBR temperature if used), `gazetteer.tsv.gz` (Wikidata
   Hindi labels, CC0), `entity_words.txt`, and `hyps.jsonl.gz` (baseline and O5 hypotheses for every
-  LAHAJA utterance).
+  LAHAJA utterance), and the half-B results (`results_*.csv`: WER by group, native Hindi checks on
+  IndicVoices and FLEURS, entity error rate).
 - `code.txt`: the git commit of the code that produced every file.
 
 ## Sources and licences
@@ -92,7 +93,11 @@ def main() -> None:
     (OUT / "o5_system/config.json").write_text(json.dumps(cfg, indent=1, ensure_ascii=False), encoding="utf-8")
     for src, dst in (("results/tta/gazetteer.tsv.gz", "gazetteer.tsv.gz"),
                      ("results/tta/o5_entity_words.txt", "entity_words.txt"),
-                     (f"results/tta/o5_{a.o5_tag}_test_hyps.jsonl.gz", "hyps.jsonl.gz")):
+                     (f"results/tta/o5_{a.o5_tag}_test_hyps.jsonl.gz", "hyps.jsonl.gz"),
+                     (f"results/tta/o5_{a.o5_tag}_test_wer.csv", "results_wer.csv"),
+                     (f"results/tta/o5_{a.o5_tag}_test_indicvoices.csv", "results_native_indicvoices.csv"),
+                     (f"results/tta/o5_{a.o5_tag}_test_fleurs.csv", "results_native_fleurs.csv"),
+                     (f"results/tta/o5_{a.o5_tag}_test_entity_o5_entity_words_v2.csv", "results_entity.csv")):
         if Path(src).exists():
             shutil.copy(src, OUT / "o5_system" / dst)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()

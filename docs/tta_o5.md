@@ -122,7 +122,7 @@ utterances with an 8-word sequence that occurs in the LM text, for the n-gram LM
        complete entity-biasing variant.
    Result (`results/tta/o5_o5v2_*`). Dev (A2): `full` 11.60 against 11.57 for `o5v1`. Test (B): all
    11.29 (`o5v1` 11.28), Assamese 15.53 (15.58), worst-5 13.28 (13.29), native 10.61 (10.76); FLEURS
-   10.60 (10.61); cross-fitted all 11.56 (11.57). Entity error rate on B with the nine-category list:
+   10.60 (10.61); IndicVoices 15.60 (15.60); cross-fitted all 11.56 (11.57). Entity error rate on B with the nine-category list:
    7.30% against 7.62% for `o5v1` and 11.80% for the baseline; names 19.16% against 20.90% and 26.85%.
    Person names change WER by at most 0.15 points in any group and lower the name error rate by 1.7
    points.
