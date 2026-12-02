@@ -18,7 +18,9 @@ stated. No model parameter was changed anywhere (lead's constraint of 2026-12-03
 | Entity error rate | done | 9.48% to 5.35% on half B | `results/tta/o5_o5v1_test_entity.csv` |
 | Native Hindi check | done | IndicVoices Hindi valid (5,530 utterances, 514 speakers): 17.63 to 15.60 (-11.5%, CI of the difference -2.35 to -1.74 points); FLEURS Hindi test: 11.51 to 10.61 | `results/tta/o5_o5v1_test_indicvoices.csv`, `results/tta/o5_o5v1_test_fleurs.csv` |
 | Transfer-rule augmentation | not run | needs training; the gate did not select it | |
-| O6 release | bundle built locally, not published | atlas, 100,127 tagged tokens, O5 system | `src/salproj/tta/release.py`, `outputs/tta/release/` |
+| O6 release | bundle built locally; repository https://github.com/bitmap4/whose-hindi-asr created empty, MIT licence, not pushed | atlas, 100,127 tagged tokens, O5 system with half-B and native results | `src/salproj/tta/release.py`, `outputs/tta/release/` |
+| O5 with person names (`o5v2`, deviation 7) | done | same WER as `o5v1` (half B 11.29, IndicVoices 15.60); entity error rate 7.30% vs 7.62% | `results/tta/o5_o5v2_*` |
+| Report | first full draft | 9 pages, every number mapped to its file | `paper/main.tex`, `paper/main.pdf`, `paper/facts.md` |
 
 ## O5 (protocol `docs/tta_o5.md`, half B tested once)
 
