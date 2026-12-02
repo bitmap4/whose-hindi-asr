@@ -1,0 +1,373 @@
+% Project report. Every number comes from a committed result file; paper/facts.md maps them.
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage[safe]{tipa}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+\setlist{nosep,leftmargin=*}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\ipa}[1]{[#1]}
+\newcommand{\phon}[1]{/#1/}
+\newcommand{\tr}[1]{\textit{#1}}
+\newcommand{\con}[1]{\textsc{\MakeLowercase{#1}}}
+\newcommand{\sys}[1]{\texttt{#1}}
+\newcommand{\repo}{\url{https://github.com/bitmap4/whose-hindi-asr}}
+
+\title{Whose Hindi Does ASR Hear? Testing and Mitigating\\First-Language Transfer Errors in Hindi Speech Recognition}
+
+\author{Abhyudit Singh \quad Archit Choudhary \\
+  IIIT Hyderabad \\
+  \texttt{\{abhyudit.singh, archit.choudhary\}@research.iiit.ac.in}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On the LAHAJA benchmark of non-native Hindi speech, the best Hindi model of the benchmark paper has a word error rate (WER) of 21.0\% for speakers whose first language (L1) is Assamese and 9.6\% for Sindhi speakers. The benchmark paper suggests that the speaker's L1 is the cause. We tested this explanation with predictions written down before any error analysis: for 19 L1s we coded from phoneme inventories which Hindi contrasts each L1 lacks, and tested the three best-powered contrasts with token-level mixed-effects models. None was supported. Phonological distance from Hindi did not predict an L1's error rate better than region did. When we split each L1's excess errors into five linguistic levels, sound substitutions explained 49-82\% and word choice most of the rest, but the same kinds of error were frequent for native speakers too: L1-specific phone confusions replicate across speakers, yet they make up only 1.35\% of non-native phone errors. We then reduced errors without training any model. We rescored candidate transcripts from the benchmark's four models with a word language model, a Hindi LLM and a list of Indian names. On speakers held out from all tuning, Assamese WER fell from 23.40\% to 15.58\% (-33.4\%) and overall WER by 19.3\%, and native Hindi WER fell on IndicVoices (-11.5\%) and FLEURS (-7.8\%). Two variants that used the speaker's L1 added nothing, as the analysis predicts. Code, error tags and the transfer atlas are at \repo.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Hindi speech recognition (ASR) now sits in front of payment, grocery and government services, and the 2011 Census counts 163 million people who speak Hindi as a second or third language \citep{javed2024lahaja}. \citet{javed2024lahaja} built LAHAJA to measure how ASR serves them: 12.3 hours of Hindi from 132 speakers whose L1s cover 19 Indian languages. Their best model has twice the word error rate (WER) for Assamese speakers that it has for Sindhi speakers, and they suggest that the speaker's primary language explains the difference. They did not test it.
+
+We asked two questions. First, do L1 phonology and other linguistic levels explain which words the model gets wrong, and for which speakers? Second, can that answer be used to reduce errors for the worst-served groups? The project proposal fixed six objectives (O1 to O6) and three hypotheses (H1 to H3); this report covers each of them.
+
+\begin{itemize}
+  \item \textbf{O1, O2, H1.} We wrote down, from PHOIBLE inventories, which Hindi contrasts each of the 19 L1s lacks, committed the predictions with a date before any error analysis, and tested the three confirmatory contrasts. None was supported (\S\ref{sec:h1}).
+  \item \textbf{H2, H3.} A registered phonological distance did not beat region as a predictor of L1 error rates. At gender-agreement sites, the models wrote the other gender's form about twice as often for speakers whose L1 has no grammatical gender (exploratory, \S\ref{sec:h2h3}).
+  \item \textbf{O3, O4 and the analysis plan.} Sound substitutions and word choice explain the excess errors of the worse L1s; prosody and orthography explain almost none. An automatic phone check could not tell speaker errors from model errors (\S\ref{sec:gap}).
+  \item \textbf{O5.} Without fine-tuning, rescoring candidate transcripts from the four LAHAJA models lowered Assamese WER by 33.4\% on held-out speakers, without raising average or native-speaker WER (\S\ref{sec:o5}). Two L1-aware variants added nothing, which the analysis predicts (\S\ref{sec:l1aware}).
+  \item \textbf{O6.} We release the code, the transfer atlas, per-token error tags and the O5 system (\S\ref{sec:release}).
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+Accent gaps in ASR are well documented. \citet{koenecke2020racial} found that five commercial systems made almost twice as many errors for Black as for white American speakers, and \citet{javed2023svarah} built Svarah to measure the same kind of gap for Indian-accented English. For Hindi, \citet{bhanushali2022gramvaani} released regional speech from native speakers, and \citet{javed2024lahaja} released LAHAJA for non-native speakers. Later work on LAHAJA sorts errors by type and corrects them with language models, but does not group them by L1 \citep{kumar2026postasr}, and \citet{behera2025hilearners} correct the grammar of non-native spoken Hindi without ASR.
+
+Our predictions come from contrastive analysis \citep{lado1957} as refined by the Speech Learning Model \citep{flege1995,flege2021} and PAM-L2 \citep{best2007}: two L2 sounds that map onto one L1 category are the ones most likely to merge. The mitigation combines old decoding ideas. \citet{ostendorf1991nbest} rescored N-best lists with features from several recognisers, \citet{fiscus1997rover} combined the outputs of several systems by voting, and \citet{hannun2014firstpass} added a word language model to CTC beam search. \citet{goel2000mbr} pick the hypothesis with the lowest expected error instead of the most probable one; we test this as a variant.
+
+\section{Data and Systems}
+\label{sec:data}
+
+\paragraph{LAHAJA.} The test set has 6,152 utterances (12.32\,h, 100,127 reference words) from 132 speakers: 10 native Hindi speakers and 122 speakers of 18 other L1s, with 3 (Urdu) to 12 (Telugu) speakers per L1. 1,586 utterances are read sentences and 4,566 are extempore answers. We score against the \texttt{text} transcript after minimal normalisation (Unicode NFC, Devanagari digits to ASCII, punctuation and symbols removed) and compute corpus WER.
+
+\paragraph{ASR systems.} \citet{javed2024lahaja} trained four Conformer-L models \citep{gulati2020conformer} with a hybrid CTC \citep{graves2006ctc} and RNN-T \citep{graves2012rnnt} output. M1 is trained on the 65\,h of Hindi in IndicVoices \citep{javed2024indicvoices}; M2 on all of IndicVoices (1,509\,h in 22 languages); M3 on 2,285\,h of Hindi; M4 on M1's data plus 65\,h of synthetic English-Hindi code-mixed speech. M3 is their best model and our primary system. We decode with greedy search and no external language model. Its RNN-T output gives 14.35\% WER, which matches the 14.3\% that \citet{javed2024lahaja} report; the CTC output gives 14.69\%. As replications we decode Whisper large-v3 \citep{radford2023whisper} and MMS-1B \citep{pratap2024mms} (Table~\ref{tab:systems}).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+System & WER & CER & Best L1 & Worst L1 \\
+\midrule
+Whisper large-v3 & 32.38 & 17.03 & 28.56 snd & 37.06 ben \\
+MMS-1B & 34.41 & 13.97 & 27.11 snd & 45.39 npi \\
+M3, CTC & 14.69 & 5.16 & 8.99 snd & 21.41 asm \\
+M3, RNN-T & 14.35 & 5.42 & 9.62 snd & 21.00 asm \\
+\bottomrule
+\end{tabular}
+\caption{LAHAJA WER and CER (\%) and the best and worst L1 group (ISO 639-3 codes). Native Hindi speakers rank 11th of 19 L1 groups on both M3 outputs (14.11\% RNN-T).}
+\label{tab:systems}
+\end{table}
+
+Native speakers are not the easy group in LAHAJA. On M3 their WER (14.11\%) is above that of 10 of the 18 non-native groups, and the spread is between L1s: from 9.62\% for Sindhi to 21.00\% for Assamese.
+
+\paragraph{Phones.} A rule-based Hindi G2P with schwa deletion \citep{ohala1983} converts reference and hypothesis words to phones (93.36\% word accuracy and 1.89\% phone error rate on 226 held-out words). Words are aligned by edit distance with exact split and merge operations, and phones within substituted words by an edit distance with feature-based costs.
+
+\section{Pre-registered Predictions and the Transfer Test}
+\label{sec:prereg}
+
+\subsection{Predictions (O1)}
+
+For every L1 we coded, from PHOIBLE \citep{moran2019phoible} and grammars where PHOIBLE has no inventory, whether it lacks each of 15 Hindi contrasts: 285 cells for 19 L1s. The predictions use no ASR output. We committed them under the tag \texttt{prereg-v1} on 19 October 2026, before any error analysis. One amendment (20 October) made H3 exploratory and replaced the listening check of O4 with an automatic one, because the project uses no manual labels. A second tag (\texttt{prereg-v2}, 22 November) switched the primary system to M3. Whisper and MMS decodes existed by then; no M3 decode did, and all decode files were locked by checksum before any analysis read them.
+
+A contrast is confirmatory if at least 2 non-native L1s lack it, at least 3 have it, at least 10 speakers lack it, and its simulated power at an odds ratio of 2 is at least 0.5. Three contrasts qualify:
+\begin{itemize}
+  \item \con{CORONAL\_NE}: dental vs.\ retroflex stops and the affricates \phon{t\textesh}, \phon{d\textyogh}. Assamese and Bodo lack it (12 speakers) and are predicted to merge them into one alveolar series. Both L1s were recorded in Assam, so the contrast is confounded with region.
+  \item \con{BREATHY}: breathy-voiced stops (\phon{b\textsuperscript{\texthth}}, \phon{d\textsubbridge{d}\textsuperscript{\texthth}}, \dots), lacked by 5 L1s (31 speakers).
+  \item \con{VLEN}: short vs.\ long high vowels, lacked by 8 L1s (51 speakers).
+\end{itemize}
+The simulated power at an odds ratio of 2 was 0.64, 0.56 and 0.92.
+
+\subsection{Transfer test (O2, H1)}
+\label{sec:h1}
+
+For each contrast, a mixed-effects logistic model predicts whether a target phone is misrecognised from the target indicator $T$, the speaker's lack indicator $L$ and their interaction, with random effects for word, token, speaker and L1 (random $T$ slopes by speaker and L1). The transfer effect is the $T \times L$ coefficient $\beta_3$: lacking speakers should err more on target phones than on other phones, beyond what having speakers do. We test $\beta_3 > 0$ one-sided with a likelihood-ratio test and Holm correction over the three contrasts \citep{holm1979}. A model that cannot be fitted on the registered simplification ladder counts as not supported. If at least two contrasts were supported, the project would build transfer-rule augmentation.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Contrast & OR [95\% CI] & $p_\text{Holm}$ & Result \\
+\midrule
+\con{CORONAL\_NE} & \multicolumn{2}{c}{no model fits} & not supported \\
+\con{BREATHY} & 0.62 [0.24, 1.62] & 1.00 & not supported \\
+\con{VLEN} & \multicolumn{2}{c}{no model fits} & not supported \\
+\bottomrule
+\end{tabular}
+\caption{Confirmatory transfer test on M3 (CTC). OR = odds ratio of the transfer interaction.}
+\label{tab:h1}
+\end{table}
+
+No contrast was supported (Table~\ref{tab:h1}), so the gate did not select transfer-rule augmentation. \con{BREATHY} points the wrong way: lacking speakers erred less on breathy stops than having speakers did. The models for \con{CORONAL\_NE} and \con{VLEN} did not converge at any level of the registered simplification ladder; only 2 L1s lack \con{CORONAL\_NE}.
+
+\con{CORONAL\_NE} is the one contrast with consistent exploratory support. Its L1-profile permutation test gave the smallest p-value possible with 153 assignments (0.0065), and the robustness models that did fit all point the same way: odds ratios of 2.27 [1.94, 2.64] on Whisper, 2.44 [1.73, 3.44] on the M3 RNN-T output and 1.60 [1.18, 2.17] in a conditional logit model. Because it rests on two L1s from one state, it cannot separate L1 from region. Of the exploratory contrasts, \con{SIB\_SH} (\phon{\textesh} vs.\ \phon{s}) gave an odds ratio of 2.06 [1.11, 3.81].
+
+\subsection{Distance and gender agreement (H2, H3)}
+\label{sec:h2h3}
+
+\paragraph{H2.} We predicted that the share of contrasts an L1 lacks predicts its error rate better than language family or region does. Across the 18 non-native L1s, the leave-one-L1-out prediction error (RMSE of the log error rate) was 0.19 for distance, 0.19 for family and 0.17 for region, so H2 is not supported as registered. Distance and error rate are still related: the rank correlation is 0.48 ($p = 0.043$), a speaker-level model gives a positive slope (one-sided $p = 0.018$), and the robustness variant that measures feature distance from each Hindi phone to the nearest L1 phone beats region (error 0.16; rank correlation 0.74).
+
+\paragraph{H3 (exploratory).} At 10,579 gender-agreement sites (for example \tr{thā}/\tr{thī}), M3 (CTC) wrote the other gender's form for 1.8\% of the sites of speakers whose L1 has no grammatical gender (41 of 2,256), against 0.81\% for L1s with grammatical gender (43 of 5,334) and 0.77\% for native speakers. In a model over M3 and Whisper, lacking grammatical gender (including L1s with only semantic gender) raises the odds of the other form by 2.31 [1.46, 3.63], with no difference between the two systems (interaction OR 0.83 [0.52, 1.32]). At word-final \ipa{a\textlengthmark} and \ipa{i\textlengthmark} sites that are not agreement sites, the rate is at most 0.15\%, so the excess is specific to agreement. With automatic tags we cannot tell whether the speakers produced the other form and the transcribers corrected it, or the models misheard.
+
+\section{Where the Gap Comes From}
+\label{sec:gap}
+
+\subsection{Five linguistic levels (O3)}
+
+An automatic tagger assigns every M3 (CTC) error to a level without using the predictions: segmental phonology (the hypothesis word is phonologically close to the reference), prosody (exact word splits and merges), morphosyntax, lexicon (other substitutions and named entities) and orthography (same phones, different spelling). For each L1 we take its errors per reference token minus the native value, per level, and divide by the total.
+
+Only 9 of the 18 non-native L1s have more errors per token than native speakers. Table~\ref{tab:o3} gives their shares. Segmental phonology explains 49-82\% of each gap, and lexicon 27-59\% (90\% for Malayalam, whose small gap is offset by fewer deletions). Prosody and morphosyntax explain at most 9\% each, and orthography at most 12\%. Orthographic normalisation (nukta, anusvara and loan spellings) lowers WER by 0.30 to 0.97 points (mean 0.57) for every L1, natives included, so spelling variation does not create an accent effect.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+L1 & Gap & Seg. & Pros. & Morph. & Lex. & Orth. \\
+\midrule
+asm & 6.49 & .49 & -.01 & .03 & .32 & .00 \\
+brx & 3.20 & .64 & -.12 & .08 & .46 & .01 \\
+kas & 3.13 & .82 & -.06 & .00 & .38 & -.03 \\
+ben & 2.57 & .74 & -.04 & .08 & .27 & .01 \\
+dgo & 2.45 & .70 & -.13 & -.07 & .33 & .12 \\
+tam & 2.39 & .52 & -.05 & -.03 & .36 & .04 \\
+npi & 1.88 & .52 & -.06 & .03 & .59 & -.04 \\
+tel & 1.41 & .57 & -.04 & .09 & .39 & .01 \\
+mal & 0.84 & .77 & .06 & -.01 & .90 & .06 \\
+\bottomrule
+\end{tabular}
+\caption{Share of each L1's excess errors per level (O3). Gap: excess errors per 100 reference tokens over native speakers. Deletions, which have no level, take the remainder.}
+\label{tab:o3}
+\end{table}
+
+\subsection{Phone confusions per L1}
+\label{sec:confusions}
+
+The analysis plan asked for a phone confusion matrix per L1. The most frequent confusion by rate is the same for 18 of the 19 L1s, natives included: words with \phon{f}, written with the nukta letter, come out with the letter for \phon{p\textsuperscript{h}}. This is a spelling convention of the training transcripts, not transfer.
+
+Below that shared layer there is L1-specific structure. For each L1 and each of the 75 substitution types with at least 30 errors, we took the L1's rate over the pooled rate and compared these lifts between two disjoint halves of the speakers. The correlation is 0.175, against 0.088 when L1 labels are shuffled ($p = 0.004$, 500 shuffles). The most replicated cells match known transfer: Assamese speakers' retroflex \phon{\textrtailt} comes out dental and their \phon{\textschwa} as \ipa{\textopeno}, Telugu \phon{\textupsilon} becomes \ipa{\textschwa}, and Odia \phon{\textesh} becomes \ipa{s}. The structure is real but small. Of the half-B non-native speakers' phone substitutions, 8.19\% exceed the pooled rate in the cells their L1 shows as typical in half A; in the typical cells of a random other L1 the figure is 6.84\%. About 1.35\% of non-native phone errors are therefore L1-specific.
+
+\subsection{Speaker or model (O4)}
+
+For 272 error and filler tokens and 19 native tokens, sampled by contrast and L1 group, we forced-aligned the target phone and ran two phone recognisers on it: wav2vec2 XLSR-53 fine-tuned on eSpeak phones \citep{xu2022zeroshot} and Allosaurus \citep{li2020allosaurus}. We also measured the sound with Praat \citep{boersma2024praat,jadoul2018parselmouth}. The sample fell short where lacking speakers are few: 36 of 50 lacking \con{CORONAL\_NE} items and 10 of 50 lacking \con{BREATHY} items.
+
+The check is inconclusive. The recognisers give the predicted merged form as often for fillers and native speakers as for the errors of lacking speakers. For \con{CORONAL\_NE}, wav2vec2 heard an alveolar stop in 61\% of lacking-speaker errors (22 of 36), 50\% of having-speaker errors, 90\% of fillers (9 of 10) and 46\% of native tokens; Allosaurus heard one in 19\%, 12\%, 10\% and 0\%. The two recognisers agree on 43-75\% of items per group, and the Praat measures (H1-H2 for breathiness, F3 lowering for retroflexion, vowel duration and formants) show no consistent difference between lacking and having speakers. Both recognisers carry biases of their own, so they cannot decide whether a speaker produced an L1-shaped sound.
+
+\subsection{Prosody}
+
+The proposal predicted that syllable-timed rhythm, especially in Dravidian L1s, leads to more word splits and merges. We force-aligned every utterance and computed \%V and $\Delta$C \citep{ramus1999}, nPVI-V \citep{grabe2002} and speech rate per speaker. No metric relates to the split and merge rate: across the 122 non-native speakers the Spearman correlations lie between -0.14 and 0.12, and every 95\% CI includes 0. Dravidian-L1 speakers speak 0.39 vowels per second slower than other non-native speakers [-0.61, -0.18], but do not split or merge more (+0.09 per 100 words [-0.17, 0.40]). Native speakers have the highest split and merge rate (1.59 per 100 words).
+
+\section{Mitigation without Fine-tuning (O5)}
+\label{sec:o5}
+
+The proposal set O5 as: reduce worst-L1 WER by at least 15\% relative, with no increase in average WER on LAHAJA or on native Hindi speech. Its mitigations needed fine-tuning. The project lead ruled out fine-tuning, so we built decoding-time versions of the two mitigations the gate left open: L1 exposure and entity biasing. No model parameter was changed. The protocol was written before any test score and lists every change after that, with date and reason (Appendix~\ref{app:deviations}).
+
+\paragraph{Split.} Within each L1, half of the speakers (rounded down) go to half A and the rest to half B: 62 and 70 speakers, three Assamese speakers in each. All choices are made on A. In development, A is split again into A1 (tuning) and A2 (checking). The baseline is M3's RNN-T output with greedy search (14.35\%), the paper's model as the paper ran it.
+
+\subsection{System}
+
+\paragraph{Candidates.} For each utterance we generate candidate transcripts with three CTC prefix beam searches (beam 32), each keeping its 16 best transcripts. Each search adds the score of a 4-gram word language model trained on Hindi Wikipedia with KenLM \citep{heafield2011kenlm}:
+\begin{enumerate}
+  \item M3 with the word model;
+  \item M2's Hindi output with the word model;
+  \item M3 with the word model and a bonus of 2 (natural log) for each word on a name list.
+\end{enumerate}
+The name list holds the Hindi labels of Indian states, districts, tehsils, cities, rivers, banks, political parties and government programmes from Wikidata \citep{vrandecic2014wikidata}: 3,057 labels, 2,651 words after removing the 3,000 most frequent words of the language model. (Because Wikidata throttled the download, the bonus in the search used only the states, districts, tehsils and cities; Appendix~\ref{app:deviations}.) We add the greedy outputs of the four models' CTC heads and of the RNN-T heads of M1, M3 and M4, which gives 30.6 different candidates per utterance on half B on average.
+
+\paragraph{Features.} Each candidate gets 12 numbers: its CTC log-likelihood under M1 to M4, its RNN-T log-likelihood under M1, M3 and M4, the word model's log-probability, the log-probability of Sarvam-1 \citep{sarvam2024sarvam1} (a 2B-parameter LLM trained on Indian-language text, which reads only the text), the number of words, the number of words unknown to the word model and the number of name-list words.
+
+\paragraph{Choice.} The output is the candidate with the highest weighted sum of the 12 numbers. Coordinate search over fixed grids chooses the weights to minimise the word errors of half A; one weight vector serves every speaker. A minimum Bayes risk variant \citep{goel2000mbr} would be adopted only if it lowered A2 WER by at least 0.1 points; it changed A2 WER by 0.03 points, so the primary system (\sys{full}) picks the highest-scoring candidate. Half B was then scored once. For an estimate over all 132 speakers we also cross-fit: each half is scored with weights tuned on the other.
+
+\paragraph{Checks.} Only 31 of the 4,499 LAHAJA utterances with at least 8 words share an 8-word sequence with the language model's training text (0.69\%). The best candidate in each list would give 5.72\% WER on half B, so the lists leave room for better choices.
+
+\subsection{Results}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Half B (weights from A)} & \multicolumn{2}{c}{All 132 speakers, cross-fitted} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+Group & Baseline & \sys{full} & Relative & 95\% CI (points) & Baseline, \sys{full} & Relative \\
+\midrule
+Assamese (worst L1) & 23.40 & 15.58 & -33.4\% & [-10.59, -3.18] & 21.00 to 15.13 & -28.0\% \\
+Worst 5 L1s & 16.23 & 13.29 & -18.1\% & [-4.45, -1.89] & 17.30 to 14.06 & -18.8\% \\
+All speakers & 13.97 & 11.28 & -19.3\% & [-3.26, -2.26] & 14.35 to 11.57 & -19.4\% \\
+Native LAHAJA speakers & 11.92 & 10.76 & -9.8\% & [-2.26, 0.10] & 14.11 to 12.05 & -14.6\% \\
+\midrule
+IndicVoices Hindi valid (native) & 17.63 & 15.60 & -11.5\% & [-2.35, -1.74] & & \\
+FLEURS Hindi test (native) & 11.51 & 10.61 & -7.8\% & [-1.53, -0.33] & & \\
+\bottomrule
+\end{tabular}
+\caption{O5 results (WER \%). The baseline is M3's RNN-T output with greedy search. CIs are speaker bootstrap intervals of the WER difference (utterances for FLEURS, which has no speaker labels). Worst 5 L1s: Assamese, Kashmiri, Bodo, Nepali, Dogri. Half B has 3 Assamese speakers, the cross-fitted estimate 6.}
+\label{tab:o5}
+\end{table*}
+
+O5 is met (Table~\ref{tab:o5}). On half B, Assamese WER fell from 23.40\% to 15.58\% (-33.4\%), well beyond the 15\% target, while WER fell for all speakers (-19.3\%), for native LAHAJA speakers (-9.8\%) and on both native Hindi sets: IndicVoices, the set the proposal named (514 speakers, -11.5\%), and FLEURS \citep{conneau2023fleurs} (-7.8\%). Cross-fitted over all 132 speakers, Assamese WER fell by 28.0\% (sign-flip $p = 0.031$ over 6 speakers). Cross-fitted, the gap between the best and worst L1 shrank from 11.38 to 8.44 points. The entity error rate, the share of reference numbers, dates and names that are wrong, fell from 9.48\% to 5.35\% on half B; with person names added to the name list (11,057 people from Wikidata through QLever \citep{bast2017qlever}) it fell from 11.80\% to 7.62\%.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=8.2cm,
+  xbar=0pt, bar width=3pt,
+  xmin=0, xmax=23,
+  xlabel={WER (\%)},
+  ytick=data,
+  yticklabels from table={figures/per_l1.dat}{name},
+  y tick label style={font=\scriptsize},
+  x tick label style={font=\scriptsize},
+  xlabel style={font=\scriptsize},
+  enlarge y limits=0.03,
+  legend style={font=\scriptsize, at={(0.98,0.02)}, anchor=south east},
+  xmajorgrids, grid style={black!10},
+]
+\addplot[fill=black!35, draw=black!60] table[x=base_wer, y=i] {figures/per_l1.dat};
+\addplot[fill=black!80, draw=black] table[x=wer, y=i] {figures/per_l1.dat};
+\legend{Baseline (M3), \sys{full}}
+\end{axis}
+\end{tikzpicture}
+\caption{WER per L1 over all 132 speakers, each half scored with weights tuned on the other half.}
+\label{fig:perl1}
+\end{figure}
+
+The gain does not depend on how badly an L1 started (Figure~\ref{fig:perl1}). Across the 18 non-native L1s, the relative gain ranges from -11.4\% (Bodo) to -30.5\% (Sindhi, the best L1 to begin with); Assamese is near the top at -28.0\%, but Bodo, Kashmiri and Nepali, also in the worst five, gained 11-16\%. Native speakers gained 14.6\% and non-native speakers 19.8\%.
+
+\paragraph{Ablations.} Table~\ref{tab:ablation} adds the parts one at a time. Better search with the word model alone gives about 10\%, below the 15\% target. Adding M2, the multilingual model that has heard the speakers' L1s, brings Assamese to -26.6\%; adding the two other Hindi models (M1, M4) instead brings it to -20.9\%. This fits LAHAJA's explanation of why M2 beats M1, but M2 also helps native speakers more than M1 and M4 do (-15.4\% against -12.4\%), so its benefit is not specific to non-native speakers. The name features change WER by at most 0.02 points in any group; they lower the error rate of names (Table~\ref{tab:entity} in Appendix~\ref{app:extra}).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+System & All & asm & Native \\
+\midrule
+Word model only & -9.7 & -10.8 & -8.9 \\
+Word model, M2 (L1 exposure) & -18.7 & -26.6 & -15.4 \\
+Word model, M1, M4 (extra Hindi) & -15.1 & -20.9 & -12.4 \\
+Word model, M1, M2, M4 & -17.8 & -25.3 & -14.8 \\
+All, Sarvam-1, names (\sys{full}) & -19.4 & -28.0 & -14.6 \\
+\bottomrule
+\end{tabular}
+\caption{Relative WER change (\%) against the baseline, all 132 speakers, cross-fitted. Every row includes the M3 CTC score, the word model and the word counts; rows 2 to 5 also include M3's RNN-T score.}
+\label{tab:ablation}
+\end{table}
+
+\subsection{Using the speaker's L1}
+\label{sec:l1aware}
+
+\sys{full} treats every speaker the same. We built two components that use the study's own results, wrote each into the protocol before scoring it, and tested each once on half B.
+\begin{itemize}
+  \item \textbf{L1 confusion channel.} From the per-L1 confusion counts of training speakers (\S\ref{sec:confusions}) we estimate how M3 turns a reference phone into an output phone for each L1, and score how likely M3's greedy output is under each candidate. A candidate gains when it differs from M3's output in the way M3 errs for that L1, for example \phon{\textrtailn} and \phon{n} for Assamese speakers. A training speaker's own errors never enter its features.
+  \item \textbf{Distance-dependent weights.} The weights of the word model, Sarvam-1 and M2 grow with the L1's registered phonological distance from Hindi (H2), so the system leans more on context and on the multilingual model for L1s further from Hindi.
+\end{itemize}
+Each counts as helping only if it lowers non-native WER on half B with a CI below 0 and beats a control that uses another L1's values. Neither does. Tuning on A gave the channel weight 0, so it changed nothing; the distance weights changed non-native WER by +0.07 points [-0.01, 0.16]. On the development split the channel changed non-native WER by +0.01 points and the distance weights by +0.19 [0.06, 0.32].
+
+The analysis explains why. L1-specific confusions are about 1.35\% of non-native phone errors (\S\ref{sec:confusions}), and the errors that separate the worse L1s are the same sound and word errors that native speakers make (Table~\ref{tab:o3}). For the same reason we did not build a bonus for place names from the speaker's home region: names are 1.37\% of half-B words, and even with every name corrected WER would fall by at most 0.29 points from \sys{full}.
+
+\section{Discussion}
+\label{sec:discussion}
+
+The registered transfer test failed, but the study does not show that L1 plays no role. One contrast, the coronal merger of Assamese and Bodo speakers, shows up wherever we look: in every robustness model of H1, in the most replicated cell of the confusion matrices, and as the predicted alveolar form in the phone recogniser (though for fillers too). Distance from Hindi also tracks an L1's error rate, even if the registered measure did not beat region. What the data do not support is the stronger claim the gate needed: that lacking a contrast raises errors on that contrast across several L1s.
+
+The decomposition explains why. Most of the extra errors of the worse L1s are the kinds of error native speakers also make, only more of them. The analysis therefore predicts that a mitigation which targets those error types will help every group, and that conditioning on the L1 will add little. O5 confirmed both predictions: the combined decoder lowered WER by about a fifth for every group, unrelated to how badly the group started, and two L1-aware versions added nothing.
+
+For a team that deploys Hindi ASR, this means that LAHAJA's L1 gap is mostly a robustness gap. Combining models that were trained on different data, among them a multilingual one, closes much of it, and L1-specific decoders are not worth building on current evidence.
+
+\section{Release (O6)}
+\label{sec:release}
+
+The repository (\repo, MIT licence for the code) contains the pipeline, the registered predictions and every result file behind this report. The release bundle adds:
+\begin{itemize}
+  \item the L1 transfer atlas: the transfer interaction for each contrast and the L1 term for each contrast and L1 (15 and 103 rows);
+  \item the error tags: every LAHAJA reference token with the M3 hypothesis, the alignment operation and its level (100,127 tokens);
+  \item the O5 system: its configuration and weights, the name list and the baseline and O5 transcripts of every utterance.
+\end{itemize}
+The proposal also promised a fine-tuned model; none exists, because no model was trained.
+
+\section*{Limitations}
+
+\begin{itemize}
+  \item The O5 mitigations are decoding-time versions of the proposal's fine-tuning plans. Transfer-rule augmentation was not run.
+  \item Half B was scored for the primary system and, after that, for the person-name variant and the two L1-aware components. The primary result was fixed before the first score; the later results are reported next to it, not instead of it.
+  \item Half B has three speakers per L1 or fewer, so per-L1 results on B have wide intervals; the cross-fitted estimates use all speakers.
+  \item The tags, the G2P and the phone checks are automatic. G2P errors (6.64\% of held-out words) add noise to the phone analyses.
+  \item The phone recognisers of O4 have their own biases and cannot decide whether a speaker produced an L1-shaped sound.
+  \item M1 to M3 were trained on IndicVoices Hindi, so the IndicVoices check is in-domain for them. FLEURS is out of domain.
+  \item We do not know whether Sarvam-1's training text contains LAHAJA transcripts. The word model's text overlaps with 0.69\% of utterances.
+\end{itemize}
+
+\section*{Ethics Statement}
+
+LAHAJA was collected with informed consent \citep{javed2024lahaja}. We report results by group only, made no attempt to identify speakers, and treat accent effects as failures of the systems, not of the speakers. No data was labelled by hand.
+
+\bibliography{refs}
+
+\appendix
+
+\section{Protocol Deviations}
+\label{app:deviations}
+
+The O5 protocol (\texttt{docs/tta\_o5.md}) records nine deviations; all dates are in 2026.
+\begin{enumerate}
+  \item 3 Dec, before any score: the frame-level average of the four models' CTC outputs gave 33.1\% WER in a smoke run, because the models emit their CTC spikes at different frames, so it was replaced by the M2 search.
+  \item 3 Dec: Wikidata throttled the download, so the name bonus in the search used states, districts, tehsils and cities only.
+  \item 3 Dec: added the development split (A1, A2) and the minimum Bayes risk variant.
+  \item 3 Dec: the name list was frozen without person names.
+  \item 3 Dec, development result before the test: MBR not adopted.
+  \item 4 Dec, after the test: IndicVoices added as the native check, with the weights already tuned on A.
+  \item 4 Dec: person names added through QLever (11,057 people); the variant with them (\sys{o5v2}) gave the same WER on half B (11.29\% against 11.28\%) and an entity error rate of 7.30\% against 7.62\%.
+  \item 4 Dec: the L1 confusion channel (\S\ref{sec:l1aware}).
+  \item 4 Dec: the distance-dependent weights (\S\ref{sec:l1aware}).
+\end{enumerate}
+
+\section{Entity Errors}
+\label{app:extra}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+System & All & Numbers & Dates & Names \\
+\midrule
+Baseline & 11.80 & 6.92 & 25.24 & 26.85 \\
+Word model only & 8.77 & 3.94 & 26.21 & 23.08 \\
+\sys{full} & 7.62 & 3.23 & 21.36 & 20.90 \\
+\sys{o5v2} (person names) & 7.30 & 3.28 & 22.33 & 19.16 \\
+\bottomrule
+\end{tabular}
+\caption{Entity error rate (\%) on half B with the name list that includes person names: 2,412 numbers, 103 dates and 689 names.}
+\label{tab:entity}
+\end{table}
+
+\end{document}
