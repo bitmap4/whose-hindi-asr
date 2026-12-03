@@ -22,8 +22,10 @@ Python modules shown below.
 
 ## Data and models
 
-- Test set: LAHAJA (Javed et al., Interspeech 2024, CC BY 4.0), `ai4bharat/lahaja` on Hugging Face.
-  `scripts/ada/fetch.sh` downloads it to `data/lahaja/`.
+- Test set: LAHAJA (Javed et al., Interspeech 2024), `ai4bharat/lahaja` on Hugging Face.
+  `scripts/ada/fetch.sh` downloads it to `data/lahaja/`. A copy of every test set we used, with the
+  speaker split, is on Google Drive: GOOGLE_DRIVE_LINK
+- Fine-tuned checkpoints: https://huggingface.co/BitMap4/whose-hindi-asr-m3-finetuned
 - Native Hindi checks: IndicVoices Hindi valid split (`ai4bharat/IndicVoices`) and FLEURS Hindi test
   (`scripts/ada/fetch_fleurs.sh`).
 - The four LAHAJA paper models M1 to M4: `scripts/ada/fetch_lahaja_models.sh` (checksums in
@@ -68,5 +70,5 @@ Every number in the report is mapped to its result file in [paper/facts.md](pape
 
 ## Licence
 
-Code: MIT ([LICENSE](LICENSE)). LAHAJA and IndicVoices are CC BY 4.0; the error tags released here
+Code: MIT ([LICENSE](LICENSE)). The datasets keep their own licences; the error tags released here
 contain LAHAJA reference words.
