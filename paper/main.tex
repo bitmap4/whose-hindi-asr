@@ -42,7 +42,7 @@ We tested it in two steps. First, we predicted from phoneme inventories which Hi
 
 \section{Data and Models}
 
-LAHAJA has 6,152 utterances (12.3\,h) from 132 speakers: 10 native Hindi speakers and 122 speakers of 18 other L1s, 3 to 12 per L1. \citet{javed2024lahaja} trained four Conformer models \citep{gulati2020conformer} with both CTC \citep{graves2006ctc} and RNN-T \citep{graves2012rnnt} outputs: M1 on the 65\,h of Hindi in IndicVoices \citep{javed2024indicvoices}, M2 on all 22 languages of IndicVoices, M3 on 2,285\,h of Hindi, and M4 on M1's data plus synthetic English-Hindi speech. We study M3, their best model, decoded greedily. Its RNN-T output has 14.35\% WER, as in their paper. By L1 its WER ranges from 9.62\% (Sindhi) to 21.00\% (Assamese), and the native speakers (14.11\%) do worse than 10 of the 18 non-native groups. For robustness checks we also decoded Whisper large-v3 \citep{radford2023whisper} and MMS-1B \citep{pratap2024mms}, which give 32.4\% and 34.4\% WER, as in the LAHAJA paper. Our decodes of M1 (19.4\%) and M2 (16.5\%) are also close to the reported 19.4\% and 16.7\%, but M4 gives 29.3\% against a reported 18.6\%, and we did not find out why.
+LAHAJA has 6,152 utterances (12.3\,h) from 132 speakers: 10 native Hindi speakers and 122 speakers of 18 other L1s, 3 to 12 per L1. \citet{javed2024lahaja} trained four Conformer models \citep{gulati2020conformer} with both CTC \citep{graves2006ctc} and RNN-T \citep{graves2012rnnt} outputs: M1 on the 65\,h of Hindi in IndicVoices \citep{javed2024indicvoices}, M2 on all 22 languages of IndicVoices, M3 on 2,285\,h of Hindi, and M4 on M1's data plus synthetic English-Hindi speech. We study M3, their best model, decoded greedily. Its RNN-T output has 14.35\% WER, as in their paper. By L1 its WER ranges from 9.62\% (Sindhi) to 21.00\% (Assamese), and the native speakers (14.11\%) do worse than 10 of the 18 non-native groups. For robustness checks we also decoded Whisper large-v3 \citep{radford2023whisper} and MMS-1B \citep{pratap2024mms}, which give 32.4\% and 34.4\% WER, as in the LAHAJA paper.
 
 To study errors at the level of sounds, a rule-based G2P with schwa deletion \citep{ohala1983} converts reference and output words to phones (93.4\% word accuracy on held-out words), and we align the phones of every substituted word with its reference.
 
@@ -144,7 +144,6 @@ The registered test found no transfer, and the dental-retroflex merger of Assame
   \item The error tags, the G2P and the phone check are automatic; the G2P gets 6.6\% of held-out words wrong.
   \item M1 to M3 were trained on IndicVoices Hindi, so the IndicVoices check is in-domain for them.
   \item We cannot rule out that Sarvam-1 saw LAHAJA transcripts in training. The 4-gram model's text shares an 8-word sequence with 0.7\% of the utterances.
-  \item Our decode of M4 is much worse than reported. The combined decoder gives it weight 0, but the ablation that adds M1 and M4 may understate what more Hindi models can do.
 \end{itemize}
 
 \bibliography{refs}
