@@ -211,15 +211,21 @@ def extract_audio(root: Path, rows: list[dict], scratch: Path) -> list[tuple[Pat
     return out
 
 
-def batches(items: list[tuple[Path, list[int], float]], max_s: float, max_n: int, seed: int) -> list[list[int]]:
+def batches(items: list[tuple[Path, list[int], float]], max_s: float, max_n: int, max_cells: int,
+            seed: int) -> list[list[int]]:
+    """Length-sorted batches with at most max_n utterances, max_s seconds of padded audio, and at most
+    max_cells cells in the RNN-T joint tensor (utterances x encoder frames x (tokens + 1))."""
     order = sorted(range(len(items)), key=lambda j: items[j][2])
-    out, cur = [], []
+    out, cur, t_max, u_max = [], [], 0, 0
     for j in order:
-        d = items[j][2]
-        if cur and (len(cur) >= max_n or (len(cur) + 1) * max(d, items[cur[-1]][2]) > max_s):
+        t = int(items[j][2] * 25) + 1                  # 40 ms encoder frames
+        u = len(items[j][1])
+        nt, nu = max(t_max, t), max(u_max, u)
+        if cur and (len(cur) >= max_n or (len(cur) + 1) * nt / 25 > max_s or (len(cur) + 1) * nt * (nu + 1) > max_cells):
             out.append(cur)
-            cur = []
+            cur, nt, nu = [], t, u
         cur.append(j)
+        t_max, u_max = nt, nu
     if cur:
         out.append(cur)
     random.Random(seed).shuffle(out)
@@ -281,7 +287,7 @@ def cmd_train(a) -> None:
     items = extract_audio(root, rows, scratch)
     print(f"{a.run}: {len(items)} utterances, {sum(x[2] for x in items) / 3600:.1f} h, extracted in "
           f"{time.time() - t0:.0f} s", flush=True)
-    groups = batches(items, a.max_batch_s, a.max_batch_n, SEED)
+    groups = batches(items, a.max_batch_s, a.max_batch_n, a.max_cells, SEED)
     dl = torch.utils.data.DataLoader(_Batches(items, groups), batch_size=1, shuffle=False,
                                      num_workers=a.workers, collate_fn=_collate, prefetch_factor=4)
     dev = "cuda"
@@ -304,6 +310,7 @@ def cmd_train(a) -> None:
     for step, (sig, n, tg, tl) in enumerate(dl):
         sig, n, tg, tl = sig.to(dev), n.to(dev), tg.to(dev), tl.to(dev)
         opt.zero_grad(set_to_none=True)
+        enc = elen = g = logits = lp = loss = rnnt = ctc = None
         try:
             with torch.autocast("cuda", dtype=torch.float16):
                 enc, elen = net.forward(input_signal=sig, input_signal_length=n)
@@ -321,6 +328,7 @@ def cmd_train(a) -> None:
             scaler.scale(loss).backward()
         except torch.cuda.OutOfMemoryError:
             n_skip += 1
+            enc = elen = g = logits = lp = loss = rnnt = ctc = None     # free the failed step's tensors
             opt.zero_grad(set_to_none=True)
             torch.cuda.empty_cache()
             print(f"step {step}: out of memory, batch of {len(n)} skipped", flush=True)
@@ -343,17 +351,24 @@ def cmd_train(a) -> None:
     out.mkdir(parents=True, exist_ok=True)
     sd = {k: v.half() if v.is_floating_point() else v for k, v in net.state_dict().items()}
     torch.save(sd, root / f"{a.run}_fp16.pt")                   # node-local, for the decode step
-    import shutil
-
-    if shutil.disk_usage(out).free > 450e6:                    # home is small: keep a copy only if it fits
-        torch.save(sd, out / "model_fp16.pt")                   # moved off home after the job
-    else:
-        print(f"home nearly full: model kept only at {root / f'{a.run}_fp16.pt'}", flush=True)
     (out / "train_log.json").write_text(json.dumps({"run": a.run, "steps": total, "skipped": n_skip,
                                                     "lr": a.lr, "warmup": warm, "max_batch_s": a.max_batch_s,
+                                                    "max_cells": a.max_cells,
                                                     "ctc_weight": w_ctc, "log": log,
                                                     "seconds": round(time.time() - t0)}, indent=1))
-    print(f"saved {a.run} after {total} steps ({n_skip} skipped) in {time.time() - t0:.0f} s")
+    print(f"saved {a.run} after {total} steps ({n_skip} skipped) in {time.time() - t0:.0f} s", flush=True)
+    if a.hf_repo:
+        try:
+            from huggingface_hub import HfApi
+
+            api = HfApi()
+            api.upload_file(path_or_fileobj=str(root / f"{a.run}_fp16.pt"), path_in_repo=f"{a.run}/model_fp16.pt",
+                            repo_id=a.hf_repo, commit_message=f"{a.run}: fine-tuned M3 (fp16 state dict)")
+            api.upload_file(path_or_fileobj=str(out / "train_log.json"), path_in_repo=f"{a.run}/train_log.json",
+                            repo_id=a.hf_repo, commit_message=f"{a.run}: training log")
+            print(f"uploaded {a.run} to {a.hf_repo}", flush=True)
+        except (OSError, ValueError) as e:  # HTTP errors are OSErrors; the decode step still runs
+            print(f"upload to {a.hf_repo} failed: {type(e).__name__}", flush=True)
 
 
 # ---------------------------------------------------------------------------
@@ -429,6 +444,8 @@ def main() -> None:
     ap.add_argument("--warmup", type=int, default=500)
     ap.add_argument("--max-batch-s", type=float, default=90.0)
     ap.add_argument("--max-batch-n", type=int, default=24)
+    ap.add_argument("--max-cells", type=int, default=600_000)
+    ap.add_argument("--hf-repo", default="", help="Hugging Face model repo to upload the checkpoint to")
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
     {"prep": cmd_prep, "train": cmd_train, "decode": cmd_decode}[a.cmd](a)

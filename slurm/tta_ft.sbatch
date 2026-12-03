@@ -28,7 +28,9 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 # gated download with the account's saved Hugging Face login (HF_TOKEN_PATH); the token is never printed
 HF_HOME=$SCR/hf HF_TOKEN_PATH=$HOME/.cache/huggingface/token HF_HUB_DISABLE_TELEMETRY=1 \
   python -m salproj.tta.finetune prep --root "$ROOT" --run "$RUN"
-python -m salproj.tta.finetune train --root "$ROOT" --run "$RUN" --scratch "$SCR/ft-$RUN" --workers 6
+HF_HOME=$SCR/hf HF_TOKEN_PATH=$HOME/.cache/huggingface/token HF_HUB_DISABLE_TELEMETRY=1 \
+  python -m salproj.tta.finetune train --root "$ROOT" --run "$RUN" --scratch "$SCR/ft-$RUN" --workers 6 \
+  --hf-repo "${HF_REPO:-BitMap4/whose-hindi-asr-m3-finetuned}"
 rm -rf "$SCR/ft-$RUN"
 ( flock 9; rsync -a "$HOME/sal-project/data/lahaja/data/" "$SCR/lahaja/" ) 9>"$SCR/.stage.lock"
 for DS in lahaja indicvoices fleurs; do

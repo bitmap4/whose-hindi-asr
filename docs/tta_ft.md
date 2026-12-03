@@ -25,7 +25,7 @@ reference or shares a 6-word sequence with one. No LAHAJA audio or text is used 
 choice, so every LAHAJA speaker is held out.
 
 Settings, fixed here: one epoch; AdamW, peak learning rate 2e-5, 500 warm-up steps then linear decay to 0,
-weight decay 1e-3, gradient clipping 1.0; batches of up to 24 utterances and 90 s of padded audio (a batch that runs out of GPU memory is skipped and counted), sorted
+weight decay 1e-3, gradient clipping 1.0; batches of up to 24 utterances, 90 s of padded audio and 600,000 cells in the RNN-T joint tensor (a batch that runs out of GPU memory is skipped and counted), sorted
 by length and shuffled; encoder in fp16 autocast; BatchNorm statistics of M3 kept; loss 0.7 RNN-T + 0.3
 CTC (M3's own weighting) with M3's SpecAugment. All parameters are trained.
 
@@ -44,3 +44,9 @@ non-native speakers, the 10 native speakers, Assamese, all; on all 132 speakers 
   rise in all-speaker or native WER.
 
 ## Deviations
+
+1. 2026-12-04, before any evaluation. The first exposure run skipped 6,225 of its 6,268 batches: the
+   converted L1 transcripts split into more tokens, the RNN-T joint tensor ran out of GPU memory, and the
+   failed step's tensors were not freed, so every later batch failed as well. Both runs were stopped (the
+   control run was half way) and rerun with a cap of 600,000 cells on the joint tensor per batch and the
+   tensors freed after a failure. Both runs use the same rule. No result of the first runs was looked at.
