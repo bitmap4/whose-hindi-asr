@@ -24,7 +24,7 @@ reference or shares a 6-word sequence with one. No LAHAJA audio or text is used 
 choice, so every LAHAJA speaker is held out.
 
 Settings, fixed here: one epoch; AdamW, peak learning rate 2e-5, 500 warm-up steps then linear decay to 0,
-weight decay 1e-3, gradient clipping 1.0; batches of up to 24 utterances and 120 s of padded audio, sorted
+weight decay 1e-3, gradient clipping 1.0; batches of up to 24 utterances and 90 s of padded audio (a batch that runs out of GPU memory is skipped and counted), sorted
 by length and shuffled; encoder in fp16 autocast; BatchNorm statistics of M3 kept; loss 0.7 RNN-T + 0.3
 CTC (M3's own weighting) with M3's SpecAugment. All parameters are trained.
 

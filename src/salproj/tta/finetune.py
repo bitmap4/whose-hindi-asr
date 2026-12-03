@@ -292,20 +292,28 @@ def cmd_train(a) -> None:
     t0 = time.time()
     for step, (sig, n, tg, tl) in enumerate(dl):
         sig, n, tg, tl = sig.to(dev), n.to(dev), tg.to(dev), tl.to(dev)
-        with torch.autocast("cuda", dtype=torch.float16):
-            enc, elen = net.forward(input_signal=sig, input_signal_length=n)
-        enc = enc.float()
-        if bool((tl > elen).any()):
-            n_skip += 1
-            continue
-        g, _, _ = net.decoder(targets=tg, target_length=tl)
-        logits = net.joint.joint(enc.transpose(1, 2), g.transpose(1, 2))          # (B, T, U+1, V+1)
-        rnnt = AF.rnnt_loss(logits.float(), tg.int(), elen.int(), tl.int(), blank=M.BLANK, reduction="mean")
-        lp = net.ctc_decoder(encoder_output=enc).float().log_softmax(-1)          # (B, T, V+1)
-        ctc = F.ctc_loss(lp.transpose(0, 1), tg, elen, tl, blank=M.BLANK, reduction="mean", zero_infinity=True)
-        loss = (1 - w_ctc) * rnnt + w_ctc * ctc
         opt.zero_grad(set_to_none=True)
-        scaler.scale(loss).backward()
+        try:
+            with torch.autocast("cuda", dtype=torch.float16):
+                enc, elen = net.forward(input_signal=sig, input_signal_length=n)
+            enc = enc.float()
+            if bool((tl > elen).any()):
+                n_skip += 1
+                continue
+            g, _, _ = net.decoder(targets=tg, target_length=tl)
+            logits = net.joint.joint(enc.transpose(1, 2), g.transpose(1, 2))      # (B, T, U+1, V+1)
+            rnnt = AF.rnnt_loss(logits.float(), tg.int(), elen.int(), tl.int(), blank=M.BLANK, reduction="mean")
+            lp = net.ctc_decoder(encoder_output=enc).float().log_softmax(-1)      # (B, T, V+1)
+            ctc = F.ctc_loss(lp.transpose(0, 1), tg, elen, tl, blank=M.BLANK, reduction="mean",
+                             zero_infinity=True)
+            loss = (1 - w_ctc) * rnnt + w_ctc * ctc
+            scaler.scale(loss).backward()
+        except torch.cuda.OutOfMemoryError:
+            n_skip += 1
+            opt.zero_grad(set_to_none=True)
+            torch.cuda.empty_cache()
+            print(f"step {step}: out of memory, batch of {len(n)} skipped", flush=True)
+            continue
         scaler.unscale_(opt)
         torch.nn.utils.clip_grad_norm_(params, 1.0)
         scaler.step(opt)
@@ -319,7 +327,7 @@ def cmd_train(a) -> None:
             log.append(rec)
             print(json.dumps(rec), flush=True)
             run_loss = []
-        del logits, lp, g, enc
+        del logits, lp, g, enc, loss
     ck = root / "ckpt"
     ck.mkdir(exist_ok=True)
     sd = {k: v.half() if v.is_floating_point() else v for k, v in net.state_dict().items()}
@@ -404,7 +412,7 @@ def main() -> None:
     ap.add_argument("--parquet-dir", default="")
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--warmup", type=int, default=500)
-    ap.add_argument("--max-batch-s", type=float, default=120.0)
+    ap.add_argument("--max-batch-s", type=float, default=90.0)
     ap.add_argument("--max-batch-n", type=int, default=24)
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
