@@ -1,0 +1,27 @@
+# Python 3.10 (the environment used for decoding, fine-tuning and evaluation).
+# GPU wheels for CUDA 12.1; drop the index line for CPU-only use.
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.2.2
+torchaudio==2.2.2
+nemo_toolkit[asr]==1.23.0
+pytorch-lightning==2.0.7
+omegaconf==2.3.0
+sentencepiece==0.2.3
+transformers==4.46.3
+huggingface_hub>=0.23,<1.0
+numpy>=1.26,<2.0
+pandas>=2.2
+pyarrow>=16
+soundfile>=0.12
+librosa>=0.10
+rapidfuzz>=3.6
+jiwer>=3.0
+scipy>=1.12
+pyyaml>=6.0
+tqdm>=4.66
+# n-gram language model for the combined decoder's beam search
+https://github.com/kpu/kenlm/archive/master.zip
+# speaker-or-model phone check
+praat-parselmouth>=0.4
+allosaurus>=1.0
+# The mixed-effects models (transfer test, H2, H3) run in R 4 with lme4; see scripts/analysis/ada_salan.yml.
