@@ -7,9 +7,9 @@ Two runs from the same M3 checkpoint, same steps and settings:
 No LAHAJA audio is used; training utterances whose text shares a 6-word sequence with a LAHAJA
 reference (or equals one) are dropped.
 
-  python -m salproj.tta.finetune prep   --root /share1/$USER/tta-ft      (download, select, manifests)
-  python -m salproj.tta.finetune train  --root ... --run exposure|control --scratch /ssd_scratch/...
-  python -m salproj.tta.finetune decode --root ... --run exposure|control --dataset lahaja|indicvoices|fleurs
+  python -m salproj.tta.finetune prep   --run exposure|control      (download to node-local --root, manifest)
+  python -m salproj.tta.finetune train  --run exposure|control
+  python -m salproj.tta.finetune decode --run exposure|control --dataset lahaja|indicvoices|fleurs
 """
 
 from __future__ import annotations
@@ -31,7 +31,6 @@ from salproj import data
 
 REPO = "ai4bharat/IndicVoices"
 L1S = {"assamese": "asm", "bengali": "ben", "odia": "ory", "nepali": "npi", "bodo": "brx", "tamil": "tam"}
-SHARDS = {"assamese": 3, "bengali": 3, "odia": 3, "nepali": 3, "bodo": 2, "tamil": 3, "hindi": 19}
 HOURS_L1, HOURS_HI_BASE, HOURS_HI_EXTRA = 20.0, 20.0, 120.0
 MIN_S, MAX_S = 1.0, 20.0
 NGRAM = 6
@@ -97,6 +96,10 @@ def m3_tokenizer():
 # prep
 # ---------------------------------------------------------------------------
 def cmd_prep(a) -> None:
+    """Download the shards this run needs into node-local storage and write its manifest. Pools are
+    filled shard by shard (in file order) until they hold 15% more than the hours needed: Hindi base from
+    train shards 0-9, extra Hindi from shards 10 on, each L1 from its first shards. The selection is
+    deterministic, so both runs get the same Hindi base."""
     import pyarrow.parquet as pq
     from huggingface_hub import HfApi, hf_hub_download
 
@@ -106,13 +109,22 @@ def cmd_prep(a) -> None:
     sp = m3_tokenizer()
     unk = sp.unk_id()
     grams, sents = lahaja_blocklist()
-    pools: dict[str, list[dict]] = {}
-    stats = {}
-    for lang, k in SHARDS.items():
-        files = sorted(f.path for f in api.list_repo_tree(REPO, repo_type="dataset", path_in_repo=lang)
-                       if f.path.endswith(".parquet") and "/train-" in f.path)[:k]
-        pool, drop = [], {"duration": 0, "empty": 0, "unk": 0, "lahaja": 0}
+    listing: dict[str, list[str]] = {}
+
+    def shards(lang: str) -> list[str]:
+        if lang not in listing:
+            listing[lang] = sorted(f.path for f in api.list_repo_tree(REPO, repo_type="dataset", path_in_repo=lang)
+                                   if f.path.endswith(".parquet") and "/train-" in f.path)
+        return listing[lang]
+
+    stats: dict[str, dict] = {}
+
+    def pool(name: str, lang: str, files: list[str], hours: float) -> list[dict]:
+        out, drop, used = [], {"duration": 0, "empty": 0, "unk": 0, "lahaja": 0}, []
         for rel in files:
+            if sum(x["duration"] for x in out) >= hours * 3600 * 1.15:
+                break
+            used.append(rel)
             p = hf_hub_download(REPO, rel, repo_type="dataset", local_dir=root / "iv")
             t = pq.read_table(p, columns=["text", "duration", "speaker_id"]).to_pandas()
             for i, r in enumerate(t.itertuples()):
@@ -126,49 +138,47 @@ def cmd_prep(a) -> None:
                 if unk in sp.encode(txt):
                     drop["unk"] += 1
                     continue
-                w = txt.split()
-                if txt in sents or ngrams(w, NGRAM) & grams:
+                if txt in sents or ngrams(txt.split(), NGRAM) & grams:
                     drop["lahaja"] += 1
                     continue
-                pool.append({"lang": lang, "file": rel, "row": i, "duration": round(float(r.duration), 3),
-                             "speaker": r.speaker_id, "text": txt})
-        pools[lang] = pool
-        stats[lang] = {"shards": files, "kept": len(pool), "kept_hours": round(sum(x["duration"] for x in pool) / 3600, 2),
-                       "dropped": drop}
-        print(lang, json.dumps(stats[lang]["dropped"]), stats[lang]["kept_hours"], "h kept", flush=True)
-    hf_hub_download(REPO, IV_VALID, repo_type="dataset", local_dir=root / "iv")
+                out.append({"lang": lang, "file": rel, "row": i, "duration": round(float(r.duration), 3),
+                            "speaker": r.speaker_id, "text": txt})
+        stats[name] = {"shards": used, "kept": len(out),
+                       "kept_hours": round(sum(x["duration"] for x in out) / 3600, 2), "dropped": drop}
+        print(name, json.dumps(stats[name]), flush=True)
+        return out
 
-    def take(name: str, pool: list[dict], hours: float, rng: random.Random) -> tuple[list[dict], list[dict]]:
-        pool = pool[:]
-        rng.shuffle(pool)
+    def take(name: str, items: list[dict], hours: float) -> list[dict]:
+        items = items[:]
+        random.Random(f"{SEED}-{name}").shuffle(items)
         out, h = [], 0.0
-        while pool and h < hours * 3600:
-            x = pool.pop()
+        while items and h < hours * 3600:
+            x = items.pop()
             out.append(x)
             h += x["duration"]
         if h < hours * 3600 * 0.98:
             raise RuntimeError(f"{name}: only {h / 3600:.1f} h of {hours} h")
-        return out, pool
+        return out
 
-    rng = random.Random(SEED)
-    hi_base, rest = take("hindi", pools["hindi"], HOURS_HI_BASE, rng)
-    hi_extra, _ = take("hindi", rest, HOURS_HI_EXTRA, rng)
-    l1 = []
-    for lang in L1S:
-        sel, _ = take(lang, pools[lang], HOURS_L1, rng)
-        l1 += sel
-    runs = {"exposure": hi_base + l1, "control": hi_base + hi_extra}
-    for run, rows in runs.items():
-        p = root / f"manifest_{run}.jsonl"
-        with p.open("w", encoding="utf-8") as f:
-            for x in rows:
-                f.write(json.dumps(x, ensure_ascii=False) + "\n")
-        by = {}
+    rows = take("hindi_base", pool("hindi_base", "hindi", shards("hindi")[:10], HOURS_HI_BASE), HOURS_HI_BASE)
+    if a.run == "exposure":
+        for lang in L1S:
+            rows += take(lang, pool(lang, lang, shards(lang)[:10], HOURS_L1), HOURS_L1)
+    else:
+        rows += take("hindi_extra", pool("hindi_extra", "hindi", shards("hindi")[10:40], HOURS_HI_EXTRA),
+                     HOURS_HI_EXTRA)
+    hf_hub_download(REPO, IV_VALID, repo_type="dataset", local_dir=root / "iv")
+    out = Path("outputs/tta/ft") / a.run
+    out.mkdir(parents=True, exist_ok=True)
+    with gzip.open(out / "manifest.jsonl.gz", "wt", encoding="utf-8") as f:
         for x in rows:
-            by[x["lang"]] = by.get(x["lang"], 0) + x["duration"] / 3600
-        stats[run] = {"utts": len(rows), "hours": {k: round(v, 2) for k, v in by.items()}}
-        print(run, stats[run], flush=True)
-    (root / "prep_stats.json").write_text(json.dumps(stats, indent=1, ensure_ascii=False), encoding="utf-8")
+            f.write(json.dumps(x, ensure_ascii=False) + "\n")
+    by: dict[str, float] = {}
+    for x in rows:
+        by[x["lang"]] = by.get(x["lang"], 0) + x["duration"] / 3600
+    stats["run"] = {"run": a.run, "utts": len(rows), "hours": {k: round(v, 2) for k, v in by.items()}}
+    (out / "prep_stats.json").write_text(json.dumps(stats, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(stats["run"]), flush=True)
 
 
 # ---------------------------------------------------------------------------
@@ -265,7 +275,8 @@ def cmd_train(a) -> None:
 
     torch.manual_seed(SEED)
     root, scratch = Path(a.root), Path(a.scratch)
-    rows = [json.loads(line) for line in (root / f"manifest_{a.run}.jsonl").open(encoding="utf-8")]
+    with gzip.open(Path("outputs/tta/ft") / a.run / "manifest.jsonl.gz", "rt", encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f]
     t0 = time.time()
     items = extract_audio(root, rows, scratch)
     print(f"{a.run}: {len(items)} utterances, {sum(x[2] for x in items) / 3600:.1f} h, extracted in "
@@ -328,17 +339,21 @@ def cmd_train(a) -> None:
             print(json.dumps(rec), flush=True)
             run_loss = []
         del logits, lp, g, enc, loss
-    ck = root / "ckpt"
-    ck.mkdir(exist_ok=True)
-    sd = {k: v.half() if v.is_floating_point() else v for k, v in net.state_dict().items()}
-    torch.save(sd, ck / f"{a.run}.pt")
     out = Path("outputs/tta/ft") / a.run
     out.mkdir(parents=True, exist_ok=True)
+    sd = {k: v.half() if v.is_floating_point() else v for k, v in net.state_dict().items()}
+    torch.save(sd, root / f"{a.run}_fp16.pt")                   # node-local, for the decode step
+    import shutil
+
+    if shutil.disk_usage(out).free > 450e6:                    # home is small: keep a copy only if it fits
+        torch.save(sd, out / "model_fp16.pt")                   # moved off home after the job
+    else:
+        print(f"home nearly full: model kept only at {root / f'{a.run}_fp16.pt'}", flush=True)
     (out / "train_log.json").write_text(json.dumps({"run": a.run, "steps": total, "skipped": n_skip,
                                                     "lr": a.lr, "warmup": warm, "max_batch_s": a.max_batch_s,
                                                     "ctc_weight": w_ctc, "log": log,
                                                     "seconds": round(time.time() - t0)}, indent=1))
-    print(f"saved {ck / f'{a.run}.pt'} after {total} steps ({n_skip} skipped) in {time.time() - t0:.0f} s")
+    print(f"saved {a.run} after {total} steps ({n_skip} skipped) in {time.time() - t0:.0f} s")
 
 
 # ---------------------------------------------------------------------------
@@ -352,7 +367,7 @@ def cmd_decode(a) -> None:
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     m = M.load("m3", dev)
-    sd = torch.load(Path(a.root) / "ckpt" / f"{a.run}.pt", map_location="cpu")
+    sd = torch.load(Path(a.root) / f"{a.run}_fp16.pt", map_location="cpu")
     m.net.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in sd.items()}, strict=True)
     m.net.eval()
     voc = M.vocab(m)
@@ -405,7 +420,7 @@ def cmd_decode(a) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["prep", "train", "decode"])
-    ap.add_argument("--root", default=f"/share1/{os.environ.get('USER', 'u')}/tta-ft")
+    ap.add_argument("--root", default=f"/ssd_scratch/{os.environ.get('USER', 'u')}/tta/ftdata")
     ap.add_argument("--run", choices=["exposure", "control"])
     ap.add_argument("--scratch", default=f"/ssd_scratch/{os.environ.get('USER', 'u')}/tta-ft")
     ap.add_argument("--dataset", choices=["lahaja", "indicvoices", "fleurs"], default="lahaja")

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lane tta, fine-tuning (docs/tta_ft.md): train one run from M3, then decode LAHAJA, IndicVoices Hindi
+# Lane tta, fine-tuning (docs/tta_ft.md): download and select the data (node-local), train one run from M3, then decode LAHAJA, IndicVoices Hindi
 # valid and FLEURS Hindi test with it. Usage: sbatch slurm/tta_ft.sbatch <exposure|control>
 #SBATCH --account=irel
 #SBATCH --qos=normal
@@ -21,9 +21,13 @@ export PYTHONPATH="$HOME/sal-project-tta/src" SALPROJ_GIT_SHA="$(cat .git_sha)"
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=2
 SCR=/ssd_scratch/$USER/tta
 mkdir -p "$SCR"
-ROOT=/share1/$USER/tta-ft
+ROOT=$SCR/ftdata
 echo "host=$(hostname) sha=$SALPROJ_GIT_SHA run=$RUN"
+df -h /ssd_scratch | tail -1
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+# gated download with the account's saved Hugging Face login (HF_TOKEN_PATH); the token is never printed
+HF_HOME=$SCR/hf HF_TOKEN_PATH=$HOME/.cache/huggingface/token HF_HUB_DISABLE_TELEMETRY=1 \
+  python -m salproj.tta.finetune prep --root "$ROOT" --run "$RUN"
 python -m salproj.tta.finetune train --root "$ROOT" --run "$RUN" --scratch "$SCR/ft-$RUN" --workers 6
 rm -rf "$SCR/ft-$RUN"
 ( flock 9; rsync -a "$HOME/sal-project/data/lahaja/data/" "$SCR/lahaja/" ) 9>"$SCR/.stage.lock"

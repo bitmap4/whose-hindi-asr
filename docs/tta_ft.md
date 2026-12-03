@@ -18,8 +18,9 @@ Both start from LAHAJA M3 and use the same settings and the same number of hours
   block offset of the Brahmic scripts (Assamese ra and wa, Bengali khanda ta, Odia wa and the Tamil
   laterals mapped by hand), because M3's tokenizer covers Devanagari only.
 - control: the same 20 h of Hindi + 120 h of other IndicVoices Hindi train speech.
-Selection (seed 2026): utterances of 1 to 20 s from the first 3 train shards of each L1 (2 for Bodo, 19
-for Hindi); dropped: empty text, any token unknown to M3's tokenizer, and any text that equals a LAHAJA
+Selection (seed 2026): utterances of 1 to 20 s. Each pool is filled shard by shard in file order until it
+holds 15% more than the hours needed: the Hindi base from train shards 0-9, the extra Hindi from shards 10
+on, each L1 from its first shards. Dropped: empty text, any token unknown to M3's tokenizer, and any text that equals a LAHAJA
 reference or shares a 6-word sequence with one. No LAHAJA audio or text is used for training or for any
 choice, so every LAHAJA speaker is held out.
 
